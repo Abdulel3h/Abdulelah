@@ -22,6 +22,9 @@ type AchievementRecord = {
   ar: AchievementText;
 };
 
+// Sources: SDAIA's AthkaU certificate (see docs/content-guidelines.md) and,
+// for the Intelligent Planet final and Biban 25, the Honors section of
+// Abdulelah's LinkedIn profile as read on 23 December 2026.
 const records: AchievementRecord[] = [
   {
     year: "2026",
@@ -29,18 +32,38 @@ const records: AchievementRecord[] = [
     en: {
       title: "Intelligent Planet Hackathon",
       organization: "KFUPM × Google Cloud",
-      outcome: "Team prototype with public code: Althil",
+      outcome: "Finalist: one of 25 teams at the on-campus final",
       description:
-        "Took part in a cloud and AI hackathon on environmental and urban challenges, and built Althil with the team — a prototype that helps planners place shade where it improves thermal comfort most.",
+        "His team was one of 25 selected for the on-campus final of this cloud and AI hackathon on environmental and urban challenges. He built the FastAPI backend of Althil, a prototype that helps planners place shade where it improves thermal comfort most, and the team presented it working at the final.",
       tags: ["Google Cloud", "Urban sustainability", "Hackathon prototype"]
     },
     ar: {
       title: "هاكاثون الكوكب الذكي",
       organization: "جامعة الملك فهد للبترول والمعادن × Google Cloud",
-      outcome: "نموذج أولي مع الفريق بكود منشور: Althil",
+      outcome: "ضمن المتأهلين للنهائي: أحد 25 فريقًا في النهائي الحضوري",
       description:
-        "شارك في هاكاثون للحوسبة السحابية والذكاء الاصطناعي حول التحديات البيئية والحضرية، وبنى مع الفريق Althil — نموذجًا أوليًا يساعد المخططين على وضع التظليل حيث يحسّن الراحة الحرارية أكثر.",
+        "كان فريقه أحد 25 فريقًا اختيرت للنهائي الحضوري في هذا الهاكاثون المخصص للحوسبة السحابية والذكاء الاصطناعي في مواجهة التحديات البيئية والحضرية. بنى الواجهة الخلفية بـ FastAPI لمشروع Althil، وهو نموذج أولي يساعد المخططين على وضع التظليل حيث يحسّن الراحة الحرارية أكثر، وعرضه الفريق عاملًا في النهائي.",
       tags: ["Google Cloud", "الاستدامة الحضرية", "نموذج أولي في هاكاثون"]
+    }
+  },
+  {
+    year: "2026",
+    projects: ["medad"],
+    en: {
+      title: "Biban 25 — Top 10 project",
+      organization: "Monsha’at",
+      outcome: "Top 10 project: Medad",
+      description:
+        "Medad, a financial-inclusion concept for improving access to banking and digital financial services for underserved users, was selected as a Top 10 project at Biban 25, organized by Monsha’at.",
+      tags: ["Fintech", "Financial inclusion", "Concept"]
+    },
+    ar: {
+      title: "بيبان 25 — ضمن أفضل 10 مشاريع",
+      organization: "منشآت",
+      outcome: "ضمن أفضل 10 مشاريع: Medad",
+      description:
+        "اختير Medad، وهو تصوّر للشمول المالي يسهّل وصول الفئات الأقل خدمةً إلى الخدمات المصرفية والمالية الرقمية، ضمن أفضل 10 مشاريع في ملتقى بيبان 25 الذي تنظّمه منشآت.",
+      tags: ["التقنية المالية", "الشمول المالي", "تصوّر"]
     }
   },
   {

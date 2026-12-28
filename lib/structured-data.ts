@@ -1,4 +1,5 @@
 import type { BlogPost } from "@/data/blog";
+import { currentRole } from "@/data/experience";
 import { siteConfig } from "@/data/site";
 import { localizeHref, type Locale } from "@/lib/i18n/config";
 import { absoluteUrl } from "@/lib/utils";
@@ -13,7 +14,13 @@ export const personJsonLd = {
   alternateName: [siteConfig.arabicName, "Abdulelah Ali Alkhathami"],
   url: siteConfig.url,
   email: `mailto:${siteConfig.email}`,
-  jobTitle: "Applied AI Engineer",
+  // The role held now, from data/experience.ts. No URL is given for the
+  // employer: none is on record.
+  jobTitle: currentRole.title,
+  worksFor: {
+    "@type": "Organization",
+    name: currentRole.company
+  },
   address: {
     "@type": "PostalAddress",
     addressLocality: "Riyadh",

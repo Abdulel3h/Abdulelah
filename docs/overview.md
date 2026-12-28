@@ -17,7 +17,7 @@ Every portfolio fact lives in typed data modules. Pages, project cards, SEO meta
 
 ## How it works
 
-1. **One source of facts.** `data/site.ts` holds identity, links and resume files; `data/projects.ts` holds every project in English and Arabic with its verified status, evidence, role, constraints, decisions, outcome and limitations.
+1. **One source of facts.** `data/site.ts` holds identity, links and resume files; `data/projects.ts` holds every project in English and Arabic with its verified status, evidence, role, constraints, decisions, outcome and limitations; `data/experience.ts` holds the roles held, the current one first, each with only what is on record.
 2. **Pages render from it.** App Router pages and components compose those typed facts into the site.
 3. **The assistant is constrained by it.** `lib/agent/*` maps recruiter and visitor questions into portfolio responses drawn from the same data.
 4. **Integrations stay server-side.** `app/api/agent/*` and `app/api/contact/*` expose server-only behaviour; keys never reach the browser.
@@ -100,9 +100,9 @@ The assistant and contact delivery are optional: without keys the site runs, and
 ```text
 app/                 App Router pages, API routes, sitemap, robots, errors
 components/          site/ (every page, in both languages), agent UI, shared controls
-data/                Portfolio facts, projects, skills, achievements, blog data
+data/                Portfolio facts, projects, work experience, skills, achievements, blog data
 lib/                 Metadata, structured data, contact, rate limit, agent logic
-public/              Share images (scripts/generate-og.mjs), profile assets, fonts, resume PDFs
+public/              Share images (scripts/generate-og.mjs), profile assets, fonts, CV PDFs (scripts/generate-cv.mjs)
 types/               Shared TypeScript types
 tests/unit           Vitest unit tests
 tests/e2e            Playwright browser, keyboard, accessibility and link tests

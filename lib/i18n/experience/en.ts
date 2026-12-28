@@ -90,7 +90,8 @@ export const enCopy: SiteCopy = {
     readOther: "اقرأ بالعربية"
   },
   shell: {
-    role: "Applied AI Engineer · Arabic-first LLM applications & AI agents",
+    // The current role restates data/experience.ts (tests/unit/experience.test.ts).
+    role: "Applied AI Engineer at ESAP.AI · Arabic-first LLM applications & AI agents",
     inputLabel: "Type a command",
     placeholder: "type a command, or help",
     run: "Run",
@@ -112,6 +113,7 @@ export const enCopy: SiteCopy = {
       open: "open a case study, e.g. open raqmi",
       work: "jump to the selected work",
       about: "how I think",
+      experience: "where I work, and where I trained",
       skills: "what I build with",
       recognition: "where the work was tested",
       cv: "the two CVs",
@@ -138,7 +140,7 @@ export const enCopy: SiteCopy = {
     more: "More"
   },
   home: {
-    kicker: "Applied AI engineer · Riyadh",
+    kicker: "Applied AI Engineer at ESAP.AI · Riyadh",
     statement: {
       before: "I turn",
       gloss1: "AI",
@@ -243,8 +245,9 @@ export const enCopy: SiteCopy = {
   about: {
     kicker: "About",
     title: "I build things that didn’t exist yesterday.",
-    lede: "I’m Abdulelah, from Riyadh. I take a messy, real problem and turn it into something people can use.",
+    lede: "I’m Abdulelah, from Riyadh, and an Applied AI Engineer at ESAP.AI. I take a messy, real problem and turn it into something people can use.",
     facts: [
+      { label: "Now", value: "Applied AI Engineer at ESAP.AI" },
       { label: "Education", value: "Information Systems — University of Bisha, 2026" },
       { label: "Focus", value: "LLM · Agents · RAG · Arabic NLP" },
       { label: "City", value: "Riyadh" }
@@ -257,7 +260,7 @@ export const enCopy: SiteCopy = {
       { title: "Honest about limits", body: "I call a prototype a prototype, and a concept a concept." }
     ],
     pathKicker: "The path",
-    pathTitle: "From first concepts to eight projects.",
+    pathTitle: "From first concepts to ESAP.AI.",
     toolsKicker: "What I work with",
     toolsTitle: "The tools, when the work calls for them.",
     toolsCore: "Strongest",
@@ -270,8 +273,11 @@ export const enCopy: SiteCopy = {
   resume: {
     kicker: "Resume",
     title: "The short version.",
-    lede: "Everything that matters in thirty seconds — then choose the CV that fits the role.",
+    lede: "Everything that matters in thirty seconds, then the CV that fits the role.",
     glanceLabel: "At a glance",
+    experienceKicker: "Experience",
+    currentRole: "Current role",
+    experienceNote: "The projects on this site are independent work: academic, capstone and hackathon builds, not made for an employer.",
     versionsKicker: "Two CVs",
     evidenceTitle: "Evidence before the CV",
     evidenceBody: "Five projects with public code say more than any page.",
@@ -290,7 +296,7 @@ export const enCopy: SiteCopy = {
   },
   skills: {
     kicker: "Skills",
-    title: "What I build with — and how far.",
+    title: "What I build with, and how far.",
     lede: "No bars, no percentages. An honest read: where I’m strongest, what I’ve actually used, and what I’m still learning.",
     closing: "Skills show in the work.",
     closingCta: "See the projects",

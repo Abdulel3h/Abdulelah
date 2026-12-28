@@ -105,7 +105,8 @@ export const arCopy = {
   // languages, and also answer to Arabic words (lib/shell/data.ts); everything
   // they print is Arabic.
   shell: {
-    role: "مهندس ذكاء اصطناعي تطبيقي · تطبيقات النماذج اللغوية والوكلاء الأذكياء، بالعربية أولًا",
+    // الوظيفة الحالية تعيد ما في data/experience.ts (tests/unit/experience.test.ts).
+    role: "مهندس ذكاء اصطناعي تطبيقي في ESAP.AI · تطبيقات النماذج اللغوية والوكلاء الأذكياء، بالعربية أولًا",
     inputLabel: "اكتب أمرًا",
     placeholder: "اكتب أمرًا، أو help",
     run: "تنفيذ",
@@ -127,6 +128,7 @@ export const arCopy = {
       open: "افتح دراسة حالة، مثل: open raqmi",
       work: "انتقل إلى الأعمال المختارة",
       about: "كيف أفكر",
+      experience: "أين أعمل، وأين تدرّبت",
       skills: "ما أبني به",
       recognition: "حيث اختُبر العمل",
       cv: "نسختا السيرة الذاتية",
@@ -153,7 +155,7 @@ export const arCopy = {
     more: "المزيد"
   },
   home: {
-    kicker: "مهندس ذكاء اصطناعي تطبيقي · الرياض",
+    kicker: "مهندس ذكاء اصطناعي تطبيقي في ESAP.AI · الرياض",
     statement: {
       before: "أحوّل",
       gloss1: "الذكاء الاصطناعي",
@@ -256,8 +258,9 @@ export const arCopy = {
   about: {
     kicker: "عنّي",
     title: "أبني ما لم يكن موجودًا بالأمس.",
-    lede: "أنا عبدالإله، من الرياض. آخذ مشكلة حقيقية متشابكة، وأحوّلها إلى شيء يستطيع الناس استخدامه.",
+    lede: "أنا عبدالإله، من الرياض، وأعمل مهندسًا للذكاء الاصطناعي التطبيقي في ESAP.AI. آخذ مشكلة حقيقية متشابكة، وأحوّلها إلى شيء يستطيع الناس استخدامه.",
     facts: [
+      { label: "الآن", value: "مهندس ذكاء اصطناعي تطبيقي في ESAP.AI" },
       { label: "التخصص", value: "نظم المعلومات — جامعة بيشة، 2026" },
       { label: "التركيز", value: "LLM · Agents · RAG · Arabic NLP" },
       { label: "المدينة", value: "الرياض" }
@@ -270,7 +273,7 @@ export const arCopy = {
       { title: "الصدق في الحدود", body: "أسمّي النموذج نموذجًا، والتصوّر تصوّرًا." }
     ],
     pathKicker: "الرحلة",
-    pathTitle: "من أول تصوّر إلى ثمانية مشاريع.",
+    pathTitle: "من أول تصوّر إلى ESAP.AI.",
     toolsKicker: "ما أعمل به",
     toolsTitle: "الأدوات حين يحتاجها العمل.",
     toolsCore: "الأقوى",
@@ -285,6 +288,9 @@ export const arCopy = {
     title: "النسخة المختصرة.",
     lede: "كل ما يهم في ثلاثين ثانية، ثم اختر النسخة التي تناسب الوظيفة.",
     glanceLabel: "لمحة",
+    experienceKicker: "الخبرة العملية",
+    currentRole: "الوظيفة الحالية",
+    experienceNote: "مشاريع هذا الموقع أعمال مستقلة: أكاديمية وختامية ومن هاكاثونات، ولم تُبنَ لحساب جهة عمل.",
     versionsKicker: "نسختان من السيرة",
     evidenceTitle: "الأدلة قبل السيرة",
     evidenceBody: "خمسة مشاريع بكود منشور تقول أكثر من أي صفحة.",

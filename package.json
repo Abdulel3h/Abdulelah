@@ -11,7 +11,9 @@
     "test": "vitest run",
     "test:e2e": "playwright test",
     "check": "npm run lint && npm run typecheck && npm run test",
-    "dal:link": "node scripts/generate-dal-link.mjs"
+    "dal:link": "node scripts/generate-dal-link.mjs",
+    "cv": "node scripts/generate-cv.mjs",
+    "og": "node scripts/generate-og.mjs"
   },
   "dependencies": {
     "@radix-ui/react-dialog": "^1.1.15",

@@ -1,0 +1,233 @@
+/*
+ * The home: eight chapters on one stage (lib/madda/reel).
+ *
+ * Without motion this file draws eight finished screens, one after another.
+ * With it the stage is pinned and each chapter is one long shot: `--s` opens
+ * its word, `--b` its line, `--o` takes the opening to the whole frame, and
+ * `--in` brings the next one up. The picture itself is the lens's (app/lens.css);
+ * where it cannot run, the CSS plates follow each other in a dissolve.
+ */
+
+@property --o {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 0;
+}
+
+.reel {
+  position: relative;
+}
+
+html[data-motion] .reel {
+  --screens: var(--screens-wide);
+  height: calc(var(--screens) * 100svh);
+}
+
+@media (max-width: 900px) and (orientation: portrait), (max-width: 640px) {
+  html[data-motion] .reel {
+    --screens: var(--screens-tall);
+  }
+}
+
+/* A phone's address bar comes and goes: the picture fills the tall screen, the
+   composition keeps to the short one. */
+html[data-motion] .reel-stage {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100lvh;
+  overflow: clip;
+  background: #0b0e1c;
+}
+
+html:not([data-motion]) .reel .lens {
+  display: none;
+}
+
+html[data-motion] .reel .chapter {
+  position: absolute;
+  inset: 0;
+  outline: none;
+  opacity: var(--in, 1);
+}
+
+html[data-motion] .reel .chapter:not([data-live]) {
+  pointer-events: none;
+}
+
+html[data-motion] .reel .frame {
+  height: 100svh;
+}
+
+html[data-motion] .reel:not([data-running]) .chapter:not(.chapter-name) {
+  clip-path: inset(50%);
+}
+
+/* A plate reaches past its frame when the address bar is away. */
+html[data-motion] .reel .word::after {
+  height: 100lvh;
+}
+
+/* ------------------------------------------------------------- captions */
+
+/* What there is to say comes with the opening and is gone before the frame is. */
+html[data-lens] .reel .chapter:not(.chapter-contact) .say {
+  --shown: calc(clamp(0, (var(--b) - 0.35) * 2.4, 1) * clamp(0, 1 - var(--o) * 3.2, 1));
+  opacity: var(--shown);
+  transform: translateY(calc((1 - clamp(0, (var(--b) - 0.35) * 2.4, 1)) * 26px));
+}
+
+html[data-lens] .reel .chapter:not([data-open], .chapter-contact) .say {
+  pointer-events: none;
+}
+
+html[data-lens] .reel .chapter-contact .say {
+  opacity: var(--in, 1);
+}
+
+/* ----------------------------------------------------------------- name */
+
+.hello {
+  position: absolute;
+  z-index: 2;
+  inset-inline: max(var(--pad), calc((100cqw - 1920px) / 2 + 67px));
+  inset-block-end: clamp(20px, 5cqh, 58px);
+  display: grid;
+  justify-items: start;
+}
+
+.hello-name {
+  font-size: clamp(1.6rem, min(2.5cqw, 4.6cqh), 2.5rem);
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+.hello-role,
+.hello-light {
+  font-size: clamp(1.0625rem, 1.35cqw, 1.3rem);
+  line-height: 1.6;
+}
+
+.hello-doors {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-block-start: 1.1rem;
+}
+
+html[data-lens] .reel .hello {
+  opacity: clamp(0, 1 - var(--b) * 4, 1);
+}
+
+html[data-lens] .reel .chapter-name[data-open] .hello {
+  pointer-events: none;
+}
+
+.clock {
+  display: inline-block;
+  min-width: 4.6em;
+}
+
+@media (max-width: 900px) and (orientation: portrait), (max-width: 640px) {
+  .hello {
+    inset-block-end: calc(env(safe-area-inset-bottom) + 92px);
+  }
+
+  .hello-name {
+    font-size: clamp(1.5rem, 7cqw, 2.6rem);
+  }
+}
+
+@media (min-width: 641px) and (max-height: 559px) and (orientation: landscape) {
+  .hello {
+    inset-block-end: 14px;
+  }
+
+  .hello-doors {
+    margin-block-start: 0.5rem;
+  }
+
+  .hello .btn {
+    min-height: 44px;
+  }
+}
+
+/* ------------------------------------------------------------- concepts */
+
+.plate-sky,
+.concepts {
+  position: absolute;
+  inset: 0;
+}
+
+.concept {
+  --row: var(--row-wide);
+  position: absolute;
+  inset: 0;
+  clip-path: inset(calc(var(--row) * 100cqh - 15cqh) 0 calc(100cqh - var(--row) * 100cqh - 4.5cqh));
+}
+
+.concept .word {
+  --k: 1;
+  --base: var(--row);
+  font-size: min(8.6cqw, 13.8cqh);
+}
+
+.concept-line {
+  position: absolute;
+  inset-block-end: calc(100% + 0.12em);
+  inset-inline: 0.12em;
+  font-size: clamp(1.05rem, 1.9cqw, 1.85rem);
+  font-weight: 500;
+  line-height: 1.4;
+  white-space: normal;
+  text-wrap: balance;
+  clip-path: inset(-1em var(--cut-r) -1em var(--cut-l));
+}
+
+.concept:is(:hover, :focus-visible) .concept-line {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.3em;
+}
+
+.concept:focus-visible {
+  outline: none;
+}
+
+@media (max-width: 900px) and (orientation: portrait), (max-width: 640px) {
+  .concept .word {
+    font-size: min(16cqw, 8.6cqh);
+  }
+
+  [lang="en"] .concept .word {
+    font-size: min(11.8cqw, 8.6cqh);
+  }
+
+  .concept {
+    --row: var(--row-tall);
+    clip-path: inset(calc(var(--row) * 100cqh - 9cqh) 0 calc(100cqh - var(--row) * 100cqh - 7.5cqh));
+  }
+
+  .concept-line {
+    max-width: calc(var(--w) * 0.76);
+    inset-block: calc(100% + 0.42em) auto;
+    inset-inline: calc(var(--lead) * -1) calc(var(--tail) * -1);
+    font-size: clamp(0.97rem, 4.1cqw, 1.5rem);
+  }
+}
+
+/* A phone on its side, or a very low window. */
+@media (min-width: 641px) and (max-height: 559px) and (orientation: landscape) {
+  .reel .chapter .word {
+    --k: calc(var(--k-wide) * 0.8);
+  }
+
+  .concept {
+    --row: calc(var(--row-wide) * 0.78 + 0.14);
+  }
+}
+
+html[data-lens] .reel .concept-line {
+  opacity: clamp(0, 1 - var(--o) * 2.5, 1);
+}

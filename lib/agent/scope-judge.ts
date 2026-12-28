@@ -78,7 +78,10 @@ const PORTFOLIO_NAMES = [
   "مداد",
   "virtual astronauts",
   "stadium",
-  "الملعب"
+  "الملعب",
+  // Employers named on the site (data/experience.ts).
+  "esap",
+  "bookik"
 ];
 
 const PORTFOLIO_TERMS = [
@@ -90,6 +93,7 @@ const PORTFOLIO_TERMS = [
   "achievement",
   "achievements",
   "experience",
+  "employer",
   "resume",
   "cv",
   "contact",

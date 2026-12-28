@@ -1,0 +1,103 @@
+/* What is typed into: the contact page's form and the short one inside «اسأل». */
+
+.field {
+  display: grid;
+  align-content: start;
+  gap: 0.45rem;
+}
+
+.field-wide {
+  grid-column: 1 / -1;
+}
+
+.field label {
+  color: var(--i);
+  font-weight: 700;
+  line-height: 1.5;
+}
+
+.field label span {
+  color: var(--ink);
+  font-weight: 500;
+}
+
+.field :is(input, select, textarea) {
+  width: 100%;
+  min-height: var(--field, 60px);
+  padding: 0.8rem 1.2rem;
+  border: 1.5px solid #7c869e;
+  border-radius: calc(var(--field, 60px) / 3);
+  background: #ffffff;
+  color: var(--ink);
+  font-size: 1.125rem;
+  line-height: 1.6;
+  transition: border-color 0.12s linear;
+}
+
+.field :is(input, textarea)::placeholder {
+  color: var(--second);
+  opacity: 1;
+}
+
+/* An empty field reads the way the page does, whatever is typed in it later. */
+[dir="rtl"] .field :is(input:not([type="email"]), textarea):placeholder-shown {
+  direction: rtl;
+}
+
+.field textarea {
+  min-height: calc(var(--field, 60px) * 3.2);
+  resize: vertical;
+}
+
+[dir="rtl"] .field input[type="email"] {
+  text-align: right;
+}
+
+.field :is(input, select, textarea):hover {
+  border-color: var(--i);
+}
+
+.field :is(input, select, textarea):focus-visible {
+  border-color: var(--i);
+  outline: 3px solid var(--i);
+  outline-offset: 0;
+}
+
+.field [aria-invalid="true"] {
+  border-color: var(--alert);
+}
+
+.field-error {
+  color: var(--alert);
+  font-weight: 700;
+}
+
+.select {
+  position: relative;
+  display: block;
+}
+
+.select select {
+  appearance: none;
+  padding-inline-end: 3rem;
+}
+
+.select .icon {
+  position: absolute;
+  inset-block-start: calc(50% - 10px);
+  inset-inline-end: 1.1rem;
+  color: var(--i);
+  pointer-events: none;
+}
+
+.trap {
+  position: absolute;
+  inset-inline-start: -10000px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+.check:not(:empty) {
+  margin-block-end: 1.4rem;
+}

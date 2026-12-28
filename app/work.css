@@ -1,0 +1,1134 @@
+/*
+ * The projects: the list as billboards, a project's opening, and its study.
+ *
+ *   1. The list      a day of billboards, then three hollow words at night
+ *   2. The opening   the plate of the project's hour, its name in glass
+ *   3. The study     everything there is to check, on paper
+ */
+
+/* ---------------------------------------------------------- 1. the list */
+
+.index-front .frame {
+  height: clamp(26rem, 66svh, 44rem);
+}
+
+.index-front .say {
+  inset-block-end: calc(clamp(20px, 5cqh, 58px) + 28px);
+}
+
+/* One pane of glass holds the three choices; the chosen one is lit. */
+.index-head {
+  display: flex;
+  gap: 4px;
+  width: fit-content;
+  max-width: 100%;
+  padding: 5px;
+  border-radius: 99px;
+  background: var(--tint);
+  -webkit-backdrop-filter: blur(18px) saturate(1.2);
+  backdrop-filter: blur(18px) saturate(1.2);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.6), inset 0 0 0 1px rgb(255 255 255 / 0.2);
+}
+
+.index-head button {
+  min-height: 46px;
+  padding-inline: 1.25rem;
+  border-radius: 99px;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.index-head button:hover {
+  background: rgb(255 255 255 / 0.45);
+}
+
+.index-head button[aria-pressed="true"] {
+  background: var(--i);
+  color: var(--on);
+}
+
+.index[data-shows="working"] > [data-kind="concept"],
+.index[data-shows="concept"] > [data-kind="working"] {
+  display: none;
+}
+
+/* Each plate rises over the one before it, as the paper does. */
+.bill,
+.hollows {
+  margin-block-start: -28px;
+  border-radius: 28px 28px 0 0;
+}
+
+.bill .frame {
+  height: clamp(34rem, 92svh, 62rem);
+}
+
+.bill .say {
+  margin-block-end: 28px;
+}
+
+.bill-link {
+  display: block;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.bill-link:focus-visible {
+  outline-offset: -10px;
+  border-radius: 28px;
+}
+
+.bill-name {
+  font-size: clamp(1.0625rem, 1.5cqw, 1.375rem);
+  font-weight: 700;
+  line-height: 1.5;
+}
+
+.bill .statement {
+  max-width: 26em;
+}
+
+/* The one thing that can be checked, called out on a sheet of glass. */
+.slab {
+  padding: 1rem 1.4rem 1.15rem;
+  border-radius: 22px;
+}
+
+.proof {
+  display: grid;
+  min-width: 17rem;
+  max-width: 27rem;
+  line-height: 1.55;
+}
+
+.proof b {
+  font-size: clamp(1.125rem, 1.55cqw, 1.45rem);
+  line-height: 1.45;
+  text-wrap: balance;
+}
+
+@media (hover: hover) {
+  .bill-link:hover :is(.statement, .hollow-line) {
+    text-decoration: underline;
+    text-decoration-thickness: 0.07em;
+    text-underline-offset: 0.24em;
+  }
+}
+
+/* The concepts share one night: only the edge of the glass is there. */
+.hollows {
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+  padding: clamp(4rem, 8vw, 8rem) 0 clamp(3rem, 6vw, 6rem);
+  background: var(--grain), linear-gradient(in oklab, var(--zenith), var(--horizon));
+}
+
+.hollows-head,
+.hollow-says {
+  padding-inline: max(var(--pad), calc((100vw - 1920px) / 2 + 67px));
+}
+
+.hollows > ol {
+  margin-block-start: clamp(1rem, 2vw, 2rem);
+}
+
+.hollow {
+  container: frame / size;
+  position: relative;
+  overflow: clip;
+  height: clamp(13rem, 22vw, 25rem);
+}
+
+.hollow-says {
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  align-items: baseline;
+  gap: 0 clamp(1.2rem, 2.4vw, 2.6rem);
+  margin-block-start: clamp(-3.2rem, -2.4vw, -1rem);
+  font-size: 1.125rem;
+}
+
+.hollow-says h2 {
+  font-size: 1.25rem;
+}
+
+.hollow-line {
+  font-size: clamp(1.1875rem, 1.9vw, 1.8rem);
+  font-weight: 700;
+  line-height: 1.45;
+  text-wrap: balance;
+}
+
+.hollow-facts {
+  grid-column: 2;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1.6em;
+}
+
+@media (max-width: 900px) and (orientation: portrait), (max-width: 640px) {
+  .index-front .frame {
+    height: clamp(26rem, 62svh, 40rem);
+  }
+
+  .index-front .say {
+    inset-block-end: 52px;
+  }
+
+  .bill .say {
+    inset-block-end: 24px;
+  }
+
+  .index-head button {
+    min-height: 44px;
+    padding-inline: clamp(0.5rem, 3cqw, 1.1rem);
+    font-size: clamp(0.82rem, 3.7cqw, 1.0625rem);
+  }
+
+  .bill .frame {
+    height: clamp(31rem, 82svh, 46rem);
+  }
+
+  .proof {
+    width: 100%;
+    min-width: 0;
+    max-width: none;
+  }
+
+  .hollow {
+    height: clamp(8.5rem, 42vw, 18rem);
+  }
+
+  .hollow-says {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.15rem;
+    margin-block-start: 0;
+    font-size: 1rem;
+  }
+
+  .hollow-facts {
+    grid-column: 1;
+  }
+}
+
+/* ------------------------------------------------------- 2. the opening */
+
+html[data-motion] .opened {
+  position: sticky;
+  /* Taller than the window: its foot is read first, then it holds still. */
+  top: min(0px, 100svh - 36rem);
+}
+
+.opened .say {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1rem;
+}
+
+.opened-name {
+  font-size: clamp(1.0625rem, 1.5cqw, 1.375rem);
+  font-weight: 700;
+  line-height: 1.5;
+}
+
+.opened-other {
+  margin-inline-start: 0.5em;
+  font-weight: 500;
+}
+
+/* What a reviewer looks for first, side by side on one sheet: the state it is in, the proof, the part he had. */
+.opened .slab {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem 2.4rem;
+  width: 100%;
+}
+
+.opened .facts {
+  display: grid;
+  grid-template-columns: auto auto minmax(0, auto);
+  gap: 0 1.6rem;
+  margin: 0;
+  padding: 0;
+  max-width: none;
+  background: none;
+  box-shadow: none;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  font-size: clamp(1rem, 1.3cqw, 1.25rem);
+}
+
+.opened .facts li + li {
+  padding-inline-start: 1.6rem;
+  border-inline-start: 1px solid color-mix(in srgb, var(--i) 26%, transparent);
+}
+
+.opened .facts li:nth-child(2) {
+  font-weight: 700;
+}
+
+.opened .slab .glass {
+  flex: none;
+}
+
+@media (max-width: 900px) and (orientation: portrait), (max-width: 640px) {
+  .opened .say {
+    gap: 0.8rem;
+  }
+
+  .opened .slab {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.8rem;
+    padding: 0.8rem 1.1rem 0.95rem;
+  }
+
+  .opened .facts {
+    grid-template-columns: minmax(0, 1fr);
+    width: 100%;
+    font-size: clamp(0.94rem, 3.9cqw, 1.2rem);
+  }
+
+  .opened .facts li + li {
+    margin-block-start: 0.35rem;
+    padding: 0.35rem 0 0;
+    border-inline-start: 0;
+    border-block-start: 1px solid color-mix(in srgb, var(--i) 20%, transparent);
+  }
+
+  .opened .slab .glass,
+  .opened .slab .btn {
+    width: 100%;
+  }
+}
+
+/* --------------------------------------------------------- 3. the study */
+
+.study {
+  position: relative;
+  z-index: 1;
+}
+
+/* Four lines that answer first. */
+.brief {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(1.8rem, 3.4vw, 3.6rem) clamp(1.5rem, 4vw, 4.5rem);
+}
+
+.brief > div {
+  padding-block-start: 1rem;
+  border-block-start: 1px solid var(--hair);
+}
+
+.brief dt {
+  color: var(--i);
+  font-weight: 700;
+  font-size: 1.125rem;
+}
+
+.brief dd {
+  font-size: clamp(1.1875rem, 1.6vw, 1.5rem);
+  line-height: 1.6;
+  text-wrap: pretty;
+}
+
+/* Real captures, at the size they can be read. */
+.shots {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: clamp(1.4rem, 3vw, 3rem) clamp(1.2rem, 2.4vw, 2.6rem);
+  align-items: end;
+}
+
+.shots .part-title {
+  position: static;
+  grid-column: 1 / -1;
+}
+
+.shots figure:first-of-type {
+  grid-column: span 8;
+}
+
+.shots figure:last-of-type {
+  grid-column: span 4;
+}
+
+.shots img {
+  width: 100%;
+  height: auto;
+  border-radius: clamp(14px, 1.6vw, 26px);
+  background: #e9edf3;
+  outline: 1px solid rgb(18 26 46 / 0.16);
+}
+
+.shots figcaption {
+  margin-block-start: 0.9rem;
+  max-width: 46ch;
+  color: var(--second);
+  font-size: 1.0625rem;
+  line-height: 1.65;
+}
+
+/* Requests, from a plain question to one that must be refused. */
+.asks li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 0.2rem clamp(1.2rem, 3vw, 3rem);
+  align-items: baseline;
+  padding-block: 1rem;
+  border-block-start: 1px solid var(--hair);
+}
+
+.asks li > :first-child {
+  font-size: clamp(1.25rem, 1.9vw, 1.8rem);
+  font-weight: 700;
+  line-height: 1.45;
+  color: var(--i);
+}
+
+.asks li > :last-child {
+  font-size: 1.125rem;
+  line-height: 1.6;
+}
+
+.asks li[data-tone="refuse"] > * {
+  color: var(--red);
+}
+
+.turn {
+  margin-block-start: clamp(1.6rem, 3vw, 2.8rem);
+  font-size: clamp(1.4rem, 2.5vw, 2.4rem);
+  font-weight: 700;
+  line-height: 1.4;
+  color: var(--i);
+  text-wrap: balance;
+}
+
+.ends {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 0.6rem clamp(1.2rem, 2.4vw, 2.6rem);
+  margin-block-start: clamp(2.2rem, 4vw, 4rem);
+}
+
+.ends > p:first-child {
+  grid-column: span 4;
+  color: var(--i);
+  font-size: 1.125rem;
+  font-weight: 700;
+}
+
+.ends > ul {
+  grid-column: span 8;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.2rem 1.6em;
+  font-size: clamp(1.25rem, 1.9vw, 1.8rem);
+  font-weight: 700;
+  line-height: 1.45;
+}
+
+.ends > .text {
+  grid-column: 5 / -1;
+}
+
+/* The captured run: one order at a time travels the line to the gate. */
+.run-box {
+  --thick: clamp(12px, 1.3vw, 22px);
+}
+
+.run-ask legend {
+  font-size: 1.125rem;
+  font-weight: 700;
+}
+
+.run-choices {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.8rem;
+  margin-block-start: 0.8rem;
+}
+
+.run-choice {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-height: 64px;
+  padding: 0.6rem 1.7rem;
+  border-radius: 99px;
+  box-shadow: inset 0 0 0 1px rgb(18 26 46 / 0.22);
+  line-height: 1.35;
+  cursor: pointer;
+}
+
+.run-choice input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.run-choice b,
+.run-choice span span {
+  display: block;
+}
+
+.run-choice b {
+  font-size: 1.1875rem;
+}
+
+.run-choice span span {
+  font-size: 1rem;
+}
+
+.run-choice:has(:checked) {
+  box-shadow: none;
+  background: var(--i);
+  color: #ffffff;
+}
+
+.run-choice:has(:focus-visible) {
+  outline: 3px solid var(--i);
+  outline-offset: 3px;
+}
+
+.run-box:has(input[value="allowed"]:checked) [data-scenario="denied"],
+.run-box:not(:has(input[value="allowed"]:checked)) [data-scenario="allowed"] {
+  display: none;
+}
+
+.run-line {
+  position: relative;
+  isolation: isolate;
+  height: clamp(13rem, 25vw, 25rem);
+  margin-block-start: 1.6rem;
+  overflow: clip;
+  border-radius: 28px;
+  background:
+    var(--grain),
+    radial-gradient(40% 70% at 16% 60%, color-mix(in oklab, var(--sunlight) 80%, transparent), transparent) 0 0 / 100% 74% no-repeat,
+    linear-gradient(in oklab, var(--zenith), var(--horizon) 74%, color-mix(in oklab, var(--horizon) 40%, var(--ground)) 74%, var(--ground));
+}
+
+/* The way and the gate are one piece of glass. */
+.run-line::before {
+  content: "";
+  position: absolute;
+  inset-block-end: 26%;
+  inset-inline: 0;
+  height: var(--thick);
+}
+
+.run-line::before,
+.run-post {
+  background: linear-gradient(in oklab, var(--glass-line), var(--glass-foot) 80%);
+  box-shadow: inset 0 1.4px 0 #fff, inset 1.2px 0 0 rgb(255 255 255 / 0.7), 0 8px 20px rgb(10 18 40 / 0.2);
+}
+
+.run-post {
+  position: absolute;
+  inset-block-end: 26%;
+  inset-inline-start: 50%;
+  width: var(--thick);
+  height: 50%;
+  margin-inline-start: calc(var(--thick) / -2);
+  border-radius: 6px 6px 0 0;
+  transform-origin: bottom;
+}
+
+.run-order {
+  --x: 0.34;
+  position: absolute;
+  inset-block-end: calc(26% + var(--thick));
+  inset-inline-start: calc(var(--x) * 100%);
+  display: grid;
+  justify-items: center;
+  width: 0;
+  color: var(--alert);
+}
+
+.run-order b {
+  font-size: clamp(1.5rem, 3vw, 3rem);
+  line-height: 1.3;
+}
+
+.run-order i {
+  width: calc(var(--thick) * 1.7);
+  height: calc(var(--thick) * 1.7);
+  border-radius: 7px;
+  box-shadow: inset 0 1.4px 0 rgb(255 255 255 / 0.6), 0 6px 14px rgb(10 18 40 / 0.25);
+  background: currentColor;
+}
+
+[data-scenario="allowed"] .run-order {
+  --x: 0.8;
+  color: inherit;
+}
+
+html[data-motion] [data-scenario="denied"] .run-order {
+  animation: turned-back 2.4s linear both;
+}
+
+html[data-motion] [data-scenario="allowed"] .run-order {
+  animation: let-through 2.4s var(--inout) both;
+}
+
+html[data-motion] [data-scenario="allowed"] .run-post {
+  animation: gate-opens 2.4s var(--inout) both;
+}
+
+@keyframes turned-back {
+  0% { --x: 0.04; animation-timing-function: cubic-bezier(0.45, 0, 0.9, 0.6); }
+  48% { --x: 0.472; animation-timing-function: var(--out); }
+  80%, 100% { --x: 0.34; }
+}
+
+@keyframes let-through {
+  0% { --x: 0.04; }
+  44%, 54% { --x: 0.42; }
+  100% { --x: 0.8; }
+}
+
+@keyframes gate-opens {
+  0%, 40% { transform: scaleY(1); }
+  52%, 74% { transform: scaleY(0.02); }
+  100% { transform: scaleY(1); }
+}
+
+.run-zones {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.6rem clamp(1.2rem, 3vw, 3.4rem);
+  margin-block-start: clamp(1.4rem, 2.6vw, 2.6rem);
+}
+
+.run-who {
+  font-size: clamp(1.1875rem, 1.6vw, 1.55rem);
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.run-who b {
+  display: block;
+  font-size: 1.7em;
+  line-height: 1.25;
+}
+
+[data-scenario="denied"] .run-who b {
+  color: var(--alert);
+}
+
+.run-row {
+  margin-block-start: 0.9rem;
+}
+
+.run-row dt {
+  font-size: 1rem;
+}
+
+.run-row dd {
+  font-size: 1.125rem;
+  font-weight: 700;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+
+.run-row[data-tone="deny"] dd {
+  color: var(--alert);
+}
+
+.run code,
+.checks code {
+  display: inline-block;
+  font: 700 1em/1.5 ui-monospace, "Cascadia Mono", Consolas, Menlo, monospace;
+  unicode-bidi: isolate;
+}
+
+.run-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem 2rem;
+  margin-block-start: clamp(1.4rem, 2.6vw, 2.4rem);
+}
+
+.run-foot p {
+  max-width: 62ch;
+  line-height: 1.65;
+}
+
+html:not([data-motion]) .run-again {
+  display: none;
+}
+
+/* Every case is a bead; the ones that failed are hollow. */
+.score {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 1.4rem;
+  color: var(--i);
+  font-size: clamp(1.25rem, 1.9vw, 1.8rem);
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.score .ltr {
+  font-size: clamp(3.4rem, 8vw, 8rem);
+  line-height: 1.1;
+}
+
+.beads {
+  display: grid;
+  grid-template-columns: repeat(28, minmax(0, 1fr));
+  gap: clamp(4px, 0.55vw, 10px);
+  margin-block: 1rem 1.8rem;
+}
+
+.beads i {
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--i);
+}
+
+.beads .missed {
+  background: none;
+  box-shadow: inset 0 0 0 clamp(2px, 0.22vw, 4px) var(--red);
+}
+
+.figures {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr));
+  gap: 1.4rem clamp(1.2rem, 2.4vw, 2.6rem);
+  margin-block-start: clamp(1.6rem, 2.6vw, 2.6rem);
+}
+
+.figures li {
+  padding-block-start: 0.9rem;
+  border-block-start: 1px solid var(--hair);
+}
+
+.figures b {
+  display: block;
+  width: fit-content;
+  color: var(--i);
+  font-size: clamp(2.2rem, 3.4vw, 3.6rem);
+  white-space: nowrap;
+  line-height: 1.2;
+}
+
+.figures span {
+  display: block;
+  color: var(--second);
+  font-size: 1.0625rem;
+  line-height: 1.55;
+}
+
+.scope {
+  margin-block-start: clamp(1.4rem, 2.4vw, 2.2rem);
+  padding-block-start: 1.1rem;
+  border-block-start: 1px solid var(--hair);
+  color: var(--second);
+  max-width: 68ch;
+  font-size: 1.0625rem;
+  line-height: 1.7;
+}
+
+.scope b {
+  color: var(--text);
+}
+
+.scope b::after {
+  content: ":";
+}
+
+.missed-list {
+  display: grid;
+  gap: 0.3rem;
+  font-size: clamp(1.25rem, 1.9vw, 1.8rem);
+  font-weight: 700;
+  line-height: 1.5;
+}
+
+.missed-list li {
+  display: flex;
+  align-items: baseline;
+  gap: 0.7em;
+}
+
+.missed-list li::before {
+  content: "";
+  flex: none;
+  width: 0.62em;
+  height: 0.62em;
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 3px var(--red);
+}
+
+/* Guards before the model and after it. */
+.guards,
+.guards-model {
+  --thick: 5px;
+  display: grid;
+  grid-template-columns: repeat(var(--n), minmax(0, 1fr));
+  gap: 0 0.8rem;
+}
+
+.guards {
+  border-block-end: var(--thick) solid var(--i);
+}
+
+.guards li {
+  grid-column: var(--slot);
+  position: relative;
+  padding-block-end: clamp(3.2rem, 5vw, 5rem);
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+.guards li::after {
+  content: "";
+  position: absolute;
+  inset-block-end: 0;
+  inset-inline-start: 0;
+  width: var(--thick);
+  height: clamp(2.6rem, 4.3vw, 4.4rem);
+  background: var(--i);
+}
+
+.guards-model {
+  margin-block-start: calc(var(--thick) * -1.9);
+}
+
+.guards-model span {
+  grid-column: var(--slot);
+  position: relative;
+  padding-block-start: calc(var(--thick) * 3.4);
+  color: var(--i);
+  font-weight: 700;
+}
+
+.guards-model span::before {
+  content: "";
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline-start: 0;
+  width: calc(var(--thick) * 2.8);
+  height: calc(var(--thick) * 2.8);
+  border-radius: 50%;
+  background: var(--sheet);
+  box-shadow: inset 0 0 0 4px var(--i);
+}
+
+.checks {
+  display: grid;
+  gap: 1.2rem;
+}
+
+.checks code {
+  justify-self: start;
+  padding: 0.5rem 1.1rem;
+  border-radius: 14px;
+  background: var(--sky);
+  color: var(--text);
+}
+
+.checks ol {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 1.6rem;
+  font-size: clamp(1.25rem, 1.9vw, 1.8rem);
+  font-weight: 700;
+  line-height: 1.5;
+}
+
+.checks li {
+  display: flex;
+  align-items: center;
+  gap: 0.35em;
+}
+
+.checks li .icon {
+  width: 1em;
+  height: 1em;
+  color: var(--i);
+  stroke-width: 3.2;
+}
+
+/* It runs, or it goes to a person: a full bead and a hollow one, as in the score. */
+.checks p {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 2rem;
+  color: var(--i);
+  font-size: clamp(1.25rem, 1.9vw, 1.8rem);
+  font-weight: 700;
+  line-height: 1.5;
+}
+
+.checks p > * {
+  display: flex;
+  align-items: center;
+  gap: 0.45em;
+}
+
+.checks p > *::before {
+  content: "";
+  width: 0.72em;
+  height: 0.72em;
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 0.14em currentColor;
+}
+
+.checks p > b::before {
+  background: currentColor;
+}
+
+/* What is not claimed is said at full size, not in the small print. */
+.honest {
+  padding-block-start: clamp(2rem, 4vw, 4rem);
+  border-block-start: 1px solid var(--hair);
+}
+
+.honest .part-title {
+  position: static;
+}
+
+.honest-columns {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 2rem clamp(1.5rem, 4vw, 4.5rem);
+  margin-block-start: clamp(1.6rem, 3vw, 3rem);
+}
+
+.honest-columns h3 {
+  margin-block-end: 0.6rem;
+  color: var(--i);
+  font-size: clamp(1.25rem, 1.7vw, 1.6rem);
+  line-height: 1.4;
+}
+
+.stack {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.1rem 1.5em;
+  font-size: clamp(1.1875rem, 1.6vw, 1.5rem);
+  font-weight: 700;
+  line-height: 1.7;
+}
+
+.lesson {
+  margin: 0;
+  max-width: 24em;
+  color: var(--i);
+  font-size: clamp(1.5rem, 3.3vw, 3.4rem);
+  font-weight: 700;
+  line-height: 1.38;
+  text-wrap: balance;
+}
+
+.record {
+  border-block: 1px solid var(--hair);
+}
+
+.record summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1.4rem 0.25rem;
+  border-radius: 14px;
+  cursor: pointer;
+  list-style: none;
+}
+
+.record summary::-webkit-details-marker {
+  display: none;
+}
+
+.record summary b,
+.record summary span span {
+  display: block;
+}
+
+.record summary b {
+  color: var(--i);
+  font-size: clamp(1.25rem, 1.7vw, 1.6rem);
+  line-height: 1.4;
+}
+
+.record summary .icon {
+  width: 28px;
+  height: 28px;
+  color: var(--i);
+}
+
+html[data-motion] .record summary .icon {
+  transition: transform 0.32s var(--out);
+}
+
+.record[open] summary .icon {
+  transform: rotate(45deg);
+}
+
+.record-body {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 clamp(1.5rem, 4vw, 4.5rem);
+  padding: 0 0.25rem clamp(1.6rem, 3vw, 3rem);
+}
+
+.record-body section {
+  margin-block-start: 1.6rem;
+}
+
+.record-body h3 {
+  margin-block-end: 0.3rem;
+  color: var(--i);
+  font-size: 1.1875rem;
+}
+
+.study-ways {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.8rem 2.4rem;
+  font-size: 1.1875rem;
+}
+
+/* The next project, through a line that starts to open. */
+.next {
+  position: relative;
+  z-index: 1;
+  background: var(--sheet);
+}
+
+.next-link {
+  display: block;
+  height: clamp(20rem, 62svh, 40rem);
+  container: frame / size;
+}
+
+.next-link .word {
+  --k: 0.42;
+  --base: 0.66;
+}
+
+.next-says {
+  position: absolute;
+  inset-block-start: clamp(1.6rem, 9cqh, 4rem);
+  inset-inline-start: max(var(--pad), calc((100cqw - 1920px) / 2 + 67px));
+  font-size: clamp(1.25rem, 2.1cqw, 2rem);
+  line-height: 1.4;
+}
+
+.next-says b {
+  display: block;
+}
+
+.next-link:focus-visible {
+  outline-offset: -8px;
+}
+
+html[data-motion] .next-link {
+  clip-path: inset(58% 0 34%);
+  transition: clip-path 0.9s var(--inout);
+}
+
+html[data-motion] .next[data-seen] .next-link {
+  clip-path: inset(0);
+}
+
+/* Until it opens it is only a line, in the colour of what comes next. */
+html[data-motion] .next:not([data-seen]) .next-link > * {
+  visibility: hidden;
+}
+
+html[data-motion] .next-link .word-wait {
+  transition: --s 1.1s var(--out) 0.35s;
+}
+
+html[data-motion] .next[data-seen] .word-wait {
+  --s: 0.55;
+}
+
+html[data-motion] .next[data-seen] .next-link:is(:hover, :focus-visible) .word-wait {
+  --s: 1;
+  transition-delay: 0s;
+}
+
+@media (max-width: 900px) {
+  .ends > p:first-child,
+  .ends > ul,
+  .ends > .text {
+    grid-column: 1 / -1;
+  }
+
+  .honest-columns,
+  .run-zones,
+  .record-body {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .run-zones {
+    gap: 1.8rem;
+  }
+
+  .shots figure:first-of-type,
+  .shots figure:last-of-type {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 640px) {
+  .brief,
+  .asks li {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .beads {
+    grid-template-columns: repeat(14, minmax(0, 1fr));
+    gap: 6px;
+  }
+
+  .run-choice {
+    flex: 1 1 100%;
+  }
+
+  .guards,
+  .guards-model {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  /* Guards as a short list on a phone; the model takes its own place between them. */
+  .guards {
+    border: 0;
+    border-inline-start: var(--thick) solid var(--i);
+    padding-inline-start: 1.6rem;
+    gap: 0.9rem;
+  }
+
+  .guards li {
+    grid-column: 1;
+    padding: 0;
+  }
+
+  .guards li::after {
+    inset-block: 0.35em auto;
+    inset-inline-start: -1.6rem;
+    width: 1.1rem;
+    height: var(--thick);
+  }
+
+  .guards-model {
+    display: none;
+  }
+
+  .next-link {
+    height: clamp(18rem, 52svh, 30rem);
+  }
+}

@@ -1,5 +1,6 @@
 import { blogPosts } from "@/data/blog";
 import { blogTranslationsAr } from "@/data/blog.ar";
+import { getExperience } from "@/data/experience";
 import { getProjects } from "@/data/projects";
 import { footerNav } from "@/data/site";
 import { localizeHref, type Locale } from "@/lib/i18n/config";
@@ -20,12 +21,19 @@ export type SearchIndexItem = {
  */
 export function buildSearchIndex(locale: Locale): SearchIndexItem[] {
   const dict = getDictionary(locale);
+  // Work experience lives on the Resume page: its employers and titles, in
+  // both languages, lead a search for them there.
+  const experience = [
+    "experience work job role employer career خبرة الخبرة العملية وظيفة عمل",
+    ...getExperience("en").map((role) => `${role.company} ${role.title}`),
+    ...getExperience("ar").map((role) => role.title)
+  ].join(" ");
 
   const pages: SearchIndexItem[] = footerNav.map((item) => ({
     id: `page-${item.key}`,
     group: "pages",
     label: dict.nav[item.key],
-    keywords: `${item.key} ${item.href}`,
+    keywords: item.key === "resume" ? `${item.key} ${item.href} ${experience}` : `${item.key} ${item.href}`,
     href: localizeHref(item.href, locale)
   }));
 

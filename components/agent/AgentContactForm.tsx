@@ -2,14 +2,12 @@
 
 import Link from "next/link";
 import { ArrowLeft, Send, X } from "lucide-react";
-import { useEffect, useRef, useState, type FormEvent } from "react";
+import { useEffect, useRef } from "react";
+import { useGuideMessage } from "@/components/agent/useGuideMessage";
 import { useI18n } from "@/components/i18n/LocaleProvider";
 import { useTurnstile } from "@/components/security/useTurnstile";
 import { siteConfig } from "@/data/site";
-import { trackEvent } from "@/lib/analytics";
-import { AGENT_CONTACT_INTENTS, CONTACT_MAX_LENGTHS, type AgentContactIntent } from "@/lib/contact";
-
-type Status = "idle" | "success" | "error" | "unverified" | "rate_limited" | "invalid";
+import { AGENT_CONTACT_INTENTS, CONTACT_MAX_LENGTHS } from "@/lib/contact";
 
 /** A short message form inside the guide. Delivered by email, never to the AI. */
 export function AgentContactForm({ onClose }: { onClose: () => void }) {
@@ -17,67 +15,13 @@ export function AgentContactForm({ onClose }: { onClose: () => void }) {
   const c = t.agent.contactForm;
   const nameInputRef = useRef<HTMLInputElement>(null);
   const { containerRef, getToken } = useTurnstile();
-  const [intent, setIntent] = useState<AgentContactIntent | null>(null);
-  const [isSending, setIsSending] = useState(false);
-  const [status, setStatus] = useState<Status>("idle");
+  const { intent, choose, isSending, status, submit } = useGuideMessage({ locale, getToken });
 
   useEffect(() => {
     if (intent) {
       nameInputRef.current?.focus();
     }
   }, [intent]);
-
-  async function handleSubmit(event: FormEvent<HTMLFormElement>) {
-    event.preventDefault();
-
-    if (!intent || isSending) return;
-
-    const form = event.currentTarget;
-    const formData = new FormData(form);
-
-    setIsSending(true);
-    setStatus("idle");
-
-    try {
-      const turnstileToken = await getToken();
-      const response = await fetch("/api/contact", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          name: formData.get("name"),
-          email: formData.get("email"),
-          company: formData.get("company"),
-          interestType: intent,
-          message: formData.get("message"),
-          website: formData.get("website"),
-          source: "agent-abdulelah",
-          locale,
-          turnstileToken
-        })
-      });
-
-      if (response.ok) {
-        form.reset();
-        setStatus("success");
-        trackEvent("contact_submitted", { source: "guide" });
-        return;
-      }
-
-      setStatus(
-        response.status === 403
-          ? "unverified"
-          : response.status === 429
-            ? "rate_limited"
-            : response.status === 400
-              ? "invalid"
-              : "error"
-      );
-    } catch {
-      setStatus("error");
-    } finally {
-      setIsSending(false);
-    }
-  }
 
   const fieldClass = "field-control h-11";
 
@@ -105,17 +49,14 @@ export function AgentContactForm({ onClose }: { onClose: () => void }) {
       </div>
 
       {intent ? (
-        <form className="mt-4 grid gap-3" onSubmit={handleSubmit}>
+        <form className="mt-4 grid gap-3" onSubmit={submit}>
           <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-white/10 bg-white/[0.035] px-3 py-2">
             <p className="text-xs text-paper-dim">
               {c.intentLabel}: <span className="font-semibold text-accent-soft">{c.intents[intent]}</span>
             </p>
             <button
               type="button"
-              onClick={() => {
-                setIntent(null);
-                setStatus("idle");
-              }}
+              onClick={() => choose(null)}
               className="focus-ring inline-flex min-h-9 items-center gap-1 rounded-full px-2 text-xs font-semibold text-accent-soft transition hover:text-paper"
             >
               <ArrowLeft className="h-3 w-3 rtl:-scale-x-100" aria-hidden="true" />
@@ -227,7 +168,7 @@ export function AgentContactForm({ onClose }: { onClose: () => void }) {
               <button
                 key={option}
                 type="button"
-                onClick={() => setIntent(option)}
+                onClick={() => choose(option)}
                 className="focus-ring min-h-11 rounded-xl border border-white/[0.12] bg-white/[0.035] px-3 py-2 text-start text-xs font-semibold leading-5 text-paper transition hover:border-accent/40 hover:bg-accent/10"
               >
                 {c.intents[option]}

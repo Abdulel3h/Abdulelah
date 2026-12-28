@@ -39,7 +39,10 @@ export function mixed(text: string, locale: Locale = "ar"): ReactNode {
   while ((match = pattern.exec(text))) {
     const start = match.index;
     let before = text.slice(cursor, start);
-    const run = match[0];
+    // A name keeps its own dots («ESAP.AI»), but the full stop that ends the
+    // sentence after it belongs to the Arabic text: inside the isolate it
+    // would be drawn on the wrong side of the name.
+    const run = arabic ? match[0].replace(/\.+$/, "") : match[0];
 
     if (arabic && run.includes(" ") && PROCLITIC.test(before)) {
       before += NNBSP;

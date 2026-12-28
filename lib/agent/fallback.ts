@@ -1,4 +1,5 @@
 import { getBlogPostBySlug } from "@/data/blog";
+import { getExperience } from "@/data/experience";
 import { getProject, getProjectBySlug, projectCounts } from "@/data/projects";
 import { siteConfig } from "@/data/site";
 import {
@@ -63,6 +64,72 @@ function blogPostSummary(slug: string) {
   }
 
   return `Read "${post.title}" in Abdulelah's notes. ${post.excerpt} Key takeaway: ${post.content.takeaway}`;
+}
+
+const EXPERIENCE_TERMS = [
+  "esap",
+  "bookik",
+  "where does he work",
+  "where is he working",
+  "where he works",
+  "current role",
+  "current job",
+  "current employer",
+  "employer",
+  "work experience",
+  "work history",
+  "employment",
+  "cooperative training"
+];
+
+// Already normalized the way normalizeArabicMessage leaves a message.
+const ARABIC_EXPERIENCE_TERMS = [
+  "esap",
+  "bookik",
+  "وين يشتغل",
+  "وين يعمل",
+  "اين يعمل",
+  "وظيفته",
+  "عمله الحالي",
+  "جهة عمله",
+  "الخبرة العملية",
+  "خبرته العملية",
+  "تدريب تعاوني"
+];
+
+/**
+ * Where he works and where he trained, from data/experience.ts only. The
+ * current role has no description on record, so the answer says so instead
+ * of describing the work.
+ */
+function getExperienceResponse(locale: "en" | "ar") {
+  const [current, ...past] = getExperience(locale);
+
+  if (locale === "ar") {
+    return [
+      `وظيفة عبدالإله الحالية: ${current.title} في ${current.company}.`,
+      "لا يذكر الموقع عن هذه الوظيفة غير جهة العمل والمسمى، فلا أصف العمل فيها.",
+      "",
+      ...past.map(
+        (role) =>
+          `قبلها: ${role.title} في ${role.company} (${[role.period, role.type].filter(Boolean).join("، ")})${role.summary ? ` — ${role.summary}` : ""}`
+      ),
+      "",
+      "أما المشاريع الثمانية في الموقع فأعمال مستقلة: أكاديمية وختامية ومن هاكاثونات. وتجد الخبرة العملية كاملة في صفحة السيرة الذاتية."
+    ].join("\n");
+  }
+
+  return [
+    `Abdulelah's current role is ${current.title} at ${current.company}.`,
+    "This site records the employer and the title only, so I can't describe the work there.",
+    "",
+    ...past.map(
+      (role) =>
+        `Before that: ${role.title} at ${role.company} (${[role.period, role.type].filter(Boolean).join(", ")})${role.summary ? ` — ${role.summary}` : ""}`
+    ),
+    "",
+    "The eight projects on this site are independent work: academic, capstone and hackathon builds. The Resume page lists his experience in full."
+  ].join("\n");
 }
 
 function normalizeArabicMessage(message: string) {
@@ -419,6 +486,10 @@ function getArabicFallbackAgentResponse(message: string) {
     ].join("\n");
   }
 
+  if (includesAny(normalized, ARABIC_EXPERIENCE_TERMS)) {
+    return getExperienceResponse("ar");
+  }
+
   if (includesAny(normalized, ["يعرف", "مهارات", "خبرته", "وش عنده", "وش يميز"])) {
     return [
       "يركز عبدالإله على بناء حلول AI تطبيقية مرتبطة بمشكلات حقيقية.",
@@ -435,7 +506,7 @@ function getArabicFallbackAgentResponse(message: string) {
   }
 
   return [
-    "عبدالإله الخثعمي مهندس ذكاء اصطناعي تطبيقي في الرياض، وخريج نظم المعلومات من جامعة بيشة.",
+    "عبدالإله الخثعمي مهندس ذكاء اصطناعي تطبيقي في ESAP.AI، مقيم في الرياض، وخريج نظم المعلومات من جامعة بيشة.",
     "",
     `في أعماله ${projectCounts.total} مشاريع تطبيقية: ${projectCounts.prototypes} نماذج أولية عاملة (${projectCounts.publicRepositories} منها بكود منشور) و${projectCounts.concepts} تصوّرات.`,
     "- Raqmi (رقمي): دعم عملاء بلغتين، النموذج يقترح والنظام يقرّر (مشروع ختامي في أكاديمية سدايا)",
@@ -530,6 +601,10 @@ export function getFallbackAgentResponse(
       mentionedProjects[0],
       getRequestedProjectDepth(resolvedMessage)
     );
+  }
+
+  if (includesAny(normalized, EXPERIENCE_TERMS)) {
+    return getExperienceResponse("en");
   }
 
   if (isRecruiterModeRequest(resolvedMessage)) {
@@ -685,8 +760,8 @@ export function getFallbackAgentResponse(
   }
 
   if (includesAny(normalized, ["30 seconds", "quick summary", "summarize", "summary", "who is"])) {
-    return "Abdulelah Alkhathami is an Applied AI Engineer in Riyadh — Arabic-first LLM applications and AI agents — and an Information Systems graduate of the University of Bisha. His portfolio has eight applied AI projects: five working prototypes, all with public code (Raqmi, ChatUB, Althil, Absher Insight AI and Stadium), and three concepts. He reached the Top 30 of SDAIA x Microsoft's AthkaU with his team and has built prototypes at national hackathons, including KFUPM x Google Cloud and Absher x Tuwaiq.";
+    return "Abdulelah Alkhathami is an Applied AI Engineer at ESAP.AI, based in Riyadh — Arabic-first LLM applications and AI agents — and an Information Systems graduate of the University of Bisha. His portfolio has eight applied AI projects: five working prototypes, all with public code (Raqmi, ChatUB, Althil, Absher Insight AI and Stadium), and three concepts. He reached the Top 30 of SDAIA x Microsoft's AthkaU with his team and has built prototypes at national hackathons, including KFUPM x Google Cloud and Absher x Tuwaiq.";
   }
 
-  return "Abdulelah Alkhathami is an Applied AI Engineer focused on practical, context-aware AI. His portfolio spans eight applied projects across retail support, education, security, computer vision, sustainability, legal tech, fintech and immersive learning — five working prototypes and three concepts. A strong starting point is Raqmi, ChatUB, Althil, Stadium and Absher Insight AI (all with public code), followed by the resume page for the two role-specific CVs.";
+  return "Abdulelah Alkhathami is an Applied AI Engineer at ESAP.AI, focused on practical, context-aware AI. His portfolio spans eight applied projects across retail support, education, security, computer vision, sustainability, legal tech, fintech and immersive learning — five working prototypes and three concepts. A strong starting point is Raqmi, ChatUB, Althil, Stadium and Absher Insight AI (all with public code), followed by the resume page for the two role-specific CVs.";
 }

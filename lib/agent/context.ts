@@ -1,5 +1,6 @@
 import { achievements } from "@/data/achievements";
 import { blogPosts } from "@/data/blog";
+import { currentRole, workExperience } from "@/data/experience";
 import { projects } from "@/data/projects";
 import { siteConfig } from "@/data/site";
 import { skillGroups } from "@/data/skills";
@@ -471,6 +472,24 @@ export function buildPortfolioContext() {
     .map((event) => `- ${event.year}: ${event.title}. ${event.description}`)
     .join("\n");
 
+  // Only what data/experience.ts records: a role with no summary gets none.
+  const experienceContext = workExperience
+    .map((role) =>
+      [
+        `- ${role.title} at ${role.company} (${role.current ? "current role" : role.period})`,
+        role.type ? `  Type: ${role.type}` : null,
+        role.location ? `  Location: ${role.location}` : null,
+        role.summary ? `  Summary: ${role.summary}` : null,
+        role.highlights.length > 0 ? `  Work: ${role.highlights.join(" ")}` : null,
+        role.current && !role.summary
+          ? "  Details: none on record — the site states the employer and the title only."
+          : null
+      ]
+        .filter(Boolean)
+        .join("\n")
+    )
+    .join("\n");
+
   const blogContext = blogPosts
     .map(
       (post) =>
@@ -502,14 +521,18 @@ export function buildPortfolioContext() {
   return [
     "PROFILE",
     `Name: ${siteConfig.name}`,
-    `Role: ${siteConfig.role}`,
+    `Role: ${currentRole.title} at ${currentRole.company} (current role)`,
     "Education: Information Systems graduate from University of Bisha",
     `Location: ${siteConfig.location}`,
     "GitHub profile: available through an action button.",
     "LinkedIn profile: available through an action button.",
-    "Positioning: Applied AI Engineer — Arabic-first LLM applications and AI agents. Open to AI engineering roles and applied-AI collaborations. Lead with the name (Abdulelah Alkhathami) and his work, never with 'Junior'.",
+    `Positioning: ${currentRole.title} at ${currentRole.company} — Arabic-first LLM applications and AI agents. He works full time, so never present him as job-seeking or as an internship or COOP candidate; he is open to conversations with teams bringing AI into customer-facing work in Saudi Arabia, through the contact page. Lead with the name (Abdulelah Alkhathami) and his work, never with 'Junior'.`,
+    `Experience rule: Abdulelah's current role is ${currentRole.title} at ${currentRole.company}. The site records only the employer, the title and that the role is current. Never describe his work, team, clients, products, tools or start date at ${currentRole.company}, never speak for ${currentRole.company}, and say plainly that the site does not cover it when asked. The eight portfolio projects are independent academic, capstone and hackathon work: never present them as ${currentRole.company} work. BOOKIK was a five-month cooperative training, not an engineering job: describe it only with the lines under EXPERIENCE.`,
     "Evidence rule: eight applied AI projects — five working prototypes (Raqmi, ChatUB, Althil, Absher Insight AI, Stadium) and three concepts (Qanouni, Virtual Astronauts, Medad). All five prototypes have public code; the concepts have none. Never call any project shipped, launched, deployed, live or in production, and never invent users, accuracy or impact numbers.",
     "Raqmi rule: Raqmi is Abdulelah's SDAIA Academy LLM Application Engineering capstone — bilingual retail support for a fictional store, on fictional in-memory data, not deployed and with no real users. Its principle: the model proposes a tool call; application code decides whether it runs. Give its figures only with their scope and as counts, never as percentages or as accuracy: in one captured run DeepSeek and ALLaM each passed 51 of 56 exact-case Golden Set checks (five FAQ cases failed per model; 24 of 24 in the high-risk slice); a live DeepSeek lookup of another customer's order (5521) was denied by application authorization; the guardrail figures (32 of 32 attacks blocked, 0 of 32 legitimate requests blocked) come from a deterministic offline corpus and do not mean every attack is stopped; native tool-calling evidence is DeepSeek only, and ALLaM's native tool calling is untested.",
+    "",
+    "EXPERIENCE",
+    experienceContext,
     "",
     "CONTACT ROUTING",
     "Share the email address that matches the visitor's intent. You may write these email addresses directly in your answer text.",
