@@ -6,7 +6,7 @@ import { lightAsked, lightNow } from "@/lib/lens/now";
 import { nearest, onwards, plateOf } from "@/lib/lens/palette";
 import { glassOver, type Hour } from "@/lib/madda/hours";
 import { clamp, follow, lerp, seg, smooth } from "@/lib/madda/motion";
-import { beatAt, chapterAt, handAt, PHASES, REST, spans, type Beat, type Span } from "@/lib/madda/reel-plan";
+import { beatAt, chapterAt, CUE_EVENT, handAt, PHASES, REST, spans, type Beat, type Span } from "@/lib/madda/reel-plan";
 
 /**
  * The home's one stage. Scrolling is always the browser's own; this follows it
@@ -164,6 +164,7 @@ export function startReel(root: HTMLElement): () => void {
             kind: "scene",
             id,
             hour: part.hour,
+            cue: part.element.dataset.cue,
             built: beat.open,
             // Scrolling moves the sun, from the first shade to the last.
             day: clamp(seg(phase, PHASES.open[0], PHASES.hand[0]), 0.001, 1),
@@ -352,6 +353,7 @@ export function startReel(root: HTMLElement): () => void {
   document.addEventListener("click", onClick);
   stage.addEventListener("focusin", onFocus);
   stage.addEventListener(LENS_EVENT, onLens);
+  stage.addEventListener(CUE_EVENT, wake);
   wake();
 
   return () => {
@@ -365,6 +367,7 @@ export function startReel(root: HTMLElement): () => void {
     document.removeEventListener("click", onClick);
     stage.removeEventListener("focusin", onFocus);
     stage.removeEventListener(LENS_EVENT, onLens);
+    stage.removeEventListener(CUE_EVENT, wake);
     delete html.dataset.at;
     delete html.dataset.now;
     delete html.dataset.glass;

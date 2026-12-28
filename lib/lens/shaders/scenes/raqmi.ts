@@ -5,6 +5,12 @@ import type { Label } from "../../scenes";
 export const PERIOD = 18;
 export const POSTER = 12.45;
 
+/** What the reader can ask for: the refused order just before the glass, or the caller's own, one after another. */
+export const CUES = {
+  denied: { at: 10.1, still: 14.5, only: "denied" },
+  allowed: { at: 1.7, still: 4.5, until: 7.7, only: "allowed" }
+};
+
 const GAP = 0.42; // between orders
 const STOP = 0.145; // where the refused one meets the glass
 const BAY: Vec2 = [0.34, 0.43];

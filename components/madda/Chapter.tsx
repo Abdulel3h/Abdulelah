@@ -29,6 +29,8 @@ export function Chapter({
   action,
   aperture,
   children,
+  trial,
+  cue,
   className
 }: {
   id: string;
@@ -47,6 +49,10 @@ export function Chapter({
   aperture?: ApertureKind;
   /** Laid over the plate: the labels of its scene. */
   children?: ReactNode;
+  /** Something to try, in the place of the facts. */
+  trial?: ReactNode;
+  /** The moment its scene begins with. */
+  cue?: string;
   className?: string;
 }) {
   const hourName = hours[hour].name[locale];
@@ -62,6 +68,7 @@ export function Chapter({
       data-tall={length[1]}
       data-scene={id}
       data-aperture={aperture}
+      data-cue={cue}
     >
       <div className="frame">
         <h2 id={`${id}-title`} className="sr">
@@ -69,10 +76,10 @@ export function Chapter({
         </h2>
         <Word word={word} locale={locale} size={size} />
         {statement ? (
-          <div className="say">
+          <div className={cn("say", trial ? "say-trial" : null)}>
             <div>
               <p className="statement">{statement}</p>
-              {facts ? <p className="facts">{facts}</p> : null}
+              {facts && !trial ? <p className="facts">{facts}</p> : null}
             </div>
             {action ? (
               <div className="leave">
@@ -85,6 +92,7 @@ export function Chapter({
                 </Glass>
               </div>
             ) : null}
+            {trial}
           </div>
         ) : null}
       </div>
