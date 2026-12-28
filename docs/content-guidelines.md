@@ -28,13 +28,35 @@ November 2026, AthkaU date: SDAIA's training completion certificate ("The Prepar
 
 October 2026: Althil was published as `Abdulel3h/Althil` (README states "Status: hackathon prototype" and lists every simulated input), so its evidence type is now a public repository.
 
+## Work experience
+
+`data/experience.ts` is the one source for the roles the site names: the opening's role line, the About facts and path, the Resume glance and Experience section, the shell (`whoami`, `experience`), the Person structured data (`jobTitle`, `worksFor`), the search index and the guide's context all restate it, and `tests/unit/experience.test.ts` fails if any of them drifts.
+
+| Role | Status on the site | Source |
+| --- | --- | --- |
+| Applied AI Engineer, ESAP.AI | Current role | Stated by Abdulelah, December 2026. His LinkedIn profile (read 23 December 2026) does not list it yet. |
+| AI Solutions Intern, BOOKIK (January – May 2026) | Past role, cooperative training | His live LinkedIn profile, read 23 December 2026 through his LinkedIn MCP server |
+
+Rules:
+
+- **ESAP.AI: employer, title and "current" only.** No start date, location, employment type or description is on record, so none is shown and the guide is told not to describe the work. Add `start`, a `summary` and `highlights` to the record when Abdulelah supplies them; nothing else needs to change.
+- **BOOKIK restates LinkedIn's current words** (developed, integrated, refined, tested, contributed, prepared) and adds nothing to them. If the LinkedIn entry changes, change `data/experience.ts` to match; never strengthen it beyond LinkedIn. It is a cooperative training, not an engineering job.
+- The eight projects are independent academic, capstone and hackathon work. Never present one as an employer's work; the Resume page says so under the roles.
+- A role's dates are Gregorian months with Western digits. A current role with no start date prints "Present" / «حاليًّا».
+
+Recognition from LinkedIn (read 23 December 2026): the Honors section records "Finalist (Top 25 Teams), Intelligent Planet Hackathon" (issued by KFUPM, February 2026) and "Top 10 Project, Biban 25" (Monsha’at, January 2026, for Medad), each with an issuer and a date, so both are in `data/achievements.ts`. LinkedIn dates the AthkaU Top 30 May 2025; the site keeps 2024 from SDAIA's certificate until a dated announcement says otherwise. The six LinkedIn certificates appear in the CVs only.
+
+## CVs
+
+`scripts/generate-cv.mjs` (`npm run cv`) prints both CVs in Chrome from one layout. They restate `data/experience.ts`, `data/projects.ts`, `data/achievements.ts` and the LinkedIn read above, and follow the same evidence rules: no project is called deployed, Althil lists only what its code shows, concepts are labelled concepts, and nothing is said about the work at ESAP.AI. Re-run the script after a fact changes, then update `resume.fileMeta` if the size moves.
+
 ## Terminology
 
 - **Resume** names the page and its navigation item. **CV** names the two downloadable documents: *AI Engineer CV* and *AI Specialist CV*. "Résumé" is not used.
 - **Abdulelah's guide** / **دليل عبدالإله** is the AI assistant; its launcher reads **Ask Abdulelah** / **اسأل عبدالإله**.
 - **Notes** / **ملاحظات** is the blog; its URL stays `/blog`.
-- Positioning line: **Applied AI Engineer · Arabic-first LLM applications & AI agents**.
-- Availability: **Open to AI engineering roles & collaborations**.
+- Positioning line: **Applied AI Engineer at ESAP.AI · Arabic-first LLM applications & AI agents**. The employer comes from the current role in `data/experience.ts`; change both together.
+- Availability: he works full time, so the site never says he is looking for a job or offers him as an internship or COOP candidate. It says he is **open to conversations with teams bringing AI into customer-facing work in Saudi Arabia** (his LinkedIn About).
 
 ## Arabic
 

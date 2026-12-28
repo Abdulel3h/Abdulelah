@@ -86,9 +86,9 @@ export const en = {
     conceptVisualizationNote: "Illustrative sketch of the idea — not a product screenshot."
   },
   home: {
-    metaTitle: "Abdulelah Alkhathami — Applied AI Engineer · Arabic-first LLM apps & AI agents",
+    metaTitle: "Abdulelah Alkhathami — Applied AI Engineer at ESAP.AI · Arabic-first LLM apps & AI agents",
     metaDescription:
-      "Abdulelah Alkhathami is an Applied AI Engineer in Riyadh — Arabic-first LLM applications and AI agents. Explore eight applied AI projects, the evidence behind each, and two role-specific CVs."
+      "Abdulelah Alkhathami is an Applied AI Engineer at ESAP.AI, based in Riyadh — Arabic-first LLM applications and AI agents. Explore eight applied AI projects, the evidence behind each, and two role-specific CVs."
   },
   projectsPage: {
     metaTitle: "Projects",
@@ -101,7 +101,7 @@ export const en = {
   about: {
     metaTitle: "About",
     metaDescription:
-      "Abdulelah Alkhathami is an Applied AI Engineer from Riyadh — how he thinks, how he works, and the path from his first hackathon to eight applied AI projects.",
+      "Abdulelah Alkhathami is an Applied AI Engineer at ESAP.AI, from Riyadh — how he thinks, how he works, and the path from his first hackathon to eight applied AI projects and his current role.",
     cueTitle: "Prefer the two-minute version?",
     cueBody: "Ask the guide how Abdulelah thinks, what he cares about and where he’s strongest.",
     cuePrompt: "Give me the two-minute overview of who Abdulelah is, how he thinks, and where he’s strongest.",
@@ -110,14 +110,16 @@ export const en = {
   resume: {
     metaTitle: "Resume",
     metaDescription:
-      "Abdulelah Alkhathami at a glance — focus, education, evidence and recognition — plus two role-specific CVs to download.",
+      "Abdulelah Alkhathami at a glance — current role, experience, education, evidence and recognition — plus two role-specific CVs to download.",
+    // "Now" restates the current role in data/experience.ts.
     glance: [
-      { label: "Now", value: "Applied AI Engineer — Arabic-first LLM applications and AI agents" },
-      { label: "Looking for", value: "AI engineering roles and applied-AI collaborations" },
+      { label: "Now", value: "Applied AI Engineer at ESAP.AI" },
+      { label: "Focus", value: "Arabic-first LLM applications and AI agents" },
+      { label: "Open to", value: "Conversations with teams bringing AI into customer-facing work in Saudi Arabia" },
       { label: "Education", value: "Information Systems — University of Bisha, 2026" },
       { label: "Based in", value: "Riyadh, Saudi Arabia" },
       { label: "Selected work", value: "Eight applied AI projects: five working prototypes, three concepts" },
-      { label: "Recognition", value: "Top 30 — SDAIA × Microsoft AthkaU" },
+      { label: "Recognition", value: "Finalist — Intelligent Planet Hackathon · Top 10 — Biban 25 · Top 30 — AthkaU" },
       { label: "Code", value: "Public repositories for Raqmi, ChatUB, Althil, Absher Insight AI and Stadium" }
     ],
     versions: [
@@ -136,7 +138,7 @@ export const en = {
         button: "Download the Specialist CV"
       }
     ],
-    fileMeta: "PDF · 64 KB · English",
+    fileMeta: "PDF · 270 KB · English",
     cueTitle: "Not sure which one fits?",
     cueBody: "Tell the guide the role you’re hiring for and it will point you to the right CV.",
     cuePrompt: "Which CV should I download — the AI Engineer or the AI Specialist version? Help me decide for the role I’m hiring for.",

@@ -1,0 +1,1675 @@
+/*
+ * Everything but the home and the projects list: how a page opens, and the
+ * paper sheet that rises over its opening to be read.
+ *
+ *   1. The sheet
+ *   2. A section           its title keeps its place while the text beside it moves
+ *   3. What a section holds
+ *   4. The line as a way   stations on the word's own line
+ *   5. A wall              one sentence, read alone
+ *   6. How a page opens    the word, and what stands on its line
+ *   7. What the pages hold lists, tables, notes and the contact form
+ *   8. Printed             the resume as a clean document
+ */
+
+/* --------------------------------------------------------- 1. the sheet */
+
+.paper,
+.front {
+  --round: 28px;
+}
+
+.paper {
+  --side: max(var(--pad), calc((100vw - 1920px) / 2 + 67px));
+  --gap: clamp(4.6rem, 10vw, 10rem);
+  --ink: var(--text);
+  --sky: rgb(27 63 224 / 0.07);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--gap);
+  padding: clamp(3.6rem, 8vw, 8rem) var(--side) var(--gap);
+  border-radius: var(--round) var(--round) 0 0;
+  box-shadow: 0 -1px 0 rgb(255 255 255 / 0.5), 0 -14px 44px rgb(10 16 34 / 0.13);
+  color: var(--ink);
+}
+
+/* Between two sheets, the sky on its own. */
+:is(.principle, .wall, .front-note, .shelf) {
+  background: var(--grain), linear-gradient(in oklab, var(--zenith), color-mix(in oklab, var(--zenith) 24%, var(--horizon)));
+}
+
+.shelf {
+  background: var(--grain), linear-gradient(in oklab, #070915, var(--horizon));
+}
+
+/* ------------------------------------------------------- 2. a section */
+
+.part {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: clamp(1.2rem, 2.4vw, 2.4rem) clamp(1.2rem, 2.4vw, 2.6rem);
+  align-items: start;
+}
+
+.part-title {
+  grid-column: 1 / span 4;
+  position: sticky;
+  top: 118px;
+  color: var(--i);
+  font-size: clamp(2rem, 3.7vw, 4.2rem);
+  font-weight: 700;
+  line-height: 1.22;
+  text-wrap: balance;
+}
+
+.part-body {
+  grid-column: 5 / -1;
+}
+
+.part-lead {
+  max-width: 34em;
+  font-size: clamp(1.1875rem, 1.65vw, 1.55rem);
+  line-height: 1.65;
+  text-wrap: pretty;
+}
+
+.part-lead + * {
+  margin-block-start: clamp(1.4rem, 2.6vw, 2.6rem);
+}
+
+/* A section whose drawing needs the whole width. */
+.part-wide {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.part-wide > * {
+  grid-column: 1;
+}
+
+.part-wide .part-title {
+  position: static;
+  max-width: 18em;
+}
+
+.part-head {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 1.2rem clamp(1.2rem, 2.4vw, 2.6rem);
+}
+
+.part-head .part-title {
+  grid-column: span 4;
+}
+
+.part-head .part-lead {
+  grid-column: 5 / -1;
+}
+
+.part-head .part-lead p + p {
+  margin-block-start: 0.8em;
+}
+
+/* --------------------------------------------- 3. what a section holds */
+
+.text {
+  max-width: 62ch;
+  font-size: 1.125rem;
+  line-height: 1.8;
+  text-wrap: pretty;
+}
+
+.text + .text {
+  margin-block-start: 1em;
+}
+
+.small-title {
+  margin-block: clamp(1.8rem, 3vw, 3rem) 0.5rem;
+  color: var(--i);
+  font-size: 1.125rem;
+  font-weight: 700;
+}
+
+.points {
+  display: grid;
+  gap: 0.7rem;
+  max-width: 62ch;
+  font-size: 1.125rem;
+  line-height: 1.65;
+}
+
+.points li {
+  position: relative;
+  padding-inline-start: 1.7rem;
+}
+
+/* A short piece of the line, where others put a dot. */
+.points li::before {
+  content: "";
+  position: absolute;
+  inset-block-start: 0.68em;
+  inset-inline-start: 0;
+  width: 0.95rem;
+  height: 0.28rem;
+  background: var(--i);
+}
+
+.columns {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr));
+  gap: clamp(1.6rem, 3vw, 3rem) clamp(1.5rem, 3.4vw, 3.6rem);
+}
+
+.columns h3 {
+  color: var(--i);
+  font-size: clamp(1.25rem, 1.8vw, 1.7rem);
+  line-height: 1.4;
+}
+
+.columns > li {
+  padding-block-start: 1.1rem;
+  border-block-start: 1px solid var(--hair);
+}
+
+.columns p {
+  margin-block-start: 0.4rem;
+  font-size: 1.0625rem;
+  line-height: 1.75;
+}
+
+.columns + .text {
+  margin-block-start: clamp(1.4rem, 2.4vw, 2.4rem);
+}
+
+/* A door: a whole row that opens something. */
+.doors {
+  display: grid;
+  border-block-start: 1px solid var(--hair);
+}
+
+.doors > li {
+  border-block-end: 1px solid var(--hair);
+}
+
+.door > span > span,
+.door bdi {
+  color: var(--second);
+}
+
+.door {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.2rem;
+  padding: 1.15rem 0.25rem 1.25rem;
+  line-height: 1.6;
+}
+
+.door b {
+  display: block;
+  color: var(--i);
+  font-size: 1.1875rem;
+}
+
+.door .icon {
+  width: 26px;
+  height: 26px;
+  color: var(--i);
+}
+
+a.door {
+  transition: background-color 0.18s linear;
+}
+
+a.door:hover {
+  background: var(--sky);
+}
+
+@media (max-width: 900px) {
+  .part,
+  .part-head {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .part > *,
+  .part-head > *,
+  .part-head .part-title,
+  .part-head .part-lead {
+    grid-column: 1;
+  }
+
+  .part-title {
+    position: static;
+  }
+}
+
+/* --------------------------------------------- 4. the line, as a way */
+
+/* The way through: stations on one line, and a post where the system decides. */
+.stations {
+  --thick: 3px;
+  --ring: 19px;
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(var(--n), minmax(0, 1fr));
+  gap: 0 clamp(1rem, 2vw, 2.4rem);
+  padding-block-start: calc(var(--ring) + clamp(1rem, 1.8vw, 1.9rem));
+}
+
+.stations::before {
+  content: "";
+  position: absolute;
+  inset-block-start: calc(var(--ring) / 2 - var(--thick) / 2);
+  inset-inline: 0 calc(var(--side) * -1);
+  height: var(--thick);
+  background: var(--i);
+  transform-origin: calc((1 - var(--d)) * 50%) 50%;
+}
+
+.station {
+  position: relative;
+}
+
+.station::before {
+  content: "";
+  position: absolute;
+  inset-block-end: calc(100% + clamp(1rem, 1.8vw, 1.9rem));
+  inset-inline-start: 0;
+  width: var(--ring);
+  height: var(--ring);
+  border: var(--thick) solid var(--i);
+  border-width: 5px;
+  border-radius: 50%;
+  background: var(--g);
+}
+
+.station-name {
+  color: var(--i);
+  font-size: clamp(1.25rem, 1.7vw, 1.7rem);
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.station-body {
+  margin-block-start: 0.35rem;
+  font-size: 1.125rem;
+  line-height: 1.65;
+}
+
+.station-body li + li {
+  margin-block-start: 0.35rem;
+}
+
+.station-gate::after {
+  content: "";
+  position: absolute;
+  inset-block-end: calc(100% + clamp(1rem, 1.8vw, 1.9rem) + var(--ring) / 2 + var(--thick) / 2 - 1px);
+  inset-inline-start: calc(var(--ring) / 2 - var(--thick) / 2);
+  width: var(--thick);
+  height: clamp(2.2rem, 3.4vw, 3.4rem);
+  background: var(--i);
+  transform-origin: bottom;
+}
+
+.stations:has(.station-gate) {
+  margin-block-start: clamp(2.6rem, 5vw, 5rem);
+}
+
+html[data-motion] .stations:not([data-seen])::before {
+  transform: scaleX(0);
+}
+
+html[data-motion] .stations:not([data-seen]) .station-gate::after {
+  transform: scaleY(0);
+}
+
+html[data-motion] .stations::before {
+  transition: transform 1.2s var(--out);
+}
+
+html[data-motion] .station-gate::after {
+  transition: transform 0.7s var(--out) 0.55s;
+}
+
+@media (max-width: 900px) {
+  .stations {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.8rem;
+    padding: 0;
+    padding-inline-start: calc(var(--ring) + 1.2rem);
+  }
+
+  .stations::before {
+    inset-block: 0 -1rem;
+    inset-inline: calc(var(--ring) / 2 - var(--thick) / 2) auto;
+    width: var(--thick);
+    height: auto;
+    transform-origin: top;
+  }
+
+  html[data-motion] .stations:not([data-seen])::before {
+    transform: scaleY(0);
+  }
+
+  .station::before {
+    inset-block: 0 auto;
+    inset-inline-start: calc((var(--ring) + 1.2rem) * -1);
+  }
+
+  /* The line runs down now, so the post lies across it. */
+  .station-gate::after {
+    inset-block: calc(var(--ring) / 2 - var(--thick) / 2) auto;
+    inset-inline-start: calc((var(--ring) + 1.2rem) * -1 - 6px);
+    width: calc(var(--ring) + 12px);
+    height: var(--thick);
+  }
+
+  html[data-motion] .stations:not([data-seen]) .station-gate::after {
+    transform: scaleX(0);
+  }
+
+  .stations:has(.station-gate) {
+    margin-block-start: 0;
+  }
+}
+
+/* ----------------------------------------------------------- 5. a wall */
+
+/* Two lines at the size of a wall. */
+.principle {
+  margin-inline: calc(var(--side) * -1);
+  padding: clamp(4rem, 9vw, 9rem) var(--side) clamp(3.4rem, 7vw, 7rem);
+}
+
+.principle h2 {
+  font-size: 1.125rem;
+  font-weight: 700;
+}
+
+.principle-lines {
+  margin-block: 0.6rem clamp(1.4rem, 2.6vw, 2.6rem);
+  font-size: clamp(2.6rem, 9.4vw, 10.5rem);
+  font-weight: 700;
+  line-height: 1.16;
+}
+
+.principle-lines > span {
+  display: block;
+}
+
+.principle .text {
+  color: inherit;
+  font-size: clamp(1.125rem, 1.5vw, 1.4rem);
+  max-width: 56ch;
+}
+
+/* One sentence, read alone. */
+.wall {
+  position: relative;
+  z-index: 1;
+  padding: clamp(6rem, 13vw, 13rem) max(var(--pad), calc((100vw - 1920px) / 2 + 67px));
+}
+
+.wall h2 {
+  font-size: 1.125rem;
+  font-weight: 700;
+}
+
+.wall-says {
+  max-width: 21em;
+  margin-block-start: 0.4em;
+  font-size: clamp(1.9rem, 4.9vw, 5.6rem);
+  font-weight: 700;
+  line-height: 1.32;
+  text-wrap: pretty;
+}
+
+[lang="en"] .wall-says {
+  font-size: clamp(1.8rem, 4.3vw, 5rem);
+  line-height: 1.22;
+}
+
+/* ------------------------------------------- 6. how a page opens */
+
+.front {
+  --tall: 36rem;
+}
+
+.front .frame {
+  height: max(100svh, var(--tall));
+}
+
+/* The opening holds still while the sheet rises over it. A page that is white from the start just scrolls. */
+html[data-motion] .front:not(.front-resume, .front-privacy, .front-notes, .front-contact) {
+  position: sticky;
+  top: min(0px, 100svh - var(--tall));
+}
+
+.front + .paper,
+.shelf {
+  position: relative;
+  z-index: 1;
+}
+
+/* An opening that scrolls away runs on under the sheet's corners. */
+:is(.front-note, .front-contact) {
+  padding-block-end: var(--round);
+}
+
+:is(.front-note, .front-contact) + .paper {
+  margin-block-start: calc(var(--round) * -1);
+}
+
+.front .say {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+/* A sentence stands on the word's line, and what follows it hangs beneath. */
+.stands {
+  position: absolute;
+  inset: 0;
+  font-weight: 500;
+  white-space: normal;
+}
+
+.stands > * {
+  position: absolute;
+  inset-inline: calc(var(--lead) + var(--em) * 0.07) var(--tail);
+}
+
+/* A Latin word ends upright, so the sentence beside it needs more air. */
+[lang="en"] .stands > * {
+  inset-inline-start: calc(var(--lead) + var(--em) * 0.2);
+}
+
+.stands > :first-child {
+  inset-block-start: calc(var(--floor) - var(--thick) - 0.1em);
+  clip-path: inset(-1em var(--cut-r) -1em var(--cut-l));
+  transform: translateY(-100%);
+}
+
+.stands > :last-child {
+  inset-block-start: calc(var(--floor) + clamp(0.9rem, 2.4cqh, 1.8rem));
+}
+
+/* The baseline is the horizon: nothing that is read comes near it. */
+.front-about .stands > h1 {
+  inset-block-start: calc(var(--floor) - var(--thick) - 2.4rem);
+}
+
+.front-about h1 {
+  max-width: calc(var(--stage) + 0.4em);
+  padding-inline-end: 0.2em;
+  font-size: min(calc(var(--stage) / 11), 5.4rem, 10cqh);
+  font-weight: 700;
+  line-height: 1.26;
+  text-wrap: balance;
+}
+
+[lang="ar"] .front-about h1 {
+  padding-inline-end: max(0px, calc(var(--stage) - 8.6em));
+}
+
+.front-about .stands p {
+  max-width: 36em;
+  font-size: clamp(1.125rem, min(1.8cqw, 3.4cqh), 1.75rem);
+  line-height: 1.62;
+  text-wrap: pretty;
+}
+
+.four {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1.2rem clamp(1.2rem, 2.6cqw, 3rem);
+}
+
+.four h3 {
+  font-size: clamp(1.1875rem, 1.75cqw, 1.65rem);
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.four p {
+  margin-block-start: 0.2rem;
+  font-size: clamp(1rem, 1.2cqw, 1.1875rem);
+  line-height: 1.6;
+  text-wrap: pretty;
+}
+
+/* Moments on the line itself. */
+.marks {
+  --dot: calc(var(--thick) * 0.58);
+  position: absolute;
+  inset: 0;
+  font-size: clamp(0.97rem, 1.35cqw, 1.35rem);
+  font-weight: 500;
+  white-space: normal;
+  clip-path: inset(-40em calc(var(--cut-r) - 8em * var(--s)) -40em calc(var(--cut-l) - 8em * var(--s)));
+}
+
+.mark-at {
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: calc(var(--at) * 100%);
+}
+
+.mark-at::before {
+  content: "";
+  position: absolute;
+  inset-block-start: calc(50% - var(--dot) / 2);
+  inset-inline-start: calc(var(--dot) / -2);
+  width: var(--dot);
+  height: var(--dot);
+  border-radius: 50%;
+  background: var(--g);
+}
+
+.marks-ring {
+  --dot: calc(var(--thick) * 1.72);
+}
+
+.marks-ring .mark-at::before {
+  border: calc(var(--thick) * 0.42) solid var(--i);
+}
+
+.mark-says {
+  position: absolute;
+  inset-block-end: calc(100% + 0.85em);
+  inset-inline-start: -0.5em;
+  display: grid;
+  width: max-content;
+  max-width: calc(var(--stage) * 0.33);
+  line-height: 1.5;
+}
+
+.mark-says b {
+  font-size: 1.66em;
+  line-height: 1.3;
+}
+
+.mark-says span:nth-child(2):not(:last-child) {
+  text-wrap: balance;
+}
+
+/* The horizon is the brightest part of a sunset: what is said there is said on glass. */
+.marks-ring .mark-says {
+  padding: 0.35em 0.9em 0.55em;
+  border-radius: 18px;
+  background: var(--tint);
+  -webkit-backdrop-filter: blur(18px) saturate(1.2);
+  backdrop-filter: blur(18px) saturate(1.2);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.3), inset 0 0 0 1px rgb(255 255 255 / 0.12);
+  inset-inline-start: 0;
+  max-width: none;
+  text-align: center;
+  transform: translateX(calc(var(--d) * -50%));
+}
+
+.marks-ring .mark-says span:nth-child(2) {
+  font-size: 1.2em;
+  font-weight: 700;
+}
+
+.mark-under .mark-says {
+  inset-block: calc(100% + 0.7em + var(--thick) * 0.4) auto;
+}
+
+a.mark-says:hover b {
+  text-decoration: underline;
+  text-decoration-thickness: 0.14em;
+  text-underline-offset: 0.2em;
+}
+
+.files {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-block-end: clamp(14px, 10cqh, 104px);
+}
+
+.files .btn {
+  min-height: 62px;
+  padding-inline: 30px;
+  font-size: clamp(1.0625rem, 1.4cqw, 1.3rem);
+}
+
+.files .btn span {
+  font-weight: 500;
+}
+
+.btn-soft {
+  background: rgb(27 63 224 / 0.1);
+  color: var(--i);
+}
+
+/* What he is strongest at stands on the line. What he has used hangs from it. */
+.strong {
+  display: flex;
+  align-items: baseline;
+  gap: 0.36em;
+  font-size: min(calc(var(--stage) / 6.6), 24cqh, 11rem);
+  font-weight: 700;
+  line-height: 0.92;
+  white-space: nowrap;
+}
+
+/* High enough for the tail of a Latin y to clear the line. */
+.stands > .strong {
+  inset-block-start: calc(var(--floor) - var(--thick) - 0.17em);
+}
+
+[lang="en"] .stands > .strong {
+  inset-inline-start: calc(var(--lead) + var(--em) * 0.42);
+  font-size: min(calc(var(--stage) / 8.6), 20cqh, 8.5rem);
+}
+
+.used {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.1em 1.5em;
+  font-size: clamp(1.0625rem, min(1.75cqw, 3.2cqh), 1.7rem);
+  line-height: 1.6;
+}
+
+.stands > .first-note {
+  inset-block-start: calc(var(--floor) - var(--thick) - 0.32em);
+}
+
+/* The note to start with stands on the line, whole. */
+.first-note {
+  max-width: 17em;
+  font-size: min(calc(var(--stage) / 13.5), 9cqh, 4rem);
+  font-weight: 700;
+  line-height: 1.32;
+  text-wrap: balance;
+}
+
+[lang="en"] .first-note {
+  font-size: min(calc(var(--stage) / 15.5), 8cqh, 3.6rem);
+  line-height: 1.2;
+}
+
+.first-note a:hover {
+  text-decoration: underline;
+  text-decoration-thickness: 0.09em;
+  text-underline-offset: 0.2em;
+}
+
+.first-says {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1.5em;
+  font-size: clamp(1.0625rem, 1.5cqw, 1.4rem);
+}
+
+/* Lost: the second half never comes, and the line leaves the page. */
+.front-lost .line {
+  inset-inline-end: calc(var(--shift) * 2 - var(--edge) - 4px);
+}
+
+.front-lost .say,
+.front-result .say {
+  grid-template-columns: minmax(0, 1fr) auto;
+}
+
+.ways {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+
+/* What became of a message. While it is on its way a bead crosses the line; the
+   halves meet when it arrives; if it does not, the line stays broken. */
+[data-state="met"] .word {
+  --s: 0;
+}
+
+html[data-motion] [data-state] .word {
+  transition: --s 0.9s var(--out);
+}
+
+@keyframes meet {
+  from {
+    --s: 1;
+  }
+}
+
+html[data-motion] [data-state="met"] .word {
+  animation: meet 1.1s var(--inout) 0.2s both;
+}
+
+[data-state="broken"] .line {
+  --gap: clamp(1.4rem, 5cqw, 4rem);
+}
+
+/* The break is a real gap in the glass: two bars, each with its own end. */
+[data-state="broken"] .line::before {
+  -webkit-mask: linear-gradient(90deg, #000 calc(50% - var(--gap) / 2), transparent 0 calc(50% + var(--gap) / 2), #000 0);
+  mask: linear-gradient(90deg, #000 calc(50% - var(--gap) / 2), transparent 0 calc(50% + var(--gap) / 2), #000 0);
+}
+
+.front-result .mail {
+  inset-block-end: calc(100% + 0.12em);
+}
+
+@keyframes crossing {
+  from {
+    inset-inline-start: 0;
+  }
+
+  to {
+    inset-inline-start: calc(100% - var(--thick) * 2.2);
+  }
+}
+
+[data-state="crossing"] .line::after {
+  content: "";
+  position: absolute;
+  inset-block-start: calc(var(--thick) * -0.6);
+  inset-inline-start: calc(50% - var(--thick) * 1.1);
+  width: calc(var(--thick) * 2.2);
+  height: calc(var(--thick) * 2.2);
+  border-radius: 50%;
+  background: var(--glass-line);
+}
+
+html[data-motion] [data-state="crossing"] .line::after {
+  animation: crossing 1.1s var(--inout) infinite;
+}
+
+@media (max-width: 900px) and (orientation: portrait), (max-width: 640px) {
+  .front-about,
+  .front-resume {
+    --tall: 49rem;
+  }
+
+  .front-stations {
+    --tall: 55rem;
+  }
+
+  /* The sentence takes the width of the page and stands on the word instead. */
+  .stands > *,
+  [lang="en"] .stands > * {
+    inset-inline: 0;
+  }
+
+  .front .stands > :first-child,
+  .stands > .strong {
+    inset-block-start: calc(var(--floor) - var(--em) * 0.98 - 1.1rem);
+    clip-path: none;
+  }
+
+  .stands > :last-child {
+    inset-block-start: calc(var(--floor) + var(--em) * 0.6);
+  }
+
+  .front-about h1,
+  [lang="ar"] .front-about h1 {
+    max-width: none;
+    padding-inline-end: 0;
+    font-size: clamp(2rem, 10.6cqw, 4.6rem);
+  }
+
+  .front-about .stands p {
+    font-size: clamp(1.0625rem, 4.6cqw, 1.6rem);
+  }
+
+  .four {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .four h3 {
+    font-size: clamp(1.0625rem, 4.4cqw, 1.5rem);
+  }
+
+  .four p {
+    font-size: clamp(0.94rem, 3.7cqw, 1.2rem);
+    line-height: 1.55;
+  }
+
+  /* The line turns down the page, and the moments hang from it. */
+  .marks {
+    --dot: calc(var(--thick) * 0.6);
+    --near: calc(var(--thick) + 0.95rem);
+    --first: 0.78em;
+    inset: calc(100% - 1px) auto auto;
+    inset-inline: 0.5rem auto;
+    display: grid;
+    gap: clamp(0.7rem, 2cqh, 1.3rem);
+    width: calc(var(--stage) + var(--tail) - 0.5rem);
+    padding-block-start: 1.7rem;
+    font-size: clamp(0.97rem, 4.1cqw, 1.3rem);
+    clip-path: inset(0 -1rem calc((1 - var(--s)) * 100%) -1rem);
+  }
+
+  .marks::before,
+  .mark-at:not(:last-child)::after {
+    content: "";
+    position: absolute;
+    inset-block-start: 0;
+    inset-inline-start: 0;
+    width: var(--thick);
+    height: calc(1.7rem + var(--first) * 1.4 + var(--thick));
+    background: linear-gradient(90deg, color-mix(in oklab, var(--glass-foot) 40%, #fff), var(--glass-foot));
+    box-shadow: inset 1.2px 0 0 rgb(255 255 255 / 0.8);
+  }
+
+  .mark-at:not(:last-child)::after {
+    inset-block-start: var(--first);
+    height: calc(100% + clamp(0.7rem, 2cqh, 1.3rem) + var(--thick) * 0.9);
+  }
+
+  .marks-ring {
+    --dot: calc(var(--thick) * 2);
+  }
+
+  .mark-at {
+    position: relative;
+    inset: auto;
+    padding-inline-start: var(--near);
+  }
+
+  .mark-at::before {
+    z-index: 1;
+    inset-block-start: calc(var(--first) - var(--dot) / 2);
+    inset-inline-start: calc((var(--thick) - var(--dot)) / 2);
+  }
+
+  .mark-says,
+  .marks-ring .mark-says {
+    position: static;
+    width: auto;
+    max-width: none;
+    padding: 0;
+    background: none;
+    box-shadow: none;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+    line-height: 1.45;
+    text-align: start;
+    transform: none;
+  }
+
+  .mark-says b {
+    font-size: 1.4em;
+    line-height: 1.15;
+  }
+
+  .marks-ring .mark-says span:nth-child(2) {
+    font-size: 1.06em;
+  }
+
+  .first-note,
+  [lang="en"] .first-note {
+    font-size: clamp(1.6rem, 7.6cqw, 3.4rem);
+  }
+
+  .front-lost .say,
+  .front-result .say {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .files {
+    display: grid;
+    gap: 10px;
+    margin-block-end: 1.4rem;
+  }
+
+  .files .btn {
+    width: 100%;
+    min-height: 54px;
+    padding-inline: 18px;
+  }
+
+  .stands > .strong,
+  [lang="en"] .stands > .strong {
+    inset-inline-start: 0;
+    font-size: 15cqw;
+  }
+
+  .used {
+    gap: 0 1.1em;
+    font-size: clamp(1rem, 4.1cqw, 1.4rem);
+  }
+}
+
+@media (min-width: 641px) and (max-height: 559px) and (orientation: landscape) {
+  .files {
+    margin-block-end: 10px;
+  }
+
+  .files .btn {
+    min-height: 46px;
+  }
+
+  .four p,
+  .front-resume .facts {
+    display: none;
+  }
+}
+
+/* ------------------------------------------- 7. what the pages hold */
+
+.paper-flat {
+  padding-block-start: clamp(1.6rem, 3vw, 3rem);
+}
+
+.ledger {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 21rem), 1fr));
+  gap: clamp(1.2rem, 2vw, 2rem) clamp(1.5rem, 3.4vw, 3.6rem);
+}
+
+.ledger > div {
+  padding-block-start: 0.9rem;
+  border-block-start: 1px solid var(--hair);
+}
+
+.ledger dt {
+  color: var(--i);
+  font-weight: 700;
+}
+
+.ledger dd {
+  font-size: clamp(1.1875rem, 1.55vw, 1.45rem);
+  line-height: 1.6;
+  text-wrap: pretty;
+}
+
+.names {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.2rem 1.5em;
+  font-size: clamp(1.125rem, 1.5vw, 1.4rem);
+  line-height: 1.7;
+}
+
+.names-big {
+  gap: 0 0.7em;
+  color: var(--i);
+  font-size: clamp(1.9rem, 4.1vw, 4.4rem);
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.small-title:first-child {
+  margin-block-start: 0;
+}
+
+.onward {
+  margin-block-start: clamp(1.2rem, 2vw, 2rem);
+}
+
+.onward .link,
+.columns .link {
+  color: var(--i);
+  font-weight: 700;
+}
+
+.door-ask {
+  width: 100%;
+  text-align: start;
+}
+
+:is(.columns, .doors-two) + .door-ask,
+.doors-two .door-ask {
+  padding-inline: 1.4rem;
+  border-radius: 20px;
+  background: var(--sky);
+}
+
+.door-ask:hover {
+  background: rgb(27 63 224 / 0.12);
+}
+
+.columns + .door-ask {
+  margin-block-start: clamp(1.8rem, 3vw, 3rem);
+}
+
+.roles {
+  display: grid;
+  gap: clamp(2.2rem, 4vw, 4rem);
+}
+
+.roles h3 {
+  color: var(--i);
+  font-size: clamp(1.5rem, 2.5vw, 2.5rem);
+  line-height: 1.32;
+}
+
+.roles h3 span {
+  display: block;
+}
+
+.role-when {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1.6em;
+  margin-block: 0.35rem 1rem;
+  color: var(--second);
+  font-size: 1.125rem;
+}
+
+.role-when:last-child {
+  margin-block-end: 0;
+}
+
+.roles .points {
+  margin-block-start: 1.1rem;
+}
+
+.part-body > .aside {
+  margin-block-start: clamp(1.8rem, 3vw, 3rem);
+}
+
+.part-title.year {
+  font-size: clamp(3.4rem, 7.6vw, 8.4rem);
+  line-height: 1;
+}
+
+.part-name {
+  color: var(--i);
+  font-size: clamp(1.7rem, 3.2vw, 3.3rem);
+  line-height: 1.28;
+  text-wrap: balance;
+}
+
+.part-name + .part-lead {
+  margin-block-start: 0.5rem;
+}
+
+.part[id] {
+  scroll-margin-block-start: 7rem;
+}
+
+/* A project named away from home: a strip of its own hour. */
+.bands {
+  display: grid;
+  gap: 0.8rem;
+}
+
+.band {
+  position: relative;
+  isolation: isolate;
+  display: block;
+  container: frame / size;
+  height: clamp(9.5rem, 15vw, 15rem);
+  overflow: clip;
+  border-radius: 20px;
+}
+
+.band .word {
+  --k: 0.4;
+  --edge: clamp(1.2rem, 4cqw, 2.6rem);
+  --floor: 52cqh;
+}
+
+.band-says {
+  position: absolute;
+  inset-inline: clamp(1.2rem, 4cqw, 2.6rem);
+  inset-block-end: clamp(0.8rem, 7cqh, 1.4rem);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1.4em;
+  line-height: 1.5;
+}
+
+/* Skills: one length for every level. What differs is how solid the line is. */
+.level {
+  flex: none;
+  display: inline-block;
+  width: 2.1rem;
+  height: 0.56rem;
+  background: currentColor;
+}
+
+.level[data-level="practical"] {
+  height: 0.19rem;
+}
+
+.level[data-level="familiar"] {
+  background: none;
+  box-shadow: inset 0 0 0 0.13rem currentColor;
+}
+
+.choices {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+
+.choices label {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.8rem;
+  min-height: 50px;
+  padding-inline: 1.35rem;
+  border-radius: 99px;
+  box-shadow: inset 0 0 0 1px rgb(18 26 46 / 0.2);
+  color: var(--i);
+  font-weight: 700;
+  line-height: 1.3;
+  cursor: pointer;
+}
+
+.choices input {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  opacity: 0;
+  cursor: inherit;
+}
+
+.choices label:has(:checked) {
+  box-shadow: none;
+  background: var(--i);
+  color: #ffffff;
+}
+
+.choices label:has(:focus-visible) {
+  outline: 3px solid var(--i);
+  outline-offset: 3px;
+}
+
+.skill-groups {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr));
+  gap: clamp(2rem, 3.6vw, 3.6rem) clamp(2rem, 5vw, 5.5rem);
+}
+
+.skill-groups h3 {
+  margin-block-end: 0.7rem;
+  color: var(--i);
+  font-size: clamp(1.35rem, 2vw, 1.9rem);
+  line-height: 1.35;
+}
+
+.skill-groups li {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 1rem;
+  min-height: 48px;
+  border-block-start: 1px solid var(--hair);
+  font-size: 1.125rem;
+  line-height: 1.5;
+}
+
+.skill-groups .level {
+  color: var(--i);
+}
+
+.skill-groups li > span {
+  color: var(--second);
+  font-size: 1rem;
+}
+
+.skills:has([value="core"]:checked) li:not([data-level="core"]),
+.skills:has([value="practical"]:checked) li:not([data-level="practical"]),
+.skills:has([value="familiar"]:checked) li:not([data-level="familiar"]) {
+  color: #7a8194;
+}
+
+.skills:has([value="core"]:checked) li:not([data-level="core"]) :is(b, .level),
+.skills:has([value="practical"]:checked) li:not([data-level="practical"]) :is(b, .level),
+.skills:has([value="familiar"]:checked) li:not([data-level="familiar"]) :is(b, .level) {
+  color: #7a8194;
+  font-weight: 500;
+}
+
+/* Positioned, so that what only a screen reader sees scrolls with it. */
+.matrix-scroll {
+  position: relative;
+  overflow-x: auto;
+  margin-inline: calc(var(--side) * -1);
+  padding-inline: var(--side);
+}
+
+.matrix {
+  width: 100%;
+  min-width: 46rem;
+  border-collapse: collapse;
+  font-size: 1.0625rem;
+  line-height: 1.4;
+}
+
+.matrix th,
+.matrix td {
+  padding: 0.62rem 0.5rem;
+  text-align: center;
+}
+
+.matrix tbody th {
+  font-weight: 700;
+  text-align: start;
+}
+
+.matrix th:first-child {
+  padding-inline-start: 0;
+}
+
+.matrix thead th {
+  padding-block-end: 1rem;
+  font-weight: 700;
+}
+
+.matrix thead th:first-child {
+  text-align: start;
+}
+
+.matrix thead a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding-inline: 1.1rem;
+  border-radius: 99px;
+  white-space: nowrap;
+}
+
+.matrix tbody :is(th, td) {
+  border-block-start: 1px solid var(--hair);
+}
+
+.bead {
+  display: inline-block;
+  width: 0.9rem;
+  height: 0.9rem;
+  border-radius: 50%;
+  background: var(--i);
+  vertical-align: middle;
+}
+
+.bead-none {
+  width: 0.36rem;
+  height: 0.36rem;
+  background: #b9c0d2;
+}
+
+/* Notes on the night. */
+.shelf {
+  padding: clamp(3rem, 7vw, 7rem) max(var(--pad), calc((100vw - 1920px) / 2 + 67px)) clamp(4rem, 9vw, 9rem);
+}
+
+.shelf h2 {
+  margin-block-end: clamp(0.8rem, 2vw, 2rem);
+  font-size: clamp(1.7rem, 3.2vw, 3.3rem);
+  line-height: 1.3;
+}
+
+.note-row {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 0.3rem clamp(1.2rem, 2.4vw, 2.6rem);
+  align-items: baseline;
+  padding-block: clamp(1.3rem, 2.4vw, 2.3rem);
+}
+
+/* Its line waits at the start, and runs the width of the row when chosen. */
+.note-row::after {
+  content: "";
+  position: absolute;
+  inset-block-end: 0;
+  inset-inline-start: 0;
+  width: 100%;
+  height: 2px;
+  background: currentColor;
+  transform: scaleX(0.045);
+  transform-origin: calc((1 - var(--d)) * 50%) 50%;
+  transition: transform 0.42s var(--out);
+}
+
+.note-row:is(:hover, :focus-visible)::after {
+  transform: none;
+}
+
+.note-when {
+  grid-column: span 3;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1.2em;
+  font-size: 1.0625rem;
+}
+
+.note-row::before {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: 1px;
+  background: currentColor;
+  opacity: 0.18;
+}
+
+.note-row b {
+  grid-column: 4 / -1;
+  font-size: clamp(1.45rem, 2.9vw, 3rem);
+  line-height: 1.34;
+  text-wrap: balance;
+}
+
+.note-what {
+  grid-column: 4 / -1;
+  max-width: 56ch;
+  font-size: 1.125rem;
+  line-height: 1.7;
+}
+
+/* A note: its title stands on a line that leaves the page. */
+.note-head {
+  display: grid;
+  align-content: end;
+  min-height: min(100svh, 60rem);
+  padding: 8rem max(var(--pad), calc((100vw - 1920px) / 2 + 67px)) clamp(3rem, 8svh, 6rem);
+}
+
+.front-note {
+  --tall: 0px;
+}
+
+html[data-motion] .front-note.front {
+  position: relative;
+  top: auto;
+}
+
+.note-head h1 {
+  max-width: 19em;
+  margin-block: 0.7rem 0.32em;
+  font-size: clamp(2.2rem, 6vw, 6.8rem);
+  font-weight: 700;
+  line-height: 1.24;
+  text-wrap: balance;
+}
+
+[lang="en"] .note-head h1 {
+  font-size: clamp(2.1rem, 5.4vw, 6rem);
+  line-height: 1.12;
+}
+
+.note-line {
+  display: block;
+  height: clamp(12px, 1.7vw, 30px);
+  background: linear-gradient(var(--glass-foot), color-mix(in oklab, var(--glass-foot) 70%, #fff));
+  box-shadow: inset 0 1.5px 0 rgb(255 255 255 / 0.85), inset 0 -1px 0 rgb(255 255 255 / 0.3), 0 8px 22px rgb(0 0 0 / 0.3);
+  margin-inline-end: calc(max(var(--pad), calc((100vw - 1920px) / 2 + 67px)) * -1);
+  transform-origin: calc((1 - var(--d)) * 50%) 50%;
+}
+
+@keyframes run-out {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+html[data-motion] .note-line {
+  animation: run-out 1.1s var(--out) 0.12s both;
+}
+
+.note-sub {
+  max-width: 42em;
+  margin-block-start: clamp(1rem, 2vw, 1.8rem);
+  font-size: clamp(1.1875rem, 1.75vw, 1.7rem);
+  line-height: 1.6;
+  text-wrap: pretty;
+}
+
+.note-facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.1rem 1.7em;
+  margin-block-start: 0.9rem;
+  font-size: 1.0625rem;
+}
+
+.note-intro {
+  max-width: 32em;
+  font-size: clamp(1.25rem, 1.85vw, 1.8rem);
+  line-height: 1.72;
+  text-wrap: pretty;
+}
+
+.part-note .part-title {
+  font-size: clamp(1.5rem, 2.3vw, 2.5rem);
+  line-height: 1.32;
+}
+
+.part-note .text {
+  font-size: 1.1875rem;
+  line-height: 1.9;
+}
+
+.part-note .text + .points {
+  margin-block-start: 1.4rem;
+}
+
+.takeaway {
+  color: var(--i);
+}
+
+.takeaway p:first-child {
+  font-size: 1.125rem;
+  font-weight: 700;
+}
+
+.takeaway p:last-child {
+  max-width: 24em;
+  font-size: clamp(1.7rem, 3.7vw, 4rem);
+  font-weight: 700;
+  line-height: 1.36;
+  text-wrap: pretty;
+}
+
+.doors-two {
+  gap: 0.8rem 1.6rem;
+  border: 0;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr));
+}
+
+.doors-two > li {
+  border: 0;
+}
+
+.doors-two .door {
+  height: 100%;
+  padding-inline: 1.4rem;
+  border-radius: 20px;
+  background: var(--sky);
+}
+
+.address {
+  color: var(--i);
+  font-size: clamp(1.5rem, 3vw, 3rem);
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+/* The form. */
+.form {
+  position: relative;
+}
+
+.fields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.4rem clamp(1rem, 2vw, 1.8rem);
+  margin-block: 1.1rem 1.8rem;
+}
+
+.send {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem 1.8rem;
+}
+
+.send .btn {
+  min-height: 62px;
+  padding-inline: 2.4rem;
+  font-size: 1.1875rem;
+}
+
+.send .btn:disabled {
+  cursor: progress;
+}
+
+.send p {
+  flex: 1 1 20rem;
+  max-width: 44ch;
+  line-height: 1.7;
+}
+
+.send .link {
+  color: var(--i);
+  font-weight: 700;
+}
+
+.answer:empty {
+  display: none;
+}
+
+.answer:focus {
+  outline: none;
+}
+
+.answer {
+  margin-block-start: 1.6rem;
+}
+
+.answer[data-state] {
+  position: relative;
+  isolation: isolate;
+  container: frame / size;
+  height: clamp(15rem, 24vw, 21rem);
+  overflow: clip;
+  border-radius: 20px;
+}
+
+.answer .word {
+  --k: 0.46;
+  --edge: clamp(1.2rem, 4cqw, 2.6rem);
+  --floor: 48cqh;
+}
+
+.answer[data-state] > p {
+  position: absolute;
+  inset-inline: clamp(1.2rem, 4cqw, 2.6rem);
+  inset-block-end: clamp(1rem, 7cqh, 1.8rem);
+  max-width: 46em;
+  font-size: clamp(1.0625rem, 2cqw, 1.3rem);
+  line-height: 1.6;
+}
+
+@media (max-width: 900px) {
+  .note-when,
+  .note-row b,
+  .note-what {
+    grid-column: 1 / -1;
+  }
+
+  .part-title.year {
+    margin-block-end: -0.6rem;
+  }
+}
+
+@media (max-width: 640px) {
+  .fields {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .send .btn {
+    width: 100%;
+  }
+}
+
+/* --------------------------------------------------------- 8. printed */
+
+.on-print {
+  display: none;
+}
+
+@media print {
+  @page {
+    margin: 14mm;
+  }
+
+  /* What hangs from the line is said again, in full, under it. */
+  .bar,
+  .skip,
+  .closing,
+  .files,
+  .marks,
+  .no-print {
+    display: none !important;
+  }
+
+  .on-print {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0 1.6em;
+    color: var(--i);
+  }
+
+  .on-print b {
+    font-size: 17pt;
+  }
+
+  body {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+    font-size: 10.5pt;
+  }
+
+  .front .frame {
+    height: 14.75rem;
+  }
+
+  .front .word {
+    --floor: 7rem;
+    --edge: 0px;
+  }
+
+  .half,
+  .line {
+    filter: none;
+  }
+
+  .front .say {
+    position: absolute;
+    inset-inline: 0;
+    inset-block-end: 0;
+  }
+
+  .paper {
+    --side: 0px;
+    --gap: 1.8rem;
+    padding-block: 1.4rem 0;
+  }
+
+  .part {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.6rem;
+    break-inside: avoid-page;
+  }
+
+  .part > * {
+    grid-column: 1;
+  }
+
+  .part-title {
+    position: static;
+    font-size: 15pt;
+  }
+
+  .text,
+  .points,
+  .ledger dd,
+  .role-when {
+    font-size: 10.5pt;
+    line-height: 1.6;
+  }
+
+  .roles h3 {
+    font-size: 13pt;
+  }
+}

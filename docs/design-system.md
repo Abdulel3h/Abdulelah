@@ -27,7 +27,8 @@ Added in November 2026 on top of the concept above (`app/shell.css`, loaded afte
 | Windows | Inner pages use the same surface for facts: `cat profile` (About), `cat …/facts` (case study), `mail` and `compose` (Contact), the CV files (Resume), the skill groups. | `.sh-window` |
 | Skills | A level filter (native radios switched by `:has()`, no JavaScript) and a matrix of the technologies each working project lists in `data/projects.ts` — a dot means the project's own record names it. | `components/site/pages/Skills.tsx` |
 | Recognition | Year by year: the year is pinned in the margin (CSS sticky) while its entries pass on one rail. | `components/site/pages/Achievements.tsx` |
-| About | The four principles as one pipeline, handing on in the reading direction. | `components/site/pages/About.tsx` |
+| About | The four principles as one pipeline, handing on in the reading direction. The path ends on the present: its last stop reads "Now" / «الآن» and names the current role. | `components/site/pages/About.tsx` |
+| Experience | The roles as a ledger on the Resume page, from `data/experience.ts`: dates in the margin, title and employer beside them. The current role comes first with the brass dot every timeline here gives its latest stop; a role prints only what is on record. | `components/site/pages/Resume.tsx` |
 
 Motion added by the layer keeps the rules below: typing and the read-head run once on load, output lines rise without fading, the stack's recede follows the scroll position, and none of it runs under reduced motion. No new dependencies: CSS plus two small client components.
 

@@ -1,7 +1,6 @@
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
 import { mixed } from "@/components/site/mixed";
-import { projectTints } from "@/components/site/tints";
 import { projectSlugs } from "@/data/projects";
 import { locales } from "@/lib/i18n/config";
 import { projectBriefs, siteCopy } from "@/lib/i18n/experience";
@@ -30,11 +29,10 @@ describe("site copy", () => {
   });
 
   for (const locale of locales) {
-    it(`${locale}: a short brief and a tint for every project, and nothing else`, () => {
+    it(`${locale}: a short brief for every project, and nothing else`, () => {
       const briefs = projectBriefs(locale);
 
       expect(Object.keys(briefs).sort()).toEqual([...projectSlugs].sort());
-      expect(Object.keys(projectTints).sort()).toEqual([...projectSlugs].sort());
 
       for (const brief of Object.values(briefs)) {
         for (const text of Object.values(brief)) {
@@ -93,6 +91,14 @@ describe("mixed-script text", () => {
 
     expect(html).toContain('<span lang="en" dir="ltr">Session.authorize_order()</span>');
     expect(html).toContain('<span lang="en" dir="ltr">lookup_order</span>،');
+  });
+
+  it("keeps a sentence's full stop outside the isolate, and a name's own dots inside", () => {
+    const midSentence = renderToStaticMarkup(mixed("أعمل في ESAP.AI. آخذ مشكلة", "ar") as never);
+    const endOfSentence = renderToStaticMarkup(mixed("حاوية جاهزة لـ Cloud Run.", "ar") as never);
+
+    expect(midSentence).toBe('أعمل في <span lang="en" dir="ltr">ESAP.AI</span>. آخذ مشكلة');
+    expect(endOfSentence).toBe('حاوية جاهزة لـ <span lang="en" dir="ltr">Cloud Run</span>.');
   });
 
   it("leaves pure Arabic untouched and keeps punctuation outside the isolate", () => {

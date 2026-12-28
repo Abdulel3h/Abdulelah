@@ -7,88 +7,15 @@ import { useEffect, useRef, useState, type MutableRefObject } from "react";
 import { AgentContactForm } from "@/components/agent/AgentContactForm";
 import { AgentMessage } from "@/components/agent/AgentMessage";
 import { AgentSuggestion } from "@/components/agent/AgentSuggestion";
+import { useGuide } from "@/components/agent/useGuide";
+import { useKeyboardInset } from "@/components/agent/useKeyboardInset";
 import { useI18n } from "@/components/i18n/LocaleProvider";
 import { useTurnstile } from "@/components/security/useTurnstile";
 import { Monogram } from "@/components/ui/Monogram";
 import { OPEN_AGENT_EVENT, type OpenCompanionDetail } from "@/lib/agent/companion";
-import { localizeAgentAction } from "@/lib/agent/localize-actions";
-import { clearSessionMemory } from "@/lib/agent/session-memory";
 import { format } from "@/lib/i18n/format";
 import { restoreFocus } from "@/lib/ui-events";
-import type {
-  AgentAction,
-  AgentApiResponse,
-  AgentChatMessage,
-  AgentHistoryMessage,
-  AgentMode,
-  AgentSessionContext
-} from "@/types/agent";
-
-const MAX_HISTORY_MESSAGES = 8;
-const PROJECT_SLUGS: Record<NonNullable<AgentSessionContext["lastProject"]>, string> = {
-  Raqmi: "raqmi",
-  ChatUB: "chatub",
-  Althil: "althil",
-  "Absher Insight AI": "absher-insight-ai",
-  Qanouni: "qanouni",
-  Medad: "medad",
-  "Virtual Astronauts": "virtual-astronauts",
-  Stadium: "stadium"
-};
-
-class AgentRequestError extends Error {}
-
-function createEmptySessionContext(): AgentSessionContext {
-  return {
-    lastProject: null,
-    lastIntent: null,
-    lastRoleInterest: null,
-    lastLanguage: null,
-    lastRecommendedCV: null
-  };
-}
-
-function createMessageId(role: AgentChatMessage["role"]) {
-  return `${role}-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`;
-}
-
-/**
- * Keyboard-aware bottom offset for small screens. Chrome on Android resizes
- * the layout (see the viewport's interactive-widget), but iOS Safari only
- * shrinks the visual viewport, so the panel is lifted by the keyboard height.
- */
-function useKeyboardInset(active: boolean) {
-  const [inset, setInset] = useState(0);
-
-  useEffect(() => {
-    const maybeVisual = window.visualViewport;
-
-    if (!active || !maybeVisual) {
-      return;
-    }
-
-    const visual: VisualViewport = maybeVisual;
-
-    function update() {
-      const overlap = window.innerHeight - (visual.height + visual.offsetTop);
-
-      setInset(overlap > 60 ? Math.round(overlap) : 0);
-    }
-
-    const frame = window.requestAnimationFrame(update);
-
-    visual.addEventListener("resize", update);
-    visual.addEventListener("scroll", update);
-
-    return () => {
-      window.cancelAnimationFrame(frame);
-      visual.removeEventListener("resize", update);
-      visual.removeEventListener("scroll", update);
-    };
-  }, [active]);
-
-  return active ? inset : 0;
-}
+import type { AgentAction } from "@/types/agent";
 
 /**
  * Abdulelah’s guide as a modal dialog (Radix: focus trap, Escape, inert
@@ -111,43 +38,24 @@ export default function AgentDialog({
   const { t, locale, dir } = useI18n();
   const a = t.agent;
   const { containerRef: turnstileRef, getToken } = useTurnstile();
-  // The server mints a short-lived signed cookie after the first verified
-  // message, so later messages do not run a challenge unless it rejects them.
-  const isVerifiedRef = useRef(false);
+  const { messages, isLoading, mode, project, send, clear } = useGuide({ copy: a, locale, getToken, welcome: a.welcome });
   const inputRef = useRef<HTMLInputElement>(null);
   const logRef = useRef<HTMLDivElement>(null);
   const sendMessageRef = useRef<(prompt?: string) => void>(() => {});
-  const welcome: AgentChatMessage = { id: "welcome", role: "assistant", content: a.welcome };
   const [isContactFormOpen, setIsContactFormOpen] = useState(false);
-  const [isLoading, setIsLoading] = useState(false);
   const [input, setInput] = useState(
     initialRequest?.prompt && !initialRequest.send ? initialRequest.prompt : ""
   );
-  const [mode, setMode] = useState<AgentMode>();
   const [notice, setNotice] = useState("");
-  const [messages, setMessages] = useState<AgentChatMessage[]>([welcome]);
-  const [chatHistory, setChatHistory] = useState<AgentHistoryMessage[]>([]);
-  const [sessionContext, setSessionContext] = useState<AgentSessionContext>(createEmptySessionContext);
   const keyboardInset = useKeyboardInset(open);
   const isOpen = open;
-
-  const latestMessage = messages[messages.length - 1];
-  const projectSlug = sessionContext.lastProject ? PROJECT_SLUGS[sessionContext.lastProject] : null;
-  const showProjectFollowUps =
-    Boolean(projectSlug) &&
-    latestMessage?.role === "assistant" &&
-    !latestMessage.isError &&
-    !isLoading &&
-    (sessionContext.lastIntent === "project_explanation" ||
-      sessionContext.lastIntent === "technical_details" ||
-      sessionContext.lastIntent === "comparison");
 
   // The prompt that caused this module to load is asked once it is ready.
   useEffect(() => {
     if (!initialRequest?.prompt || !initialRequest.send) return;
 
     const prompt = initialRequest.prompt;
-    const timer = window.setTimeout(() => void sendMessageRef.current(prompt), 0);
+    const timer = window.setTimeout(() => sendMessageRef.current(prompt), 0);
 
     return () => window.clearTimeout(timer);
   }, [initialRequest]);
@@ -160,7 +68,7 @@ export default function AgentDialog({
       if (!detail.prompt) return;
 
       if (detail.send) {
-        void sendMessageRef.current(detail.prompt);
+        sendMessageRef.current(detail.prompt);
       } else {
         setInput(detail.prompt);
       }
@@ -183,115 +91,28 @@ export default function AgentDialog({
   }, [isLoading, isOpen, messages]);
 
   function clearConversation() {
-    setMessages([welcome]);
-    setChatHistory([]);
-    setSessionContext(createEmptySessionContext());
-    setMode(undefined);
+    clear();
     setInput("");
     setIsContactFormOpen(false);
-    clearSessionMemory();
     setNotice(a.cleared);
     inputRef.current?.focus();
   }
 
-  async function sendMessage(prompt = input) {
-    const message = prompt.trim();
-
-    if (!message || isLoading) return;
+  function sendMessage(prompt = input) {
+    if (!prompt.trim() || isLoading) return;
 
     setNotice("");
-    setMessages((current) => [...current, { id: createMessageId("user"), role: "user", content: message }]);
     setInput("");
-    setIsLoading(true);
-
-    try {
-      const postMessage = (turnstileToken: string | null) =>
-        fetch("/api/agent", {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({
-            message,
-            history: chatHistory.slice(-MAX_HISTORY_MESSAGES),
-            sessionContext,
-            locale,
-            turnstileToken
-          })
-        });
-
-      let response = await postMessage(isVerifiedRef.current ? null : await getToken());
-
-      // The session grant expired or was never issued: solve one challenge
-      // and retry, so the visitor never sees a verification error mid-chat.
-      if (response.status === 403) {
-        isVerifiedRef.current = false;
-        response = await postMessage(await getToken());
-      }
-
-      if (response.ok) {
-        isVerifiedRef.current = true;
-      }
-
-      if (response.status === 429) {
-        throw new AgentRequestError(a.rateLimited);
-      }
-
-      if (response.status === 403) {
-        throw new AgentRequestError(a.verification);
-      }
-
-      const payload = (await response.json()) as AgentApiResponse;
-
-      setSessionContext(payload.sessionContext);
-
-      if (!response.ok) {
-        throw new AgentRequestError(payload.answer || a.errorGeneric);
-      }
-
-      setMode(payload.mode);
-      setMessages((current) => [
-        ...current,
-        {
-          id: createMessageId("assistant"),
-          role: "assistant",
-          content: payload.answer,
-          actions: payload.actions.map((action) => localizeAgentAction(action, locale)),
-          mode: payload.mode
-        }
-      ]);
-
-      if (payload.scopeJudgeAllowed) {
-        setChatHistory((current) =>
-          [
-            ...current,
-            { role: "user", content: message } satisfies AgentHistoryMessage,
-            { role: "assistant", content: payload.answer } satisfies AgentHistoryMessage
-          ].slice(-MAX_HISTORY_MESSAGES)
-        );
-      }
-    } catch (error) {
-      const offline = typeof navigator !== "undefined" && !navigator.onLine;
-
-      setMessages((current) => [
-        ...current,
-        {
-          id: createMessageId("assistant"),
-          role: "assistant",
-          content:
-            error instanceof AgentRequestError ? error.message : offline ? a.errorOffline : a.errorGeneric,
-          isError: true,
-          actions: [localizeAgentAction({ label: "Contact Abdulelah", href: "/contact", type: "internal" }, locale)]
-        }
-      ]);
-    } finally {
-      setIsLoading(false);
-    }
+    void send(prompt);
   }
 
-  sendMessageRef.current = sendMessage;
+  useEffect(() => {
+    sendMessageRef.current = sendMessage;
+  });
 
   function handleAction(action: AgentAction) {
     if (action.type === "prompt") {
-      void sendMessage(action.prompt);
+      sendMessage(action.prompt);
       return;
     }
 
@@ -404,10 +225,10 @@ export default function AgentDialog({
                     </section>
                   ) : null}
 
-                  {showProjectFollowUps && sessionContext.lastProject ? (
+                  {project ? (
                     <section aria-labelledby="agent-followups-title" className="pt-1">
                       <h3 id="agent-followups-title" className="mb-3 text-[0.7rem] font-semibold uppercase tracking-[0.16em] text-paper-dim">
-                        {format(a.followUpsTitle, { project: sessionContext.lastProject })}
+                        {format(a.followUpsTitle, { project: project.name })}
                       </h3>
                       <ul className="flex flex-wrap gap-2">
                         {a.followUps.map((followUp) => (
@@ -419,7 +240,7 @@ export default function AgentDialog({
                         ))}
                         <li>
                           <Link
-                            href={locale === "ar" ? `/ar/projects/${projectSlug}` : `/projects/${projectSlug}`}
+                            href={locale === "ar" ? `/ar/projects/${project.slug}` : `/projects/${project.slug}`}
                             onClick={() => {
                               returnFocusRef.current = null;
                               onOpenChange(false);
@@ -465,7 +286,7 @@ export default function AgentDialog({
                   className="border-t border-white/10 bg-ink-900 px-4 pb-[calc(env(safe-area-inset-bottom)+0.75rem)] pt-3"
                   onSubmit={(event) => {
                     event.preventDefault();
-                    void sendMessage();
+                    sendMessage();
                   }}
                 >
                   <div className="flex items-center gap-2">

@@ -11,7 +11,7 @@ Deployed at [abdulelah.de](https://www.abdulelah.de) in English and Arabic. Next
 
 ###### HOW IT WORKS
 
-1. **One source of facts.** `data/site.ts` and `data/projects.ts` hold identity, links and every project in both languages, each with an evidence-based status.
+1. **One source of facts.** `data/site.ts` and `data/projects.ts` hold identity, links and every project in both languages, each with an evidence-based status; `data/experience.ts` holds the roles, the current one first.
 2. **Pages render from it.** App Router pages compose those facts; Arabic lives under `/ar` on the same routes.
 3. **The assistant answers from it.** `lib/agent/*` maps visitor questions to the same data through server-only routes, so keys never reach the browser.
 4. **Metadata derives from it.** Sitemap with hreflang, robots, JSON-LD and Open Graph come from the same content.

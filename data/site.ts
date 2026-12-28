@@ -22,11 +22,12 @@ export const siteConfig = {
   },
   url: siteUrl,
   description:
-    "Abdulelah Alkhathami (عبدالإله الخثعمي) is an Applied AI Engineer in Riyadh, Saudi Arabia — Arabic-first LLM applications and AI agents. Eight applied AI projects across retail support, education, security, computer vision and sustainability, each with its status and evidence.",
+    "Abdulelah Alkhathami (عبدالإله الخثعمي) is an Applied AI Engineer at ESAP.AI, based in Riyadh, Saudi Arabia — Arabic-first LLM applications and AI agents. Eight applied AI projects across retail support, education, security, computer vision and sustainability, each with its status and evidence.",
   keywords: [
     "Abdulelah Alkhathami",
     "عبدالإله الخثعمي",
     "Applied AI Engineer",
+    "ESAP.AI",
     "AI Engineer",
     "AI Solutions Specialist",
     "AI Agents",

@@ -89,7 +89,7 @@ export const recruiterRoleProfiles: RecruiterRoleProfile[] = [
     id: "internship-coop",
     label: "Internship / COOP",
     fitSummary:
-      "Abdulelah is a strong internship or COOP candidate for teams seeking practical AI foundations, fast learning, project leadership, and exposure to varied applied domains.",
+      "Abdulelah has graduated and works full time as an Applied AI Engineer at ESAP.AI, so he is not looking for an internship or COOP placement. His own cooperative training was five months at BOOKIK on Arabic voice AI and automation; for a full-time conversation, start with the AI Engineer CV.",
     projects: ["ChatUB", "Stadium", "Absher Insight AI"],
     skills: [
       "Python",
@@ -100,13 +100,13 @@ export const recruiterRoleProfiles: RecruiterRoleProfile[] = [
       "Continuous Learning"
     ],
     recommendedCv: "engineer",
-    nextAction: "Download the AI Engineer CV, review the featured projects, and contact Abdulelah."
+    nextAction: "Read the Experience section on the Resume page, then contact Abdulelah if a full-time conversation fits."
   },
   {
     id: "general-hiring-fit",
     label: "General Hiring Fit",
     fitSummary:
-      "Abdulelah is an Information Systems graduate with eight applied AI projects — five working prototypes (all with public code) and three concepts — plus cloud exposure, solution design, project leadership, and hackathon-tested delivery.",
+      "Abdulelah is an Applied AI Engineer at ESAP.AI and an Information Systems graduate with eight applied AI projects — five working prototypes (all with public code) and three concepts — plus cloud exposure, solution design, project leadership, and hackathon-tested delivery.",
     projects: ["ChatUB", "Stadium", "Absher Insight AI"],
     skills: [
       "NLP",

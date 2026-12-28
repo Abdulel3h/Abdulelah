@@ -10,7 +10,12 @@ export type TimelineEvent = TimelineText & {
   year: string;
 };
 
-const records: { year: string; en: TimelineText; ar: TimelineText }[] = [
+/**
+ * `year` is a calendar year, except on the last stop, which is the present:
+ * it reads "Now" and takes an Arabic label (`yearAr`). The current role it
+ * names restates data/experience.ts.
+ */
+const records: { year: string; yearAr?: string; en: TimelineText; ar: TimelineText }[] = [
   {
     year: "2024",
     en: {
@@ -46,20 +51,37 @@ const records: { year: string; en: TimelineText; ar: TimelineText }[] = [
     en: {
       title: "Althil, Stadium and graduation",
       description:
-        "Built the Althil prototype with a team at the Intelligent Planet Hackathon (KFUPM × Google Cloud), built Stadium solo, and graduated from the University of Bisha.",
-      tags: ["Google Cloud", "Computer vision", "Graduation"]
+        "Completed a five-month cooperative training at BOOKIK, built the Althil prototype with a team at the Intelligent Planet Hackathon (KFUPM × Google Cloud), built Stadium solo, and graduated from the University of Bisha.",
+      tags: ["Cooperative training", "Google Cloud", "Computer vision", "Graduation"]
     },
     ar: {
       title: "Althil وStadium والتخرج",
       description:
-        "بنى مع فريقه النموذج الأولي Althil في هاكاثون الكوكب الذكي (جامعة الملك فهد للبترول والمعادن × Google Cloud)، وبنى Stadium منفردًا، وتخرج في جامعة بيشة.",
-      tags: ["Google Cloud", "الرؤية الحاسوبية", "التخرج"]
+        "أتمّ تدريبًا تعاونيًا لخمسة أشهر في BOOKIK، وبنى مع فريقه النموذج الأولي Althil في هاكاثون الكوكب الذكي (جامعة الملك فهد للبترول والمعادن × Google Cloud)، وبنى Stadium منفردًا، وتخرج في جامعة بيشة.",
+      tags: ["تدريب تعاوني", "Google Cloud", "الرؤية الحاسوبية", "التخرج"]
+    }
+  },
+  {
+    year: "Now",
+    yearAr: "الآن",
+    en: {
+      title: "Applied AI Engineer at ESAP.AI",
+      description: "His current role.",
+      tags: ["Applied AI", "Current role"]
+    },
+    ar: {
+      title: "مهندس ذكاء اصطناعي تطبيقي في ESAP.AI",
+      description: "وظيفته الحالية.",
+      tags: ["الذكاء الاصطناعي التطبيقي", "الوظيفة الحالية"]
     }
   }
 ];
 
 export function getTimeline(locale: Locale = "en"): TimelineEvent[] {
-  return records.map((record) => ({ year: record.year, ...record[locale] }));
+  return records.map((record) => ({
+    year: locale === "ar" ? record.yearAr ?? record.year : record.year,
+    ...record[locale]
+  }));
 }
 
 /** English facts for the guide's server-side context. */

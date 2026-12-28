@@ -1,0 +1,133 @@
+/*
+ * From one page to the next. The old page stays where it is; a line in the new
+ * page's ink runs out from the press to both edges, then opens, and the new
+ * page is what it opens on. The controls stay in place above it all.
+ */
+
+/* The language is a full load: the same move, from the middle of the screen. */
+@view-transition {
+  navigation: auto;
+}
+
+html[lang="ar"] .page {
+  view-transition-name: page-ar;
+}
+
+html[lang="en"] .page {
+  view-transition-name: page-en;
+}
+
+/*
+ * React shrinks this box to nothing so the page under it stays usable. On a
+ * right-to-left page that would leave it at the right edge, and everything in
+ * it off the screen: it is held to the left instead.
+ */
+::view-transition {
+  inset: 0 auto auto 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+::view-transition-group(*),
+::view-transition-old(*),
+::view-transition-new(*) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+:is(.mark, .nav, .tools, .ask-phone) {
+  view-transition-class: controls;
+}
+
+.mark {
+  view-transition-name: mark;
+}
+
+.nav {
+  view-transition-name: nav;
+}
+
+.tools {
+  view-transition-name: tools;
+}
+
+.ask-phone {
+  view-transition-name: ask-phone;
+}
+
+.ask {
+  view-transition-name: ask;
+  view-transition-class: controls;
+}
+
+::view-transition-group(.controls) {
+  z-index: 10;
+}
+
+::view-transition-old(.controls) {
+  display: none;
+}
+
+@keyframes turn-line {
+  from {
+    clip-path: inset(calc(var(--press-y, 50vh) - 7px) calc(100% - var(--press-x, 50vw)) calc(100% - var(--press-y, 50vh) - 7px) var(--press-x, 50vw));
+    animation-timing-function: var(--out);
+  }
+
+  38% {
+    clip-path: inset(calc(var(--press-y, 50vh) - 9px) 0 calc(100% - var(--press-y, 50vh) - 9px) 0);
+    animation-timing-function: var(--inout);
+  }
+
+  to {
+    clip-path: inset(-60px 0 calc(100% - 100vh - 60px) 0);
+  }
+}
+
+@keyframes turn-page {
+  from,
+  38% {
+    clip-path: inset(var(--press-y, 50vh) 0 calc(100% - var(--press-y, 50vh)) 0);
+    animation-timing-function: var(--inout);
+  }
+
+  to {
+    clip-path: inset(0 0 calc(100% - 100vh) 0);
+  }
+}
+
+html[data-motion]:not([data-back])::view-transition-group(.turn-in),
+html[data-motion][lang="ar"]::view-transition-group(page-ar),
+html[data-motion][lang="en"]::view-transition-group(page-en) {
+  background: var(--bar);
+  animation: turn-line 0.52s both;
+}
+
+html[data-motion]:not([data-back])::view-transition-new(.turn-in),
+html[data-motion][lang="ar"]::view-transition-new(page-ar),
+html[data-motion][lang="en"]::view-transition-new(page-en) {
+  animation: turn-page 0.52s both;
+}
+
+/* The page that is coming opens over the one that is leaving, whichever language it is in. */
+html[lang="ar"]::view-transition-group(page-ar),
+html[lang="en"]::view-transition-group(page-en) {
+  z-index: 5;
+}
+
+/* Still on its way: the mark's line runs out and back until the page arrives. */
+@keyframes going {
+  to {
+    transform: scaleX(9);
+  }
+}
+
+html[data-motion][data-going] .mark-line {
+  animation: going 0.62s var(--inout) 0.25s infinite alternate;
+}
+
+/* The page's word waits until the page is open: one thing moves at a time. */
+html[data-turned][data-motion] .word-enter {
+  animation-delay: 0.4s;
+}

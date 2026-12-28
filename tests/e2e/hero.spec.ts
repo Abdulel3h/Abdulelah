@@ -10,7 +10,7 @@ test.describe("hero", () => {
     const hero = page.locator("section[aria-labelledby='hero-title']");
 
     await expect(page.getByRole("heading", { level: 1 })).toContainText("Abdulelah");
-    await expect(hero.getByText("Applied AI Engineer · Arabic-first LLM applications & AI agents")).toBeVisible();
+    await expect(hero.getByText("Applied AI Engineer at ESAP.AI · Arabic-first LLM applications & AI agents")).toBeVisible();
     await expect(hero.getByText(/I turn/)).toBeVisible();
     // Without JavaScript the shell's chips are plain links.
     await expect(hero.getByRole("link", { name: "Selected work", exact: true })).toHaveAttribute("href", "#work");
