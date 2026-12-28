@@ -2,7 +2,7 @@ import { apertureAt, viewOf, type Aperture } from "@/lib/lens/aperture";
 import { placed, type WordShape } from "@/lib/lens/geometry";
 import { bind, drop, program, target, texture, type Program, type Target, type Texture } from "@/lib/lens/gl";
 import { plateOf, sceneLight, skyAt, type Sky } from "@/lib/lens/palette";
-import { scenes as registered, type Scene, type SceneId } from "@/lib/lens/scenes";
+import { scenes as registered, type Cue, type Scene, type SceneId } from "@/lib/lens/scenes";
 import { halfField, type Field } from "@/lib/lens/sdf";
 import { BLUR } from "@/lib/lens/shaders/blur";
 import { BACK, GLASS } from "@/lib/lens/shaders/glass";
@@ -24,6 +24,8 @@ export type Film =
       kind: "scene";
       id: string;
       hour: string;
+      /** One of the scene's own moments (`cues`), then a count: a new value plays it from its beginning. */
+      cue?: string;
       /** How far it is built. */
       built: number;
       /** The sun's own clock, where a scene has one. */
@@ -185,6 +187,9 @@ export function startLens(canvas: HTMLCanvasElement, options: LensOptions = {}):
   let ratio = 1;
   let ratioCap = MOST_RATIO;
   let time = 0;
+  /** The moment asked of the scene that plays. */
+  let cue: Cue | undefined;
+  let asked = "";
   let last = 0;
   let beat = 0;
   let frame = 0;
@@ -644,8 +649,9 @@ export function startLens(canvas: HTMLCanvasElement, options: LensOptions = {}):
 
     const taken: [number, number, number, number][] = [];
 
-    scene.labels(time, film.built, view.w / view.h, film.day).forEach(({ key, x, y, show }) => {
+    scene.labels(time, film.built, view.w / view.h, film.day).forEach(({ key, x, y, show: seen }) => {
       const element = named[key];
+      const show = cue?.only && cue.only !== key ? 0 : seen;
 
       if (!element) return;
 
@@ -723,7 +729,7 @@ export function startLens(canvas: HTMLCanvasElement, options: LensOptions = {}):
     else if (film?.kind === "scene" && (lead?.open ?? 0) > 0) {
       // Not made yet: it will begin, and come up, when it is.
       rise = 0;
-      time = 0;
+      time = cue?.at ?? 0;
     } else rise = 1;
 
     const own = film ? (ready ? rise * rise * (3 - 2 * rise) : film.kind === "sky" ? 1 : 0) : 0;
@@ -787,6 +793,7 @@ export function startLens(canvas: HTMLCanvasElement, options: LensOptions = {}):
 
     if (!paused()) {
       if (movesAlone()) time += seconds;
+      if (cue?.until && time > cue.until) time -= cue.until - cue.at;
 
       if (now - grainWhen > 41) {
         grainAt = [Math.floor(Math.random() * 256), Math.floor(Math.random() * 256)];
@@ -931,11 +938,17 @@ export function startLens(canvas: HTMLCanvasElement, options: LensOptions = {}):
     update(next) {
       if (gone) return;
 
-      const id = next.slot?.kind === "scene" ? next.slot.id : next.world.kind === "scene" ? next.world.id : "";
+      const film = next.slot?.kind === "scene" ? next.slot : next.world.kind === "scene" ? next.world : null;
+      const id = film?.id ?? "";
+      const wish = film?.cue ?? "";
 
       // A scene begins at its beginning each time it opens.
-      if (id && id !== playing) time = 0;
-      if (id) playing = id;
+      if (id && (id !== playing || wish !== asked)) {
+        cue = all[id as SceneId]?.cues?.[wish.split(":")[0]];
+        time = cue ? (paused() ? cue.still : cue.at) : 0;
+        asked = wish;
+        playing = id;
+      }
       state = next;
 
       if (!seen || document.hidden) return;

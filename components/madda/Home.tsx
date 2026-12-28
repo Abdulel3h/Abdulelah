@@ -4,38 +4,30 @@ import { Lens } from "@/components/lens/Lens";
 import { SceneLabels } from "@/components/lens/SceneLabels";
 import { Chapter } from "@/components/madda/Chapter";
 import { Closing } from "@/components/madda/Closing";
-import { OpenAsk } from "@/components/madda/OpenAsk";
 import { Reel } from "@/components/madda/Reel";
 import { RiyadhClock } from "@/components/madda/RiyadhClock";
+import { Trial } from "@/components/madda/Trial";
+import { Icon } from "@/components/madda/icons";
 import { Word, type WordSize } from "@/components/madda/Word";
 import { getProjects } from "@/data/projects";
+import { siteConfig } from "@/data/site";
 import { localizeHref, type Locale } from "@/lib/i18n/config";
+import { getDictionary } from "@/lib/i18n/dictionaries";
 import { maddaCopy, type MaddaCopy } from "@/lib/i18n/experience/madda";
 import { apertureOf } from "@/lib/lens/aperture";
 import { hourOf } from "@/lib/madda/hours";
+import { LENGTHS } from "@/lib/madda/reel-plan";
 import { wordText, type WordKey } from "@/lib/madda/words";
 import "@/app/reel.css";
 
 type Told = keyof MaddaCopy["chapters"];
-
-/** How long each chapter stays, in screens: wide, then phone. */
-const LENGTHS = {
-  name: [2.2, 1.9],
-  raqmi: [2.4, 2.1],
-  chatub: [2.4, 2.1],
-  althil: [2.4, 2.1],
-  stadium: [2.4, 2.1],
-  "absher-insight-ai": [2.4, 2.1],
-  concepts: [1.7, 1.5],
-  closing: [1, 1]
-} as const;
 
 const total = (at: 0 | 1) => Object.values(LENGTHS).reduce((sum, length) => sum + length[at], 0);
 
 const SIZES: Record<Locale, Record<"name" | Told, WordSize>> = {
   ar: {
     name: { k: [0.92, 0.96], base: [0.61, 0.5] },
-    raqmi: { k: [0.62, 0.8], base: [0.6, 0.44] },
+    raqmi: { k: [0.62, 0.8], base: [0.5, 0.35] },
     chatub: { k: [0.62, 0.8], base: [0.6, 0.44] },
     althil: { k: [0.58, 0.8], base: [0.6, 0.44] },
     stadium: { k: [0.68, 0.84], base: [0.6, 0.44] },
@@ -43,7 +35,7 @@ const SIZES: Record<Locale, Record<"name" | Told, WordSize>> = {
   },
   en: {
     name: { k: [0.94, 0.96], base: [0.61, 0.5] },
-    raqmi: { k: [0.64, 0.86], base: [0.6, 0.44] },
+    raqmi: { k: [0.64, 0.86], base: [0.55, 0.35] },
     chatub: { k: [0.58, 0.8], base: [0.6, 0.44] },
     althil: { k: [0.78, 0.92], base: [0.6, 0.44] },
     stadium: { k: [0.64, 0.86], base: [0.6, 0.44] },
@@ -62,6 +54,8 @@ export function Home({ locale }: { locale: Locale }) {
   const copy = maddaCopy(locale);
   const projects = getProjects(locale);
   const size = SIZES[locale];
+  const boundary = projects.find((project) => project.slug === "raqmi")?.story?.boundary;
+  const gate = boundary?.gate;
 
   /** The project's real name first, then its word when the two differ. */
   const heading = (slug: WordKey) => {
@@ -115,19 +109,50 @@ export function Home({ locale }: { locale: Locale }) {
             <p className="hello-light">
               {copy.opening.light} <RiyadhClock locale={locale} />
             </p>
+            {/* The first screen already shows work, not only a name. */}
+            <a href="#raqmi" className="facts hello-proof">
+              <b>
+                {copy.opening.proof.name}
+                <Icon name="down" />
+              </b>
+              <span>{copy.opening.proof.line}</span>
+            </a>
             <div className="hello-doors">
               <Glass as="span">
                 <Link href={localizeHref("/projects", locale)} className="btn btn-glass">
                   {copy.concepts.all}
                 </Link>
               </Glass>
-              <OpenAsk>{copy.bar.ask}</OpenAsk>
+              <Glass as="span">
+                <a href={siteConfig.social.github} target="_blank" rel="noopener noreferrer" className="btn btn-glass" lang="en">
+                  GitHub
+                  <span className="sr" lang={locale}>
+                    {" "}
+                    ({getDictionary(locale).common.opensInNewTab})
+                  </span>
+                </a>
+              </Glass>
             </div>
           </div>
         </div>
       </section>
 
-      <Chapter {...chapter("raqmi")} />
+      <Chapter
+        {...chapter("raqmi")}
+        cue="denied"
+        trial={
+          boundary && gate ? (
+            <Trial
+              locale={locale}
+              copy={{ ...copy.trial, proposes: gate.proposes, decides: gate.decides }}
+              runs={[
+                { key: "denied", order: "5521", whose: copy.trial.other, verdict: gate.denied.verdict, rows: boundary.rows },
+                { key: "allowed", order: "1024", whose: copy.trial.own, verdict: gate.allowed.verdict, rows: gate.allowed.rows }
+              ]}
+            />
+          ) : undefined
+        }
+      />
       <Chapter {...chapter("chatub")} />
       <Chapter {...chapter("althil")} />
       <Chapter {...chapter("stadium")} />

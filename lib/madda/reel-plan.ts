@@ -2,6 +2,22 @@ import { clamp, easeInOut, seg, smooth } from "@/lib/madda/motion";
 
 /** Where everything on the home stands for a given scroll. Pure, so it is unit-tested. */
 
+/** How long each chapter of the home stays, in screens: wide, then phone. */
+export const LENGTHS = {
+  name: [1, 0.9],
+  // The one the reader can try: it holds longer than the rest.
+  raqmi: [2.2, 2],
+  chatub: [1.8, 1.6],
+  althil: [1.8, 1.6],
+  stadium: [1.8, 1.6],
+  "absher-insight-ai": [1.8, 1.6],
+  concepts: [1.3, 1.2],
+  closing: [1, 1]
+} as const;
+
+/** A chapter's scene was asked for one of its moments (`data-cue`). */
+export const CUE_EVENT = "madda:cue";
+
 export type Span = { start: number; length: number };
 
 /** Chapters one after another, in screens. The last one is only ever arrived at. */
@@ -27,14 +43,15 @@ export function chapterAt(list: Span[], position: number): { index: number; phas
 }
 
 /** The part of a chapter its links lead to: the scene is open, and has not begun to leave. */
-export const REST = 0.62;
+export const REST = 0.58;
 
 /**
  * A chapter's scroll. The word stretches, its line opens into the aperture,
  * the scene holds, the aperture grows to the whole frame, and what is left
- * softens into the next chapter.
+ * softens into the next chapter. The reading time is the longest part of it:
+ * a screen that only moves tells the reader nothing.
  */
-export const PHASES = { stretch: [0.05, 0.32], open: [0.16, 0.5], through: [0.72, 0.88], hand: [0.88, 1] } as const;
+export const PHASES = { stretch: [0.02, 0.26], open: [0.08, 0.38], through: [0.76, 0.9], hand: [0.9, 1] } as const;
 
 export type Beat = {
   /** How far the word has stretched, its line opened, and the opening taken the frame. */

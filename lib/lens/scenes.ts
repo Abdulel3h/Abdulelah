@@ -9,6 +9,9 @@ export type SceneId = "raqmi" | "chatub" | "althil" | "stadium" | "absher-insigh
 /** x from the left, y from the top, both 0..1 of the frame; show 0..1. */
 export type Label = { key: string; x: number; y: number; show: number };
 
+/** A moment the page can ask for, in seconds: where it begins, its best still, where it starts over, and the one label it is about. */
+export type Cue = { at: number; still: number; until?: number; only?: string };
+
 export type Scene = {
   id: SceneId;
   hour: "sabah" | "duha" | "dhuhr" | "maghrib" | "layl";
@@ -20,9 +23,10 @@ export type Scene = {
   poster: number;
   /** `day` is the value given to uDay; only althil reads it. */
   labels(t: number, k: number, aspect: number, day?: number): Label[];
+  cues?: Record<string, Cue>;
 };
 
-type Source = { FRAGMENT: string; PERIOD: number; POSTER: number; labels: Scene["labels"] };
+type Source = { FRAGMENT: string; PERIOD: number; POSTER: number; labels: Scene["labels"]; CUES?: Scene["cues"] };
 
 const make = (id: SceneId, hour: Scene["hour"], s: Source): Scene => ({
   id,
@@ -31,6 +35,7 @@ const make = (id: SceneId, hour: Scene["hour"], s: Source): Scene => ({
   period: s.PERIOD,
   poster: s.POSTER,
   labels: s.labels,
+  cues: s.CUES,
 });
 
 export const scenes: Record<SceneId, Scene> = {

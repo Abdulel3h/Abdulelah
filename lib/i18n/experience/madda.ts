@@ -34,6 +34,10 @@ const ar = {
     name: "عبدالإله الخثعمي",
     role: "مهندس ذكاء اصطناعي تطبيقي في ESAP.AI",
     light: "الضوء الآن: الرياض",
+    proof: {
+      name: "رقمي، نموذج أولي لدعم العملاء",
+      line: "يرفض طلبًا يخص عميلًا آخر قبل تشغيل أي أداة، ونجح في 51 من 56 حالة تقييم."
+    },
     noon: "أين نضع الظل؟",
     sunset: "أين الزحام؟",
     night: "هل هذا الدخول طبيعي؟"
@@ -44,6 +48,12 @@ const ar = {
     place: "ESAP.AI، الرياض"
   },
   open: "افتح المشروع",
+  trial: {
+    ask: "جرّب: عن طلب مَن تسأل؟",
+    own: "طلبك",
+    other: "طلب عميل آخر",
+    note: "نتيجتان من تشغيل موثّق على DeepSeek، تُعرضان دون استدعاء نموذج. نموذج أولي عامل، 2026."
+  },
   chapters: {
     raqmi: {
       statement: "النموذج يقترح، والنظام يقرّر.",
@@ -190,6 +200,10 @@ const en: MaddaCopy = {
     name: "Abdulelah Alkhathami",
     role: "Applied AI Engineer at ESAP.AI",
     light: "The light now: Riyadh,",
+    proof: {
+      name: "Raqmi, a customer support prototype",
+      line: "It refuses an order that belongs to someone else before any tool runs, and passed 51 of 56 evaluation cases."
+    },
     noon: "Where should the shade go?",
     sunset: "Where is the crowd building?",
     night: "Is this sign-in normal?"
@@ -200,6 +214,12 @@ const en: MaddaCopy = {
     place: "ESAP.AI, Riyadh"
   },
   open: "Open the project",
+  trial: {
+    ask: "Try it: whose order do you ask about?",
+    own: "Yours",
+    other: "Someone else’s",
+    note: "Results of a captured live DeepSeek run; no model is called here. Working prototype, 2026."
+  },
   chapters: {
     raqmi: {
       statement: "The model proposes. The system decides.",
