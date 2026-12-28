@@ -21,6 +21,7 @@ import { shareImageFor } from "@/lib/metadata";
 import { buildSearchIndex } from "@/lib/search-index";
 import { personJsonLd, websiteJsonLd } from "@/lib/structured-data";
 import "../../madda.css";
+import "../../arabic.css";
 import "../../turn.css";
 
 /*

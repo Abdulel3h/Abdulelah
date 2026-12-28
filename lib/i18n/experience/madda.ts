@@ -36,7 +36,7 @@ const ar = {
     light: "الضوء الآن: الرياض",
     proof: {
       name: "رقمي، نموذج أولي لدعم العملاء",
-      line: "يرفض طلبًا يخص عميلًا آخر قبل تشغيل أي أداة، ونجح في 51 من 56 حالة تقييم."
+      line: "نجح في 51 من 56 حالة تقييم، ويرفض أي طلب يخص عميلًا آخر."
     },
     noon: "أين نضع الظل؟",
     sunset: "أين الزحام؟",
@@ -52,7 +52,7 @@ const ar = {
     ask: "جرّب: عن طلب مَن تسأل؟",
     own: "طلبك",
     other: "طلب عميل آخر",
-    note: "نتيجتان من تشغيل موثّق على DeepSeek، تُعرضان دون استدعاء نموذج. نموذج أولي عامل، 2026."
+    note: "نتيجتان مسجّلتان من تشغيل سابق على DeepSeek. نموذج أولي عامل، 2026."
   },
   chapters: {
     raqmi: {
@@ -65,7 +65,7 @@ const ar = {
     },
     althil: {
       statement: "يحسب موقع الشمس، ثم يقترح أين تضع الظل.",
-      facts: "Althil، نموذج هاكاثون بكود منشور، وصل فريقه إلى النهائي الحضوري ضمن 25 فريقًا."
+      facts: "Althil، نموذج هاكاثون، وفريقه من 25 فريقًا في النهائي الحضوري."
     },
     stadium: {
       statement: "يرى البوابات الأربع قبل أن يصير الطابور خطرًا.",
@@ -93,19 +93,19 @@ const ar = {
   },
   concepts: {
     statement: "وثلاثة تصوّرات.",
-    facts: "صُمّمت وعُرضت، بلا نموذج منشور. كلماتها مفرّغة لأنها لم تُبنَ.",
+    facts: "صُمّمت وعُرضت ولم تُبنَ، فكلماتها مفرّغة.",
     all: "كل الأعمال",
     lines: {
-      qanouni: "مستشار يشرح لموظف القطاع الخاص حقوقه العمالية",
-      "virtual-astronauts": "واقع افتراضي يعلّم علوم الفضاء برواية الذكاء الاصطناعي",
-      medad: "تطبيق مصرفي يحوّل الإنفاق إلى إرشاد واضح"
+      qanouni: "يشرح لموظف القطاع الخاص حقوقه العمالية",
+      "virtual-astronauts": "تجربة واقع افتراضي تعلّم علوم الفضاء",
+      medad: "تطبيق مصرفي يحوّل الإنفاق إلى إرشاد"
     }
   },
   index: {
     all: "ثمانية أعمال",
     working: "خمسة تعمل",
     concept: "ثلاثة تصوّرات",
-    code: "كود منشور",
+    code: "بكود منشور",
     proof: {
       raqmi: "نجحت 51 من 56 حالة في Golden Set",
       chatub: "المعالجة كلها على جهاز محلي",
@@ -202,7 +202,7 @@ const en: MaddaCopy = {
     light: "The light now: Riyadh,",
     proof: {
       name: "Raqmi, a customer support prototype",
-      line: "It refuses an order that belongs to someone else before any tool runs, and passed 51 of 56 evaluation cases."
+      line: "It passed 51 of 56 evaluation cases, and refuses an order that belongs to someone else."
     },
     noon: "Where should the shade go?",
     sunset: "Where is the crowd building?",
@@ -218,7 +218,7 @@ const en: MaddaCopy = {
     ask: "Try it: whose order do you ask about?",
     own: "Yours",
     other: "Someone else’s",
-    note: "Results of a captured live DeepSeek run; no model is called here. Working prototype, 2026."
+    note: "Two results recorded from an earlier DeepSeek run. Working prototype, 2026."
   },
   chapters: {
     raqmi: {
@@ -227,11 +227,11 @@ const en: MaddaCopy = {
     },
     chatub: {
       statement: "The question and the answer never leave the device.",
-      facts: "ChatUB, an assistant for University of Bisha students. A working graduation project, not released to students."
+      facts: "ChatUB, for University of Bisha students. A working graduation project, not released to them."
     },
     althil: {
       statement: "It reads the sun, then suggests where the shade goes.",
-      facts: "Althil, a hackathon prototype with public code. Its team was one of 25 at the on-campus final."
+      facts: "Althil, a hackathon prototype. Its team was one of 25 at the on-campus final."
     },
     stadium: {
       statement: "It watches four gates before a queue turns dangerous.",
@@ -259,19 +259,19 @@ const en: MaddaCopy = {
   },
   concepts: {
     statement: "And three concepts.",
-    facts: "Designed and presented, with no published prototype. Their words are hollow because they were never built.",
+    facts: "Designed and presented, never built. So their words are hollow.",
     all: "All projects",
     lines: {
-      qanouni: "An advisor that explains labour rights to private-sector employees",
-      "virtual-astronauts": "A VR experience, narrated by AI, for learning space science",
-      medad: "A banking app that turns spending into clear guidance"
+      qanouni: "Explains labour rights to private-sector staff",
+      "virtual-astronauts": "Space science, taught in virtual reality",
+      medad: "A banking app that turns spending into guidance"
     }
   },
   index: {
     all: "Eight projects",
     working: "Five working",
     concept: "Three concepts",
-    code: "Public code",
+    code: "with public code",
     proof: {
       raqmi: "51 of 56 Golden Set cases passed",
       chatub: "Everything runs on a local machine",

@@ -46,6 +46,7 @@ export function Index({ locale }: { locale: Locale }) {
   const status = (project: LocalizedProject) => (
     <>
       {dict.status[project.status]}
+      {project.links.github ? ` ${copy.index.code}` : null}
       {locale === "ar" ? "، " : ", "}
       <span className="num">{project.year}</span>
     </>
@@ -89,7 +90,6 @@ export function Index({ locale }: { locale: Locale }) {
                     <p className="slab proof">
                       <b>{mix(copy.index.proof[slug])}</b>
                       <span>{status(project)}</span>
-                      {project.links.github ? <span>{copy.index.code}</span> : null}
                     </p>
                   </div>
                 </div>

@@ -45,7 +45,13 @@ function Next({ project, locale }: { project: LocalizedProject; locale: Locale }
 
   return (
     <nav className="next" aria-label={copy.project.next} data-watch="">
-      <Link href={localizeHref(`/projects/${slug}`, locale)} className="next-link panel" data-hour={hourOf[slug]}>
+      <Link
+        href={localizeHref(`/projects/${slug}`, locale)}
+        className="next-link panel"
+        data-hour={hourOf[slug]}
+        // Its words are hidden until it opens; its name never is.
+        aria-label={`${copy.project.next} ${project.title}`}
+      >
         <span className="next-says">
           <span>{copy.project.next}</span>
           <b>
@@ -205,16 +211,8 @@ export function Project({ project, locale }: { project: LocalizedProject; locale
         </section>
 
         {story?.boundary ? <Boundary story={story.boundary} locale={locale} project={slug} /> : null}
-        {story ? (
-          <Part id="capabilities" title={text.capabilities}>
-            <Points items={project.capabilities.map(mix)} />
-          </Part>
-        ) : null}
         {story?.evaluation ? <Evaluation story={story.evaluation} locale={locale} scope={text.scope} /> : null}
         {story?.failures ? <Failures story={story.failures} locale={locale} /> : null}
-        {story?.guardrails ? <Guardrails story={story.guardrails} locale={locale} scope={text.scope} model={copy.project.model} /> : null}
-        {story?.checks ? <Checks story={story.checks} locale={locale} scope={text.scope} /> : null}
-        {story?.providers ? <Providers story={story.providers} locale={locale} /> : null}
 
         <Part id="decisions" title={text.decisions}>
           <ul className="columns">
@@ -288,6 +286,27 @@ export function Project({ project, locale }: { project: LocalizedProject; locale
           </ul>
           {project.technologiesNote ? <p className="text">{mix(project.technologiesNote)}</p> : null}
         </Part>
+
+        {/* For whoever is checking, not for whoever is reading: one step away, never two. */}
+        {story ? (
+          <details className="record">
+            <summary>
+              <span>
+                <b>{text.depth}</b>
+                <span>{text.depthHint}</span>
+              </span>
+              <Icon name="plus" />
+            </summary>
+            <div className="record-parts">
+              <Part id="capabilities" title={text.capabilities}>
+                <Points items={project.capabilities.map(mix)} />
+              </Part>
+              {story.guardrails ? <Guardrails story={story.guardrails} locale={locale} scope={text.scope} model={copy.project.model} /> : null}
+              {story.checks ? <Checks story={story.checks} locale={locale} scope={text.scope} /> : null}
+              {story.providers ? <Providers story={story.providers} locale={locale} /> : null}
+            </div>
+          </details>
+        ) : null}
 
         {project.lesson || project.quote ? (
           <blockquote className="lesson">

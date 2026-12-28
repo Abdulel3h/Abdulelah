@@ -59,8 +59,13 @@
   border-radius: 28px 28px 0 0;
 }
 
+/* A low window gets a taller plate, not a word that lies on what is said under it. */
 .bill .frame {
-  height: clamp(34rem, 92svh, 62rem);
+  height: clamp(41rem, 92svh, 62rem);
+}
+
+.bill .word {
+  font-size: min(calc(var(--w) * var(--k) / (var(--em-a) + var(--em-b))), 35cqh);
 }
 
 .bill .say {
@@ -186,7 +191,7 @@
   }
 
   .bill .frame {
-    height: clamp(31rem, 82svh, 46rem);
+    height: clamp(35rem, 82svh, 46rem);
   }
 
   .proof {
@@ -222,6 +227,11 @@ html[data-motion] .opened {
 .opened .say {
   grid-template-columns: minmax(0, 1fr);
   gap: 1rem;
+}
+
+/* The word keeps clear of what is said under it (see .word). */
+.opened .word {
+  --foot: calc(130px + 14.5cqh);
 }
 
 .opened-name {
@@ -272,6 +282,10 @@ html[data-motion] .opened {
 }
 
 @media (max-width: 900px) and (orientation: portrait), (max-width: 640px) {
+  .opened .word {
+    --foot: 450px;
+  }
+
   .opened .say {
     gap: 0.8rem;
   }
@@ -299,6 +313,22 @@ html[data-motion] .opened {
   .opened .slab .glass,
   .opened .slab .btn {
     width: 100%;
+  }
+}
+
+@media (max-width: 640px) and (max-height: 719px) and (orientation: portrait) {
+  .opened .word {
+    --foot: 414px;
+  }
+}
+
+@media (min-width: 641px) and (max-height: 559px) and (orientation: landscape) {
+  .opened .word {
+    --foot: 284px;
+  }
+
+  [lang="en"] .opened .word {
+    --foot: 318px;
   }
 }
 
@@ -983,6 +1013,16 @@ html[data-motion] .record summary .icon {
   padding: 0 0.25rem clamp(1.6rem, 3vw, 3rem);
 }
 
+.record-parts {
+  display: grid;
+  gap: clamp(3rem, 6vw, 6rem);
+  padding: clamp(1rem, 2vw, 2rem) 0.25rem clamp(2.4rem, 5vw, 5rem);
+}
+
+.missed-how {
+  margin-block-start: 1.4rem;
+}
+
 .record-body section {
   margin-block-start: 1.6rem;
 }
@@ -1015,11 +1055,14 @@ html[data-motion] .record summary .icon {
 
 .next-link .word {
   --k: 0.42;
-  --base: 0.66;
+  --base: 0.72;
+  font-size: min(calc(var(--w) * var(--k) / (var(--em-a) + var(--em-b))), 32cqh);
 }
 
+/* Over the plate, which the word paints. */
 .next-says {
   position: absolute;
+  z-index: 2;
   inset-block-start: clamp(1.6rem, 9cqh, 4rem);
   inset-inline-start: max(var(--pad), calc((100cqw - 1920px) / 2 + 67px));
   font-size: clamp(1.25rem, 2.1cqw, 2rem);

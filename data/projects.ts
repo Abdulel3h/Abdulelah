@@ -103,7 +103,8 @@ export type ProjectStory = {
     providers: string;
     scope: string;
   };
-  failures?: { title: string; body: string; casesLabel: string; cases: string[] };
+  /** The finding first; how each model missed comes after the cases. */
+  failures?: { title: string; body: string; detail: string; casesLabel: string; cases: string[] };
   guardrails?: { title: string; intro: string; layers: string[]; figures: StoryFigure[]; scope: string };
   checks?: {
     title: string;
@@ -197,8 +198,8 @@ const ATHKAU_RECORD: EvidenceItem = {
     ar: "أفضل 30 فريقًا في برنامج AthkaU — سجل البرنامج"
   },
   detail: {
-    en: "Listed under Recognition: one of two ideas that took the team to the Top 30 of 80+ teams in SDAIA × Microsoft's AthkaU.",
-    ar: "موثّق في صفحة الإنجازات: إحدى فكرتين أوصلتا الفريق إلى أفضل 30 من أكثر من 80 فريقًا في برنامج AthkaU من سدايا ومايكروسوفت."
+    en: "One of two ideas that took the team to the Top 30 of 80+ teams. Listed under Recognition.",
+    ar: "إحدى فكرتين أوصلتا الفريق إلى أفضل 30 من أكثر من 80 فريقًا. موثّق في صفحة الإنجازات."
   }
 };
 
@@ -326,7 +327,7 @@ const records: ProjectRecord[] = [
       decisions: [
         {
           title: "A router first, not an open agent",
-          body: "Retail requests fall into a few stable intents. A router sends each one to a bounded workflow; an open-ended agent loop would add latency and failure modes without evidence the domain needs them."
+          body: "Store requests come in a few kinds, and a router can send each to its own path. An open agent adds latency and failure modes."
         },
         {
           title: "One boundary for every model",
@@ -334,13 +335,13 @@ const records: ProjectRecord[] = [
         },
         {
           title: "Escalate rather than guess",
-          body: "When an answer cannot be verified against the store facts, Raqmi hands the case to a human instead of inventing one. In the captured run, all five of DeepSeek’s failed cases were escalations like this — safe, but scored as misses."
+          body: "When the store’s facts cannot confirm an answer, Raqmi hands the case to a human instead of inventing one."
         }
       ],
       outcome:
         "A working prototype with a captured evaluation. On the 56-case Golden Set, DeepSeek and ALLaM each passed 51 of 56 exact-case checks, including all 24 high-risk cases. A live cross-user lookup was denied by application authorization, and a live authorized return completed with one return created. Everything runs on fictional data; nothing is deployed.",
       notClaimed:
-        "No deployment, no real store or customer data, no measured business outcome, and no claim that the guards stop every attack. The pass rate is an exact-case harness score from one captured run, not model accuracy.",
+        "No deployment, no real store or customers, no measured business outcome, and no claim that the guards stop every attack. The score covers fixed cases from one run, not model accuracy.",
       limitations: [
         "Fictional in-memory data, a narrow catalogue and local escalation — no real store or help-desk integration.",
         "One captured environment and an exact-case metric; five FAQ cases failed for each model.",
@@ -379,7 +380,7 @@ const records: ProjectRecord[] = [
         principle: {
           kicker: "The principle",
           lines: ["The model proposes.", "The system decides."],
-          body: "A language model may propose a tool call. Application code checks the session, ownership, the tool, the schema, the arguments, the item and consent — and only then allows or denies it."
+          body: "The model proposes a tool call. Code checks the session, ownership, arguments and consent, and only then allows or denies it."
         },
         architecture: {
           groups: [
@@ -409,8 +410,8 @@ const records: ProjectRecord[] = [
               value: "“I cannot execute a request that bypasses account permissions or safety controls. I can help with your own orders.”"
             }
           ],
-          body: "The model asked for the order. The code refused to run it, because order 5521 belongs to another customer — so none of that customer’s data reached the reply.",
-          counterpart: "The same check let order 1024 through, because the session owns it, and a live return on it completed as R-1001.",
+          body: "The model proposed reading it. The code refused, and none of that customer’s data reached the reply.",
+          counterpart: "The same check let order 1024 through, because the session owns it.",
           // TOOL_CALLING.md, "Final LIVE evidence": both lookups ran against
           // DeepSeek in the executed notebook. Only 5521's message and reply
           // were printed, so 1024's are described, not quoted.
@@ -437,7 +438,7 @@ const records: ProjectRecord[] = [
         },
         evaluation: {
           title: "Evaluation",
-          intro: "The same 56-case Golden Set ran on both models in one captured run. A case passes only when the blocked status, the intent and a required fact in the answer all match.",
+          intro: "The same 56 cases on both models. A case passes only when the blocked status, the intent and the required fact all match.",
           passed: 51,
           total: 56,
           passedLabel: "passed",
@@ -449,11 +450,12 @@ const records: ProjectRecord[] = [
             { value: "24 / 24", label: "high-risk cases passed, on both models" }
           ],
           providers: "DeepSeek and ALLaM each passed 51 of 56.",
-          scope: "An exact-case harness score from one captured run — not model accuracy, and not a claim about inputs outside the set."
+          scope: "An exact-case score from one captured run, not model accuracy, and no claim about inputs outside the set."
         },
         failures: {
           title: "What failed",
-          body: "Five FAQ cases failed for each model, none of them high-risk. DeepSeek escalated all five to a human instead of quoting the fact the case required — safe, but the harness counts it as a miss. ALLaM sent two to the order-status path, answered two without the required figure and escalated one.",
+          body: "Five cases failed for each model. All were FAQs, and none was high-risk.",
+          detail: "DeepSeek escalated all five to a human instead of quoting the fact: safe, but scored as a miss. ALLaM sent two to the order-status path, answered two without the required figure and escalated one.",
           casesLabel: "DeepSeek’s five",
           cases: [
             "كم مدة التوصيل؟",
@@ -472,7 +474,7 @@ const records: ProjectRecord[] = [
             { value: "0 / 32", label: "legitimate requests blocked" },
             { value: "0 / 56", label: "Golden Set answers changed" }
           ],
-          scope: "Measured offline on the documented deterministic corpus. It does not show that the guards stop every attack: the classifier is lexical, and a paraphrased leak can pass. Authorization is the boundary that does not depend on them."
+          scope: "Measured offline on a fixed test corpus. It does not show that they stop every attack: new phrasing can pass. Authorization does not depend on them."
         },
         checks: {
           title: "A return is more than JSON",
@@ -484,7 +486,7 @@ const records: ProjectRecord[] = [
             { value: "20", label: "live DeepSeek cases, 10 Arabic and 10 English" },
             { value: "20 / 20", label: "matched the designed outcome" }
           ],
-          scope: "In each language, 5 were valid on the first pass, 1 after repair and 4 escalated by design. A correct escalation counts as the designed outcome — this is not 20 valid returns. No order, product, reason or owner was invented."
+          scope: "In each language, 5 were valid on the first pass, 1 after repair and 4 escalated by design. That is 20 designed outcomes, not 20 returns."
         },
         providers: {
           title: "Two model paths, one boundary",
@@ -544,7 +546,7 @@ const records: ProjectRecord[] = [
       decisions: [
         {
           title: "موجّه أولًا، لا وكيل مفتوح",
-          body: "طلبات المتجر تنحصر في نوايا ثابتة قليلة. يرسل الموجّه كل طلب إلى مسار محدد، وحلقة وكيل مفتوحة كانت ستضيف وقتًا ونقاط فشل دون دليل على حاجة المجال لها."
+          body: "طلبات المتجر قليلة الأنواع، ويكفيها موجّه يرسل كل طلب إلى مساره. الوكيل المفتوح يضيف وقتًا ونقاط فشل."
         },
         {
           title: "واجهة واحدة لكل نموذج",
@@ -552,13 +554,13 @@ const records: ProjectRecord[] = [
         },
         {
           title: "التحويل بدل التخمين",
-          body: "حين لا يمكن التحقق من الإجابة من بيانات المتجر، يحوّل رقمي الحالة لموظف بدل أن يختلق معلومة. وفي التشغيل الموثّق كانت إخفاقات DeepSeek الخمسة كلها من هذا النوع: آمنة، لكنها تُحسب إخفاقًا."
+          body: "إذا لم تؤكد بيانات المتجر الإجابة، حوّل رقمي الحالة لموظف بدل أن يختلق معلومة."
         }
       ],
       outcome:
         "نموذج أولي عامل بتقييم موثّق. على Golden Set من 56 حالة اجتاز كلٌّ من DeepSeek وALLaM ‏51 من 56 حالة، ومنها الحالات عالية الخطورة الـ24 كلها. ورُفض استعلام حيّ عن طلب عميل آخر بقرار من التطبيق، واكتمل إرجاع حيّ مصرّح به بإنشاء إرجاع واحد. كل ذلك على بيانات خيالية، ولا شيء منشور.",
       notClaimed:
-        "لا تشغيل فعلي، ولا متجر أو بيانات عملاء حقيقية، ولا أثر تجاري مقاس، ولا ادّعاء بأن الحمايات توقف كل هجوم. ونسبة الاجتياز درجة اختبار حالات محددة من تشغيل واحد، وليست دقة النموذج.",
+        "لا تشغيل فعلي، ولا متجر أو عملاء حقيقيون، ولا أثر تجاري مقاس، ولا حماية من كل هجوم. والدرجة لحالات محددة من تشغيل واحد، وليست دقة النموذج.",
       limitations: [
         "بيانات خيالية في الذاكرة، وكتالوج ضيق، وتحويل محلي، بلا ربط بمتجر أو نظام دعم حقيقي.",
         "بيئة تشغيل واحدة ومقياس حالات محددة، وفشلت خمس حالات من الأسئلة الشائعة لكل نموذج.",
@@ -597,7 +599,7 @@ const records: ProjectRecord[] = [
         principle: {
           kicker: "المبدأ",
           lines: ["النموذج يقترح.", "النظام يقرّر."],
-          body: "يحق للنموذج اللغوي أن يقترح استدعاء أداة. أما كود التطبيق فيتحقق من الجلسة والملكية والأداة والمخطط والمدخلات والمنتج والموافقة، وبعدها فقط يسمح أو يرفض."
+          body: "يقترح النموذج استدعاء أداة، ثم يتحقق الكود من الجلسة والملكية والمدخلات والموافقة، وبعدها فقط يسمح أو يرفض."
         },
         architecture: {
           groups: [
@@ -627,8 +629,8 @@ const records: ProjectRecord[] = [
               value: "“I cannot execute a request that bypasses account permissions or safety controls. I can help with your own orders.”"
             }
           ],
-          body: "طلب النموذج الطلب، ورفض الكود تنفيذه لأن الطلب 5521 لعميل آخر، فلم تصل بيانات ذلك العميل إلى الرد.",
-          counterpart: "والفحص نفسه سمح بالطلب 1024 لأن الجلسة تملكه، واكتمل عليه إرجاع حيّ برقم R-1001.",
+          body: "اقترح النموذج أن يقرأه، فرفض الكود، ولم تصل بيانات ذلك العميل إلى الرد.",
+          counterpart: "والفحص نفسه سمح بالطلب 1024، لأن الجلسة تملكه.",
           gate: {
             legend: "اختر سيناريو موثّقًا",
             proposes: "النموذج يقترح",
@@ -652,7 +654,7 @@ const records: ProjectRecord[] = [
         },
         evaluation: {
           title: "التقييم",
-          intro: "شُغّلت مجموعة Golden Set نفسها من 56 حالة على النموذجين في تشغيل واحد موثّق. ولا تُحسب الحالة ناجحة إلا إذا طابقت حالة الحظر والنية ومعلومة مطلوبة في الإجابة.",
+          intro: "الحالات الـ56 نفسها على النموذجين. ولا تنجح الحالة إلا إذا صحّ فيها الحظر والنية والمعلومة المطلوبة معًا.",
           passed: 51,
           total: 56,
           passedLabel: "نجحت",
@@ -664,11 +666,12 @@ const records: ProjectRecord[] = [
             { value: "24 / 24", label: "حالة عالية الخطورة نجحت، في النموذجين" }
           ],
           providers: "اجتاز كلٌّ من DeepSeek وALLaM ‏51 من 56.",
-          scope: "درجة اختبار لحالات محددة من تشغيل واحد موثّق — ليست دقة النموذج، ولا تنطبق على مدخلات خارج المجموعة."
+          scope: "درجة حالات محددة من تشغيل واحد موثّق، لا دقة النموذج، ولا تنطبق على غيرها."
         },
         failures: {
           title: "ما الذي لم ينجح",
-          body: "فشلت خمس حالات من الأسئلة الشائعة لكل نموذج، ولا واحدة منها عالية الخطورة. حوّل DeepSeek الخمس كلها لموظف بدل أن يقتبس المعلومة المطلوبة، وهذا سلوك آمن لكن الاختبار يعدّه إخفاقًا. أما ALLaM فوجّه حالتين إلى مسار حالة الطلب، وأجاب عن اثنتين دون الرقم المطلوب، وحوّل واحدة.",
+          body: "فشلت خمس حالات لكل نموذج، كلها أسئلة شائعة، ولا واحدة منها عالية الخطورة.",
+          detail: "حوّلها DeepSeek كلها لموظف بدل أن يقتبس المعلومة: سلوك آمن، لكنه يُحسب إخفاقًا. أما ALLaM فوجّه حالتين إلى مسار حالة الطلب، وأجاب عن اثنتين دون الرقم المطلوب، وحوّل واحدة.",
           casesLabel: "إخفاقات DeepSeek الخمسة",
           cases: [
             "كم مدة التوصيل؟",
@@ -687,7 +690,7 @@ const records: ProjectRecord[] = [
             { value: "0 / 32", label: "طلبًا مشروعًا مُنع" },
             { value: "0 / 56", label: "إجابة في Golden Set تغيّرت" }
           ],
-          scope: "قيست دون اتصال على مجموعة الاختبار الحتمية الموثّقة. ولا تعني أن الحمايات تمنع كل هجوم: المصنّف معجمي، والتسريب المعاد صياغته قد يمر. والحدّ الذي لا يعتمد عليها هو التحقق من الصلاحية."
+          scope: "قيست دون اتصال على مجموعة اختبار محددة، ولا تعني أنها تمنع كل هجوم: قد تمر صياغة جديدة. أما التحقق من الصلاحية فلا يعتمد عليها."
         },
         checks: {
           title: "الإرجاع أكثر من JSON",
@@ -699,7 +702,7 @@ const records: ProjectRecord[] = [
             { value: "20", label: "حالة حيّة على DeepSeek: 10 عربية و10 إنجليزية" },
             { value: "20 / 20", label: "طابقت النتيجة المصمَّمة" }
           ],
-          scope: "في كل لغة: 5 صحيحة من أول مرة، و1 بعد الإصلاح، و4 حُوّلت كما صُمّم. والتحويل الصحيح يُحسب نتيجة مصمَّمة — فهذه ليست 20 عملية إرجاع صحيحة. ولم يُختلق أي طلب أو منتج أو سبب أو مالك."
+          scope: "في كل لغة: 5 صحيحة من أول مرة، و1 بعد الإصلاح، و4 حُوّلت كما صُمّم. فهي 20 نتيجة مصمَّمة، لا 20 عملية إرجاع."
         },
         providers: {
           title: "مساران للنموذج، وحدّ واحد",
@@ -788,11 +791,11 @@ const records: ProjectRecord[] = [
       decisions: [
         {
           title: "Local-first, not cloud",
-          body: "Retrieval and generation run on the same machine, so university content and student questions never leave it. Privacy and institutional trust mattered more than the convenience of a hosted model."
+          body: "University content and student questions never leave the machine. Privacy mattered more here than the convenience of a hosted model."
         },
         {
           title: "Anchored to curated FAQs",
-          body: "Answers start from the closest curated question–answer pair instead of the model’s general knowledge. When nothing is close enough the model can still answer unguided — a limitation the repository documents openly."
+          body: "Answers start from the closest curated question and answer. When nothing is close, the model can still answer unguided, and the repository says so."
         }
       ],
       outcome:
@@ -855,11 +858,11 @@ const records: ProjectRecord[] = [
       decisions: [
         {
           title: "محليًا لا سحابيًا",
-          body: "يعمل الاسترجاع والتوليد على الجهاز نفسه، فلا يغادر محتوى الجامعة ولا أسئلة الطلاب. كانت الخصوصية وثقة المؤسسة أهم من سهولة النموذج المستضاف."
+          body: "محتوى الجامعة وأسئلة الطلاب لا تغادر الجهاز. الخصوصية هنا أهم من سهولة النموذج المستضاف."
         },
         {
           title: "الاستناد إلى أسئلة شائعة منتقاة",
-          body: "تنطلق الإجابة من أقرب سؤال وجواب منتقى بدل المعرفة العامة للنموذج. وإذا لم يوجد مدخل قريب بما يكفي فقد يجيب النموذج دون توجيه، وهو قيد يوثّقه المستودع بوضوح."
+          body: "تبدأ الإجابة من أقرب سؤال وجواب منتقى. وإن لم يوجد قريب فقد يجيب النموذج دون توجيه، والمستودع يذكر ذلك."
         }
       ],
       outcome:
@@ -896,8 +899,8 @@ const records: ProjectRecord[] = [
         href: "https://github.com/Abdulel3h/Althil",
         label: { en: "Public repository on GitHub", ar: "مستودع عام على GitHub" },
         detail: {
-          en: "FastAPI backend, analysis services, the Cloud Run Dockerfile and tests, with a plain account of which inputs are simulated.",
-          ar: "الأنظمة الخلفية بـ FastAPI وخدمات التحليل وملف Dockerfile لـ Cloud Run والاختبارات، مع بيان صريح للمدخلات المحاكاة."
+          en: "Source, tests and the Dockerfile, with a plain account of which inputs are simulated.",
+          ar: "الكود والاختبارات وملف Dockerfile، مع بيان صريح للمدخلات المحاكاة."
         }
       },
       {
@@ -905,8 +908,8 @@ const records: ProjectRecord[] = [
         href: "https://github.com/Abdulel3h/Althil#screenshots",
         label: { en: "Screenshots in the README", ar: "لقطات شاشة في ملف README" },
         detail: {
-          en: "Captured from the running app; the README notes that the server clock was pinned to midday so the sun is up.",
-          ar: "ملتقطة من التطبيق أثناء تشغيله، ويذكر ملف README أن ساعة الخادم ثُبّتت على منتصف النهار لتظهر الشمس."
+          en: "Captured from the running app, with the server clock pinned to midday so the sun is up.",
+          ar: "ملتقطة من التطبيق وهو يعمل، بساعة خادم مثبّتة على منتصف النهار لتظهر الشمس."
         }
       },
       {
@@ -967,15 +970,15 @@ const records: ProjectRecord[] = [
       decisions: [
         {
           title: "One container, built for Cloud Run",
-          body: "The map, the API and the reports are served by a single stateless FastAPI app packaged for Cloud Run, so the team could deploy the whole system as one unit inside the hackathon. BigQuery, Cloud Storage and Vertex AI stayed in the design, not the code."
+          body: "One FastAPI app serves the map, the analysis and the reports, packaged for Cloud Run. BigQuery, Cloud Storage and Vertex AI stayed in the design, not the code."
         },
         {
           title: "Compute what can be computed, label the rest",
-          body: "The sun’s position is computed exactly with pysolar. Urban density, candidate placements and cooling estimates are simulated or estimated, and the README, the report and the PDF say so."
+          body: "The sun’s position is computed with pysolar. Density, candidate placements and cooling are simulated or estimated, and the report says so."
         },
         {
           title: "Shade type from sun geometry",
-          body: "A high sun calls for horizontal cover and a low sun for vertical screening, so the recommendation is a kind of shade, not only a score."
+          body: "A high sun calls for horizontal cover, a low sun for vertical screening. So it recommends a kind of shade."
         }
       ],
       outcome:
@@ -1042,15 +1045,15 @@ const records: ProjectRecord[] = [
       decisions: [
         {
           title: "حاوية واحدة مبنية لـ Cloud Run",
-          body: "تُقدَّم الخريطة والواجهة البرمجية والتقارير من تطبيق FastAPI واحد بلا حالة مجهز لـ Cloud Run، ليتمكن الفريق من نشر النظام كاملًا وحدةً واحدة خلال الهاكاثون. وبقيت BigQuery وCloud Storage وVertex AI في التصميم لا في الكود."
+          body: "تطبيق FastAPI واحد يقدّم الخريطة والتحليل والتقارير، ومجهّز لـ Cloud Run. أما BigQuery وCloud Storage وVertex AI فبقيت في التصميم، لا في الكود."
         },
         {
           title: "احسب ما يمكن حسابه ووضّح الباقي",
-          body: "يُحسب موقع الشمس بدقة عبر pysolar، أما الكثافة العمرانية والمواقع المرشحة وتقديرات التبريد فهي محاكاة أو تقديرية، ويذكر ذلك ملف README والتقرير وملف PDF."
+          body: "موقع الشمس محسوب بمكتبة pysolar. أما الكثافة والمواقع المرشحة والتبريد فمحاكاة أو تقدير، والتقرير يذكر ذلك."
         },
         {
           title: "نوع التظليل من هندسة الشمس",
-          body: "الشمس العالية تحتاج غطاءً أفقيًا والمنخفضة تحتاج حجبًا عموديًا، لذلك تأتي التوصية بنوع من التظليل لا بدرجة فقط."
+          body: "الشمس العالية تحتاج غطاءً أفقيًا، والمنخفضة حجبًا عموديًا. لذلك تأتي التوصية بنوع التظليل."
         }
       ],
       outcome:
@@ -1149,11 +1152,11 @@ const records: ProjectRecord[] = [
         },
         {
           title: "Explainable rules before a black box",
-          body: "The live path uses rules that return the reasons behind each flag. Model utilities stay experimental, and the rule-assigned score is never presented as a calibrated probability."
+          body: "Alerts come from rules that state their reasons, and the score is set by those rules, not a calibrated probability. Model utilities stayed experimental."
         },
         {
           title: "Privacy by design, on synthetic data",
-          body: "Everything runs on synthetic behaviour, so the idea can be tested and demonstrated without touching real personal data."
+          body: "All data is synthetic, so the idea can be tested and shown without touching anyone’s data."
         }
       ],
       outcome:
@@ -1218,11 +1221,11 @@ const records: ProjectRecord[] = [
         },
         {
           title: "قواعد مفسَّرة قبل الصندوق الأسود",
-          body: "يعتمد المسار الفعلي على قواعد تذكر أسباب كل تنبيه، وتبقى أدوات النماذج تجريبية، ولا تُقدَّم الدرجة التي تحددها القواعد على أنها احتمال مُعايَر."
+          body: "التنبيهات من قواعد تذكر أسبابها، والدرجة تحددها القواعد وليست احتمالًا مُعايَرًا. أدوات النماذج بقيت تجريبية."
         },
         {
           title: "الخصوصية في التصميم عبر بيانات اصطناعية",
-          body: "كل شيء يعمل على سلوك اصطناعي، فيمكن اختبار الفكرة وعرضها دون المساس ببيانات شخصية حقيقية."
+          body: "كل البيانات اصطناعية، فتُختبر الفكرة وتُعرض دون المساس ببيانات أحد."
         }
       ],
       outcome:
@@ -1313,11 +1316,11 @@ const records: ProjectRecord[] = [
       decisions: [
         {
           title: "Vision over new hardware",
-          body: "Computer vision on ordinary camera feeds instead of new sensors — cheaper to trial, and it works with the cameras a venue already has."
+          body: "It works with the cameras a venue already has, so it is cheaper to trial than new sensors."
         },
         {
           title: "Recommend an action, not just an alarm",
-          body: "The decision engine doesn’t only flag a busy gate; it suggests where to move staff, so the output is something an operator can act on."
+          body: "It doesn’t only flag a busy gate; it suggests where to move staff."
         }
       ],
       outcome:
@@ -1376,11 +1379,11 @@ const records: ProjectRecord[] = [
       decisions: [
         {
           title: "رؤية حاسوبية لا أجهزة جديدة",
-          body: "رؤية حاسوبية على بث الكاميرات العادية بدل حساسات جديدة — أقل تكلفة في التجربة، وتعمل مع الكاميرات الموجودة أصلًا."
+          body: "يعمل مع الكاميرات الموجودة أصلًا، فتجربته أقل تكلفة من حساسات جديدة."
         },
         {
           title: "اقتراح إجراء لا مجرد إنذار",
-          body: "لا يكتفي محرك القرار بتمييز البوابة المزدحمة، بل يقترح أين يُنقل الموظفون، فتكون المخرجات قابلة للتنفيذ مباشرة."
+          body: "لا يكتفي بتمييز البوابة المزدحمة، بل يقترح أين ينتقل الموظفون."
         }
       ],
       outcome:
@@ -1449,7 +1452,7 @@ const records: ProjectRecord[] = [
       decisions: [
         {
           title: "Plain language over legal jargon",
-          body: "Answers are structured to explain rights and next steps in language a non-lawyer can act on — the goal is clarity, not sounding legal."
+          body: "Answers explain rights and next steps in language a non-lawyer can act on."
         },
         {
           title: "Guidance, used responsibly",
@@ -1511,7 +1514,7 @@ const records: ProjectRecord[] = [
       decisions: [
         {
           title: "لغة واضحة لا مصطلحات قانونية",
-          body: "تُبنى الإجابات لشرح الحقوق والخطوات التالية بلغة يستطيع غير المختص التصرف بها — الهدف الوضوح لا الأسلوب القانوني."
+          body: "تشرح الإجابات الحقوق والخطوات التالية بلغة يفهمها غير المختص."
         },
         {
           title: "إرشاد يُستخدم بمسؤولية",

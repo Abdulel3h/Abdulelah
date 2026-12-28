@@ -1,0 +1,108 @@
+/*
+ * Arabic, line by line.
+ *
+ * Measured in Thmanyah Sans: a line of Arabic reaches 1.13em above its baseline
+ * (a shadda with its vowel) and 0.42em below it (the dots of a final «ي»). Two
+ * lines closer than 1.55 can touch, where Latin is still at ease at 1.2. So every
+ * leading the design sets for Latin is set again here for Arabic, and no other
+ * file needs to think about it.
+ *
+ * The measure is here too: `ch` is the width of a Latin zero, and Arabic letters
+ * are narrower, so the same `ch` let a line run to 95 letters. These keep it
+ * near 70 (WCAG 1.4.8 asks for 80 at most).
+ */
+
+/* What is read: sentences of two lines or more. */
+[lang="ar"] :is(
+  .statement, .part-title, .part-name, .wall-says, .note-head h1, .first-note, .takeaway p:last-child,
+  .part-note .part-title, .lesson, .turn, .front-about h1, .note-row b, .shelf h2, .roles h3, .names-big, .next-says
+) {
+  line-height: 1.58;
+}
+
+/* Two short lines at the size of a wall: nothing in them carries a vowel mark. */
+[lang="ar"] .principle-lines {
+  line-height: 1.38;
+}
+
+[lang="ar"] .part-title.year {
+  line-height: 1;
+}
+
+/* Smaller headings, labels and choices. */
+[lang="ar"] :is(
+  .hello-name, .hello-role, .hello-light, .bill-name, .opened-name, .hollow-line, .station-name, .columns h3, .four h3,
+  .honest-columns h3, .skill-groups h3, .skill-groups li, .record summary b, .run-who, .missed-list, .guards li, .checks ol,
+  .checks p, .asks li > :first-child, .ends > ul, .proof b, .address, .elsewhere, .hour, .matrix, .trial-ask legend,
+  .trial-run dt, .concept-line, .mark-says, .band-says, .field label, .ask h2, .ask-says, .ask-question, .ask-message h3,
+  .ask [role="option"]
+) {
+  line-height: 1.62;
+}
+
+/* One word, or one line that never turns: held by its own box. */
+[lang="ar"] :is(.btn, .chip, .choices label, .index-head button, .trial-choice, .run-choice) {
+  line-height: 1.5;
+}
+
+[lang="ar"] :is(.mark-says b, .run-who b, .trial-verdict b, .score) {
+  line-height: 1.45;
+}
+
+/* Text. */
+[lang="ar"] :is(
+  .part-lead, .points, .station-body, .brief dd, .ledger dd, .shots figcaption, .run-row dd, .run-foot p, .figures span,
+  .asks li > :last-child, .front-about .stands p, .note-sub, .door, .four p, .facts, .proof, .trial-note, .used, .first-says, .send p
+) {
+  line-height: 1.75;
+}
+
+[lang="ar"] :is(.text, .columns p, .scope, .stack, .names, .note-what, .note-intro, .honest-columns p, .record-body p) {
+  line-height: 1.85;
+}
+
+/* Size does more for reading Arabic than anything else, so text grows with the screen. */
+[lang="ar"] :is(.text, .points, .station-body, .note-what, .honest-columns p, .record-body p) {
+  font-size: clamp(1.125rem, 1.05vw, 1.3rem);
+}
+
+[lang="ar"] :is(.columns p, .scope, .run-foot p, .shots figcaption, .figures span, .door) {
+  font-size: clamp(1.0625rem, 1vw, 1.2rem);
+}
+
+[lang="ar"] .part-note .text {
+  font-size: clamp(1.1875rem, 1.12vw, 1.4rem);
+}
+
+[lang="ar"] .principle .text {
+  font-size: clamp(1.125rem, 1.5vw, 1.4rem);
+}
+
+/* The measure. */
+[lang="ar"] :is(.text, .points, .note-what, .run-foot p, .scope) {
+  max-width: 31em;
+}
+
+[lang="ar"] .say > div:not(.slab) > .facts {
+  max-width: 34em;
+}
+
+/* On a small or a low screen the sheets of glass have little room. */
+@media (max-width: 640px), (max-height: 559px) {
+  [lang="ar"] :is(.facts, .trial-note, .trial-run dt, .four p) {
+    line-height: 1.62;
+  }
+}
+
+/* Five milestones share one phone screen with the line they hang from. */
+@media (max-width: 900px) and (orientation: portrait), (max-width: 640px) {
+  [lang="ar"] .mark-says {
+    line-height: 1.5;
+  }
+}
+
+@media (min-width: 641px) {
+  [lang="ar"] .hello-name {
+    margin-block-end: 0.12em;
+  }
+}

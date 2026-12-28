@@ -422,7 +422,13 @@ main:focus {
   --em: 1em;
   --thick: calc(var(--line) * 1em);
   --clear: max(96px, 11.5cqh);
-  --floor: calc(var(--base) * 100cqh);
+  /* What is said under the word is `--foot` high. The word rises, and then shrinks, before its letters reach it:
+     they stand `--rise` over the line and hang `--dip` under it, and `--head` is left to the bar. */
+  --foot: 0px;
+  --head: 92px;
+  --rise: 0.74;
+  --dip: 0.04;
+  --floor: min(var(--base) * 100cqh, 100cqh - var(--foot) - var(--dip) * 1em);
   --room: calc(var(--floor) - var(--thick) - var(--clear));
   /* From the word's own edges to where its line begins and ends. */
   --lead: calc((var(--em-a) - var(--ms)) * 1em);
@@ -438,11 +444,33 @@ main:focus {
   isolation: isolate;
   display: flex;
   align-items: baseline;
-  font-size: min(calc(var(--w) * var(--k) / (var(--em-a) + var(--em-b))), 50cqh);
+  font-size: min(calc(var(--w) * var(--k) / (var(--em-a) + var(--em-b))), 50cqh, calc((100cqh - var(--foot) - var(--head)) / (var(--rise) + var(--dip))));
   font-weight: 700;
   line-height: 1;
   white-space: nowrap;
   pointer-events: none;
+}
+
+/* Arabic letters hang, a final ya with its dots most of all, and a qaf carries its dots high. */
+[lang="ar"] .word {
+  --rise: 0.78;
+  --dip: 0.32;
+}
+
+[lang="ar"] .word:is([data-word="raqmi"], [data-word="qanouni"]) {
+  --rise: 0.92;
+  --dip: 0.56;
+}
+
+[lang="ar"] .word[data-word="about"] {
+  --dip: 0.56;
+}
+
+/* On a wide screen its high letter stands beside the bar, not under it. */
+@media (min-width: 901px), (min-width: 641px) and (orientation: landscape) {
+  [lang="ar"] .word[data-word="raqmi"] {
+    --head: 44px;
+  }
 }
 
 .word::before {
@@ -455,6 +483,13 @@ main:focus {
   .word {
     --k: var(--k-tall);
     --base: var(--base-tall);
+    --head: 70px;
+  }
+}
+
+@media (min-width: 641px) and (max-height: 559px) and (orientation: landscape) {
+  .word {
+    --head: 80px;
   }
 }
 
@@ -1174,6 +1209,11 @@ html:not([data-motion]) .pause {
 
   .say .btn {
     min-height: 46px;
+  }
+
+  /* The address and its button stand clear of what is said below them. */
+  .closing .word {
+    --base: 0.34;
   }
 }
 

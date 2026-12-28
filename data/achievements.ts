@@ -34,7 +34,7 @@ const records: AchievementRecord[] = [
       organization: "KFUPM × Google Cloud",
       outcome: "Finalist: one of 25 teams at the on-campus final",
       description:
-        "His team was one of 25 selected for the on-campus final of this cloud and AI hackathon on environmental and urban challenges. He built the FastAPI backend of Althil, a prototype that helps planners place shade where it improves thermal comfort most, and the team presented it working at the final.",
+        "He built the FastAPI backend of Althil, a prototype that suggests where planners should place shade, and the team presented it working at the final.",
       tags: ["Google Cloud", "Urban sustainability", "Hackathon prototype"]
     },
     ar: {
@@ -42,7 +42,7 @@ const records: AchievementRecord[] = [
       organization: "جامعة الملك فهد للبترول والمعادن × Google Cloud",
       outcome: "ضمن المتأهلين للنهائي: أحد 25 فريقًا في النهائي الحضوري",
       description:
-        "كان فريقه أحد 25 فريقًا اختيرت للنهائي الحضوري في هذا الهاكاثون المخصص للحوسبة السحابية والذكاء الاصطناعي في مواجهة التحديات البيئية والحضرية. بنى الواجهة الخلفية بـ FastAPI لمشروع Althil، وهو نموذج أولي يساعد المخططين على وضع التظليل حيث يحسّن الراحة الحرارية أكثر، وعرضه الفريق عاملًا في النهائي.",
+        "بنى الأنظمة الخلفية لمشروع Althil، وهو نموذج أولي يقترح على المخططين أين يضعون التظليل، وعرضه الفريق عاملًا في النهائي.",
       tags: ["Google Cloud", "الاستدامة الحضرية", "نموذج أولي في هاكاثون"]
     }
   },
@@ -54,7 +54,7 @@ const records: AchievementRecord[] = [
       organization: "Monsha’at",
       outcome: "Top 10 project: Medad",
       description:
-        "Medad, a financial-inclusion concept for improving access to banking and digital financial services for underserved users, was selected as a Top 10 project at Biban 25, organized by Monsha’at.",
+        "Medad is a financial-inclusion concept that brings digital banking closer to underserved users.",
       tags: ["Fintech", "Financial inclusion", "Concept"]
     },
     ar: {
@@ -62,7 +62,7 @@ const records: AchievementRecord[] = [
       organization: "منشآت",
       outcome: "ضمن أفضل 10 مشاريع: Medad",
       description:
-        "اختير Medad، وهو تصوّر للشمول المالي يسهّل وصول الفئات الأقل خدمةً إلى الخدمات المصرفية والمالية الرقمية، ضمن أفضل 10 مشاريع في ملتقى بيبان 25 الذي تنظّمه منشآت.",
+        "Medad تصوّر للشمول المالي، يقرّب الخدمات المصرفية الرقمية من الفئات الأقل خدمةً.",
       tags: ["التقنية المالية", "الشمول المالي", "تصوّر"]
     }
   },
@@ -82,7 +82,7 @@ const records: AchievementRecord[] = [
       organization: "أبشر × أكاديمية طويق",
       outcome: "نموذج أولي في هاكاثون بكود منشور: Absher Insight AI",
       description:
-        "عمل على Absher Insight AI، وهو نموذج أولي مستقل لرصد المخاطر بشكل استباقي وقابل للتفسير، مبني بالكامل على بيانات اصطناعية.",
+        "نموذج أولي مستقل يرصد المخاطر مبكرًا ويشرح أسبابها، على بيانات اصطناعية بالكامل.",
       tags: ["تحليلات الأمن", "بيانات اصطناعية", "قواعد قابلة للتفسير", "لوحات المتابعة"]
     }
   },
@@ -94,7 +94,7 @@ const records: AchievementRecord[] = [
       organization: "SDAIA × Microsoft",
       outcome: "Top 30 of 80+ teams nationwide",
       description:
-        "Completed the qualifying training program and, with his team, reached the Top 30 of 80+ teams across Saudi Arabia with two AI ideas: Qanouni and Virtual Astronauts.",
+        "Completed the qualifying program and got there with his team on two ideas: Qanouni and Virtual Astronauts.",
       tags: ["AI", "Innovation", "Microsoft ecosystem"]
     },
     ar: {
@@ -102,7 +102,7 @@ const records: AchievementRecord[] = [
       organization: "سدايا × مايكروسوفت",
       outcome: "ضمن أفضل 30 من أكثر من 80 فريقًا على مستوى المملكة",
       description:
-        "أكمل برنامج التأهيل ووصل مع فريقه إلى أفضل 30 من أكثر من 80 فريقًا على مستوى المملكة بفكرتين في الذكاء الاصطناعي: Qanouni وVirtual Astronauts.",
+        "أكمل برنامج التأهيل، ووصل مع فريقه بفكرتين: Qanouni وVirtual Astronauts.",
       tags: ["الذكاء الاصطناعي", "الابتكار", "منظومة مايكروسوفت"]
     }
   },

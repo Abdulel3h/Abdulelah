@@ -150,6 +150,7 @@ export function Failures({ story, locale }: Block<"failures">) {
           <li key={item}>{phrase(item, locale)}</li>
         ))}
       </ol>
+      <p className="text missed-how">{mixed(story.detail, locale)}</p>
     </Part>
   );
 }
