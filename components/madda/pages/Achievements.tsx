@@ -25,7 +25,7 @@ export function Achievements({ locale }: { locale: Locale }) {
   const mix = mixer(locale);
   const projects = getProjects(locale);
   // The first and the last keep clear of the letters beside them.
-  const [from, to] = locale === "ar" ? [0.145, 0.9] : [0.155, 0.85];
+  const [from, to] = locale === "ar" ? [0.145, 0.875] : [0.155, 0.85];
   const records = achievementsInTime(locale).map((record, index) => ({ ...record, mark: own.marks[index] }));
 
   return (

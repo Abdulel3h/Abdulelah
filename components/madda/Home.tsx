@@ -27,7 +27,7 @@ const total = (at: 0 | 1) => Object.values(LENGTHS).reduce((sum, length) => sum 
 const SIZES: Record<Locale, Record<"name" | Told, WordSize>> = {
   ar: {
     name: { k: [0.92, 0.96], base: [0.61, 0.5] },
-    raqmi: { k: [0.62, 0.8], base: [0.5, 0.35] },
+    raqmi: { k: [0.62, 0.62], base: [0.5, 0.35] },
     chatub: { k: [0.62, 0.8], base: [0.6, 0.44] },
     althil: { k: [0.58, 0.8], base: [0.6, 0.44] },
     stadium: { k: [0.68, 0.84], base: [0.6, 0.44] },
@@ -35,7 +35,7 @@ const SIZES: Record<Locale, Record<"name" | Told, WordSize>> = {
   },
   en: {
     name: { k: [0.94, 0.96], base: [0.61, 0.5] },
-    raqmi: { k: [0.64, 0.86], base: [0.55, 0.35] },
+    raqmi: { k: [0.64, 0.62], base: [0.55, 0.35] },
     chatub: { k: [0.58, 0.8], base: [0.6, 0.44] },
     althil: { k: [0.78, 0.92], base: [0.6, 0.44] },
     stadium: { k: [0.64, 0.86], base: [0.6, 0.44] },

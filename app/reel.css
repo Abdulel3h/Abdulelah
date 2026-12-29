@@ -378,6 +378,29 @@ html[data-motion] .trial-verdict b {
   }
 }
 
+/* How much is said under the word on the first screen, and under the first project with its trial (see .word). */
+.chapter-name .word {
+  --foot: calc(130px + 14.5cqh);
+}
+
+.chapter-raqmi .word {
+  --foot: calc(240px + 6cqh);
+}
+
+@media (max-width: 900px) and (orientation: portrait), (max-width: 640px) {
+  .chapter-name .word {
+    --foot: 372px;
+  }
+
+  .chapter-raqmi .word {
+    --foot: 503px;
+  }
+
+  [lang="en"] .chapter-raqmi .word {
+    --foot: 524px;
+  }
+}
+
 /* Shorter phones: the word rises, and the sheet keeps to what it has to say. */
 @media (max-width: 640px) and (max-height: 779px) and (orientation: portrait) {
   .chapter-name .word {
@@ -392,6 +415,11 @@ html[data-motion] .trial-verdict b {
 
   .chapter-raqmi .word {
     --base: 0.27;
+    --foot: 456px;
+  }
+
+  [lang="en"] .chapter-raqmi .word {
+    --foot: 480px;
   }
 
   .hello-doors {
@@ -429,7 +457,8 @@ html[data-motion] .trial-verdict b {
   }
 
   .chapter-raqmi .word {
-    --base: 0.4;
+    --base: 0.47;
+    --foot: 200px;
   }
 
   .trial {
@@ -533,6 +562,13 @@ html[data-lens] .reel .chapter-name[data-open] .hello {
   outline: none;
 }
 
+/* The line leaves the foot of an E: what stands on it starts past its arms. */
+@media (min-width: 901px), (min-width: 641px) and (orientation: landscape) {
+  [lang="en"] .word[data-word="medad"] .concept-line {
+    inset-inline-start: calc(var(--em) * 0.28);
+  }
+}
+
 @media (max-width: 900px) and (orientation: portrait), (max-width: 640px) {
   .concept .word {
     font-size: min(16cqw, 8.6cqh);
@@ -544,7 +580,7 @@ html[data-lens] .reel .chapter-name[data-open] .hello {
 
   .concept {
     --row: var(--row-tall);
-    clip-path: inset(calc(var(--row) * 100cqh - 9cqh) 0 calc(100cqh - var(--row) * 100cqh - 7.5cqh));
+    clip-path: inset(calc(var(--row) * 100cqh - 7.2cqh) 0 calc(100cqh - var(--row) * 100cqh - 10.3cqh));
   }
 
   .concept-line {
@@ -568,4 +604,19 @@ html[data-lens] .reel .chapter-name[data-open] .hello {
 
 html[data-lens] .reel .concept-line {
   opacity: clamp(0, 1 - var(--o) * 2.5, 1);
+}
+
+/* The smallest phones get the still pages (lib/madda/head), each as tall as what it has to say. */
+@media (max-width: 40em) and (max-height: 37.4em) {
+  .reel .frame {
+    height: 46rem;
+  }
+
+  .chapter-raqmi .word {
+    --foot: 480px;
+  }
+
+  [lang="en"] .chapter-raqmi .word {
+    --foot: 560px;
+  }
 }

@@ -11,58 +11,58 @@ import type { ProjectBrief, SiteCopy } from "./ar";
 
 export const enBriefs: Record<string, ProjectBrief> = {
   raqmi: {
-    line: "Bilingual retail support where the model can propose an action, but application code decides whether it may run.",
-    problem: "Support mixes questions with actions on someone’s account, and a language model should not decide who may read or change an order.",
-    built: "A router and a native tool loop over fictional store data, with strict schemas and an ownership check in code before any tool runs.",
-    role: "I designed, built and evaluated it as my SDAIA Academy capstone, from the tool contracts to the captured evaluation.",
-    result: "51 of 56 Golden Set cases passed on both models, all 24 high-risk ones included; a live cross-user lookup was denied. Not deployed."
+    line: "Bilingual support: the model proposes, and code decides what runs.",
+    problem: "Some requests touch a customer’s account, and a model should not decide who may read or change an order.",
+    built: "A router and tools over fictional store data, with code that checks who owns the order before any tool runs.",
+    role: "I designed, built and evaluated it as my SDAIA Academy capstone.",
+    result: "51 of 56 evaluation cases passed on both models, every high-risk one included. Not deployed."
   },
   chatub: {
-    line: "An Arabic academic assistant for University of Bisha students, with every step running on a local machine.",
+    line: "An academic assistant that answers University of Bisha students in Arabic.",
     problem: "University rules are spread across documents and offices, and the answer can depend on who you ask.",
-    built: "A Flask app matches each question to the closest FAQ entry by meaning; a local model served by Ollama writes the answer.",
-    role: "I led the graduation team from idea to working prototype, and chose to keep retrieval and generation on the machine.",
+    built: "A Flask app finds the closest FAQ entry by meaning, and a local model on Ollama writes the answer.",
+    role: "I led the graduation team from idea to working prototype, and chose to keep all processing on the machine.",
     result: "A working prototype with public code. Not deployed to students, and no accuracy figure is claimed."
   },
   althil: {
-    line: "Suggests where urban planners should add shade, from the sun’s path, the heat at a site and a photo of it.",
+    line: "Suggests where a planner should add shade, from the sun’s path and the heat at a site.",
     problem: "Street heat shifts with the sun’s path, and static plans rarely account for it.",
     built:
-      "One FastAPI app computes sun position and a 0–100 heat-risk score, recommends a shade type and exports a report, in a container ready for Cloud Run.",
-    role: "I built the backend and merged the analysis services into one deployable app, as part of a hackathon team.",
+      "A FastAPI app computes the sun’s position and a heat-risk score, then suggests a shade type and writes a report.",
+    role: "I built the backend and merged the analysis services into one app, in a hackathon team.",
     result: "A hackathon prototype with public code. Urban density is simulated, and no measured cooling effect is claimed."
   },
   "absher-insight-ai": {
-    line: "Flags risky sign-in behaviour early, with rules that explain every alert — built on synthetic data.",
+    line: "Flags risky sign-ins early, and explains every alert.",
     problem:
-      "An account takeover looks like a valid sign-in from an unusual place or hour, and an analyst needs to know why it was flagged.",
-    built: "A FastAPI service scores each access event with rules that state their reasons, and feeds an operations dashboard as events arrive.",
-    role: "I helped shape the proactive-security idea and the risk scenarios, and supported the dashboard design and decision logic.",
+      "A stolen account looks like a valid sign-in from an unusual place or hour, and an analyst needs the reason.",
+    built: "A FastAPI service scores each sign-in with rules that state their reasons, and feeds a dashboard as events arrive.",
+    role: "I helped shape the idea and the risk scenarios, and supported the dashboard design and decision logic.",
     result: "A runnable prototype with public code. Not affiliated with any government entity, and no accuracy figures are claimed."
   },
   stadium: {
-    line: "Counts people at stadium gates from video, flags crowding early and suggests where to move staff.",
+    line: "Counts people at stadium gates, flags crowding and suggests where to move staff.",
     problem: "Crowding at an entrance turns dangerous before anyone has counted it, and gate staff only see their own queue.",
-    built: "YOLO detects people in each frame, a decision engine sets the status of four gates, and a dashboard refreshes every two seconds.",
+    built: "YOLO detects people in video, a decision engine sets the status of four gates, and a dashboard refreshes every two seconds.",
     role: "I built it solo: the detection, the decision engine, the API and the dashboard.",
     result: "A working prototype with public code. Not calibrated for a real venue, and no counting accuracy is claimed."
   },
   qanouni: {
-    line: "A concept for an advisor that explains labour rights to private-sector employees in plain language.",
+    line: "A concept for an advisor that explains labour rights to private-sector employees.",
     problem: "Many employees don’t know their labour rights, or what to do next.",
-    built: "An advisor design that maps an employee’s question to the right labour-law topic, built around Azure AI language services.",
+    built: "A design that maps an employee’s question to its labour-law topic, around Azure AI language services.",
     role: "I designed the advisor’s path from a question to clear next steps, and wrote its answers for responsible use.",
     result: "One of two ideas that took the team to the AthkaU Top 30. A concept, with no published prototype."
   },
   "virtual-astronauts": {
     line: "A concept for a VR experience, narrated by AI, for learning space science.",
     problem: "Science can feel static, especially subjects as hard to picture as space.",
-    built: "A VR environment for exploring the universe, with AI-generated narration that follows what the learner looks at.",
+    built: "A design for exploring the universe in VR, with generated narration that follows what the learner looks at.",
     role: "I designed how the learning content is generated and narrated, and fitted it to the learning journey.",
     result: "Reached the AthkaU Top 30 alongside Qanouni. A concept, with no published build."
   },
   medad: {
-    line: "A banking-app concept that turns spending data into clear guidance for the people banks overlook.",
+    line: "A banking-app concept that turns spending into clear guidance.",
     problem: "Underserved groups rarely get financial guidance that fits their situation.",
     built: "Dashboard and recommendation designs that turn analytics into insight instead of raw numbers.",
     role: "I helped design the insights and dashboard concepts, and tied the product goals to what users need.",
@@ -229,6 +229,8 @@ export const enCopy: SiteCopy = {
     stack: "Stack",
     full: "The full record",
     fullHint: "Context, constraints and engineering notes, as written.",
+    depth: "Engineering details",
+    depthHint: "What it can do, the guardrails and their limits, the return checks, and the two models.",
     context: "Context",
     constraints: "Constraints",
     responsibilities: "Responsibilities",
@@ -245,7 +247,7 @@ export const enCopy: SiteCopy = {
   about: {
     kicker: "About",
     title: "I build things that didn’t exist yesterday.",
-    lede: "I’m Abdulelah, from Riyadh, and an Applied AI Engineer at ESAP.AI. I take a messy, real problem and turn it into something people can use.",
+    lede: "I’m Abdulelah, from Riyadh, an Applied AI Engineer at ESAP.AI. I take a messy problem and turn it into something people use.",
     facts: [
       { label: "Now", value: "Applied AI Engineer at ESAP.AI" },
       { label: "Education", value: "Information Systems — University of Bisha, 2026" },
@@ -273,11 +275,11 @@ export const enCopy: SiteCopy = {
   resume: {
     kicker: "Resume",
     title: "The short version.",
-    lede: "Everything that matters in thirty seconds, then the CV that fits the role.",
+    lede: "What matters in thirty seconds, then the CV that fits the role.",
     glanceLabel: "At a glance",
     experienceKicker: "Experience",
     currentRole: "Current role",
-    experienceNote: "The projects on this site are independent work: academic, capstone and hackathon builds, not made for an employer.",
+    experienceNote: "The projects here are independent work, academic and from hackathons, not made for an employer.",
     versionsKicker: "Two CVs",
     evidenceTitle: "Evidence before the CV",
     evidenceBody: "Five projects with public code say more than any page.",
@@ -292,12 +294,12 @@ export const enCopy: SiteCopy = {
     basedIn: "Riyadh, Saudi Arabia",
     formTitle: "Or leave a short message",
     guideTitle: "In a hurry?",
-    guideBody: "Ask the guide. It knows the work and can point you to the right project or CV."
+    guideBody: "Ask the guide. It points you to the right project or CV."
   },
   skills: {
     kicker: "Skills",
     title: "What I build with, and how far.",
-    lede: "No bars, no percentages. An honest read: where I’m strongest, what I’ve actually used, and what I’m still learning.",
+    lede: "No bars, no percentages: where I’m strongest, what I’ve used, and what I’m still learning.",
     closing: "Skills show in the work.",
     closingCta: "See the projects",
     filterLabel: "Show level",

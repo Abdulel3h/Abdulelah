@@ -27,7 +27,7 @@ const records: { year: string; yearAr?: string; en: TimelineText; ar: TimelineTe
     ar: {
       title: "Qanouni وVirtual Astronauts وبرنامج AthkaU",
       description:
-        "طوّر تصوّري Qanouni وVirtual Astronauts ضمن برنامج AthkaU من سدايا ومايكروسوفت، ووصل مع فريقه إلى أفضل 30 من أكثر من 80 فريقًا.",
+        "طوّر التصوّرين في برنامج AthkaU من سدايا ومايكروسوفت، ووصل مع فريقه إلى أفضل 30 من أكثر من 80 فريقًا.",
       tags: ["التقنية القانونية", "الواقع الافتراضي", "سدايا × مايكروسوفت", "أفضل 30"]
     }
   },
@@ -42,7 +42,7 @@ const records: { year: string; yearAr?: string; en: TimelineText; ar: TimelineTe
     ar: {
       title: "ChatUB وAbsher Insight AI وMedad",
       description:
-        "قاد مشروع التخرج ChatUB حتى نموذج أولي عامل، وبنى النموذج الأولي Absher Insight AI في هاكاثون أبشر مع طويق، وصمّم تصوّر Medad للخدمات المصرفية الشاملة.",
+        "قاد مشروع التخرج ChatUB حتى نموذج أولي عامل، وبنى Absher Insight AI في هاكاثون أبشر مع طويق، وصمّم تصوّر Medad.",
       tags: ["قيادة المشاريع", "معالجة اللغة العربية", "تحليلات الأمن", "التقنية المالية"]
     }
   },
@@ -57,7 +57,7 @@ const records: { year: string; yearAr?: string; en: TimelineText; ar: TimelineTe
     ar: {
       title: "Althil وStadium والتخرج",
       description:
-        "أتمّ تدريبًا تعاونيًا لخمسة أشهر في BOOKIK، وبنى مع فريقه النموذج الأولي Althil في هاكاثون الكوكب الذكي (جامعة الملك فهد للبترول والمعادن × Google Cloud)، وبنى Stadium منفردًا، وتخرج في جامعة بيشة.",
+        "تدرّب خمسة أشهر في BOOKIK، وبنى Althil مع فريقه في هاكاثون الكوكب الذكي، وبنى Stadium منفردًا، وتخرج في جامعة بيشة.",
       tags: ["تدريب تعاوني", "Google Cloud", "الرؤية الحاسوبية", "التخرج"]
     }
   },
