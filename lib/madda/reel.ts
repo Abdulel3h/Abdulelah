@@ -1,6 +1,7 @@
 import type { Body, Film, Lens } from "@/lib/lens";
 import { shapeOf, type Aperture, type ApertureKind } from "@/lib/lens/aperture";
 import { LENS_EVENT, type LensEvent } from "@/lib/lens/events";
+import type { PictureId } from "@/lib/lens/pictures";
 import { readWord, type WordShape } from "@/lib/lens/geometry";
 import { lightAsked, lightNow } from "@/lib/lens/now";
 import { nearest, onwards, plateOf } from "@/lib/lens/palette";
@@ -129,6 +130,15 @@ export function startReel(root: HTMLElement): () => void {
     }
   }
 
+  /** The pictures of this chapter and the next are on their way before they are needed. */
+  function fetchFor(index: number) {
+    parts.slice(index, index + 2).forEach(({ element }) => {
+      const id = element.dataset.picture as PictureId | undefined;
+
+      if (id) lens?.near(id);
+    });
+  }
+
   function announce(index: number) {
     const { element } = parts[index];
 
@@ -158,8 +168,10 @@ export function startReel(root: HTMLElement): () => void {
     const coming = beat.hand > 0 && Boolean(next);
     const id = part.element.dataset.scene;
     const sky: Film = { kind: "sky", at: skyOf(index, phase), horizon: part.horizon };
-    const scene: Film | null =
-      id && lens.has(id)
+    const real = part.element.dataset.picture as PictureId | undefined;
+    const scene: Film | null = real
+      ? { kind: "picture", id: real, hour: part.hour, built: beat.open, horizon: part.horizon }
+      : id && lens.has(id)
         ? {
             kind: "scene",
             id,
@@ -210,6 +222,7 @@ export function startReel(root: HTMLElement): () => void {
     if (index !== current) {
       current = index;
       announce(index);
+      fetchFor(index);
     }
 
     // The first screen's own light, for its ink and its CSS sky.
@@ -323,6 +336,7 @@ export function startReel(root: HTMLElement): () => void {
         order.reduce<WordShape[]>((all, part) => all.concat(part.words), []),
         order.map(({ element }) => element.dataset.scene ?? "").filter(Boolean)
       );
+      fetchFor(from);
     }
 
     wake();

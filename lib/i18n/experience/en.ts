@@ -33,10 +33,10 @@ export const enBriefs: Record<string, ProjectBrief> = {
     result: "A hackathon prototype with public code. Urban density is simulated, and no measured cooling effect is claimed."
   },
   "absher-insight-ai": {
-    line: "Flags risky sign-ins early, and explains every alert.",
+    line: "Checks every sign-in against written rules, and flags what is unusual.",
     problem:
       "A stolen account looks like a valid sign-in from an unusual place or hour, and an analyst needs the reason.",
-    built: "A FastAPI service scores each sign-in with rules that state their reasons, and feeds a dashboard as events arrive.",
+    built: "A FastAPI service scores each sign-in against written rules, and feeds a dashboard as events arrive.",
     role: "I helped shape the idea and the risk scenarios, and supported the dashboard design and decision logic.",
     result: "A runnable prototype with public code. Not affiliated with any government entity, and no accuracy figures are claimed."
   },

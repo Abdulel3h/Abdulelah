@@ -384,6 +384,15 @@ html[data-motion] .opened {
   grid-column: span 4;
 }
 
+.shots figure:only-of-type {
+  grid-column: 1 / -1;
+  max-width: 1280px;
+}
+
+.shots figure:only-of-type figcaption {
+  max-width: 68ch;
+}
+
 .shots img {
   width: 100%;
   height: auto;

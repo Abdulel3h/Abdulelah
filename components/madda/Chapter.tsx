@@ -4,6 +4,7 @@ import { Glass } from "@/components/glass/Glass";
 import { Word, type WordSize } from "@/components/madda/Word";
 import type { Locale } from "@/lib/i18n/config";
 import type { ApertureKind } from "@/lib/lens/aperture";
+import { pictureOf } from "@/lib/lens/pictures";
 import { hours, type Hour } from "@/lib/madda/hours";
 import type { WordKey } from "@/lib/madda/words";
 import { cn } from "@/lib/utils";
@@ -66,7 +67,8 @@ export function Chapter({
       data-hour={hour}
       data-wide={length[0]}
       data-tall={length[1]}
-      data-scene={id}
+      data-scene={pictureOf[id] ? undefined : id}
+      data-picture={pictureOf[id]}
       data-aperture={aperture}
       data-cue={cue}
     >

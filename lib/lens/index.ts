@@ -1,7 +1,9 @@
 import { apertureAt, viewOf, type Aperture } from "@/lib/lens/aperture";
+import { gallery, type Look } from "@/lib/lens/gallery";
 import { placed, type WordShape } from "@/lib/lens/geometry";
 import { bind, drop, program, target, texture, type Program, type Target, type Texture } from "@/lib/lens/gl";
 import { plateOf, sceneLight, skyAt, type Sky } from "@/lib/lens/palette";
+import { blockOf, cropOf, pictures, type PictureId } from "@/lib/lens/pictures";
 import { scenes as registered, type Cue, type Scene, type SceneId } from "@/lib/lens/scenes";
 import { halfField, type Field } from "@/lib/lens/sdf";
 import { BLUR } from "@/lib/lens/shaders/blur";
@@ -17,7 +19,7 @@ import { clamp, lerp, seg } from "@/lib/madda/motion";
  * (`update`); the lens draws it, and keeps drawing only while a scene plays.
  */
 
-/** A picture: the horizon at a point of the day, or one of the scenes. */
+/** What can be seen: the horizon at a point of the day, one of the scenes, or a real picture. */
 export type Film =
   | { kind: "sky"; /** A point on palette's ring. */ at: number; /** The horizon's height, a share of the frame from its top. */ horizon: number }
   | {
@@ -32,7 +34,8 @@ export type Film =
       day: number;
       /** Until the scene can be drawn, the plate of its hour stands in, with its horizon here. */
       horizon: number;
-    };
+    }
+  | { kind: "picture"; id: PictureId; hour: string; /** How far its opening has come. */ built: number; horizon: number };
 
 export type Body = {
   shape: WordShape;
@@ -72,6 +75,8 @@ export type Lens = {
   dispose: () => void;
   /** The scenes that can be drawn. */
   has: (id: string) => id is SceneId;
+  /** Fetches a picture the reader comes to soon. */
+  near: (id: PictureId) => void;
 };
 
 export type LensOptions = {
@@ -87,10 +92,22 @@ type Kept = { film: Target; soft: [Target, Target]; use: [number, number]; key: 
 const FILM = 960;
 const STILL = 1440;
 const MOST_RATIO = 2;
+/** What is drawn around an opening for its rim to bend, in pixels of the page. */
+const SPARE = 24;
 /** Letters turn to mush below these: the first for ordinary screens, the second for a phone's. */
 const LOWEST = [0.8, 1.35];
 
 const all: Partial<Record<SceneId, Scene>> = registered;
+
+/** As `sceneSource` does it: back to light, with the last pass's shoulder undone in advance. */
+const PICTURE = `#version 300 es
+precision highp float;
+in vec2 vUv; out vec4 outColor;
+uniform sampler2D P; uniform vec4 uMap,uCrop; uniform vec4 uBlock[4]; uniform float uFour;
+void main(){ vec2 v = uMap.xy+vec2(vUv.x,1.-vUv.y)*uMap.zw, p = uCrop.xy+v*uCrop.zw;
+ if(uFour>.5){ vec2 k = clamp(floor(v*2.),0.,1.); vec4 r = uBlock[int(k.x+2.*k.y)]; p = r.xy+(v*2.-k)*r.zw; }
+ vec3 c = pow(texture(P,p).rgb,vec3(2.2));
+ outColor = vec4(mix(c,0.7-0.3*log(1.0-(min(c,vec3(0.985))-0.7)/0.3),step(0.7,c)),0.0); }`;
 const sceneSource = (scene: Scene) => `#version 300 es
 ${KIT}
 ${scene.fragment}
@@ -165,6 +182,7 @@ export function startLens(canvas: HTMLCanvasElement, options: LensOptions = {}):
   const blur = program(gl, BLUR);
   const back = program(gl, BACK);
   const glass = program(gl, GLASS);
+  const print = program(gl, PICTURE);
   const scenes: Partial<Record<SceneId, Program | null>> = {};
   const fields: Record<string, { field: Field; texture: Texture }> = {};
   const noise = texture(gl, 256, 256, [gl.R16F, gl.RED, gl.FLOAT], clouds(256), { repeat: true });
@@ -378,6 +396,29 @@ export function startLens(canvas: HTMLCanvasElement, options: LensOptions = {}):
     timed(() => gl.drawArrays(gl.TRIANGLES, 0, 3));
   }
 
+  /** A picture fills the box it is composed for, and all of the opening once that is larger; `rim` is the wall around the box, where nothing has to be. */
+  function drawPicture(kept: Kept, { texture: source, shot }: Look, built: number, at: { x: number; y: number; w: number; h: number }, part: [number, number, number, number], four: boolean, rim: number) {
+    const [px, py, pw, ph] = part;
+    const reach = Math.max(1, (Math.max(at.x - px, px + pw - at.x) - SPARE - rim) / at.w, (Math.max(at.y - py, py + ph - at.y) - SPARE - rim) / at.h);
+    const across = 1 / (at.w * reach * 2);
+    const down = 1 / (at.h * reach * 2);
+    const block = four ? blockOf(shot, at.w / at.h) : null;
+    const most = Math.min(1, (pw * ratio) / kept.film.width);
+    const w = Math.max(8, Math.round(kept.film.width * most));
+    const h = Math.max(8, Math.min(kept.film.height, Math.round((w * ph) / pw)));
+
+    kept.use = [w / kept.film.width, h / kept.film.height];
+    gl.bindFramebuffer(gl.FRAMEBUFFER, kept.film.frame);
+    gl.viewport(0, 0, w, h);
+    print.use();
+    bind(gl, print.at("P"), source, 0);
+    gl.uniform4f(print.at("uMap"), 0.5 + (px - at.x) * across, 0.5 + (py - at.y) * down, pw * across, ph * down);
+    gl.uniform4f(print.at("uCrop"), ...cropOf(shot, at.w / at.h, lerp(1.08, 1, built)));
+    gl.uniform1f(print.at("uFour"), block ? 1 : 0);
+    if (block) gl.uniform4fv(print.at("uBlock"), block.flat());
+    gl.drawArrays(gl.TRIANGLES, 0, 3);
+  }
+
   function blurOf(kept: Kept, width: number) {
     const [one, two] = kept.soft;
 
@@ -403,7 +444,7 @@ export function startLens(canvas: HTMLCanvasElement, options: LensOptions = {}):
   }
 
   /** Draws a film if anything in it has changed. Returns the part of the frame it covers. */
-  function shoot(kept: Kept, film: Film, at: { x: number; y: number; w: number; h: number }, part: [number, number, number, number]): [number, number, number, number] {
+  function shoot(kept: Kept, film: Film, at: { x: number; y: number; w: number; h: number }, part: [number, number, number, number], rim = 0): [number, number, number, number] {
     const whole: [number, number, number, number] = [0, 0, width, height];
 
     if (film.kind === "scene") {
@@ -414,6 +455,22 @@ export function startLens(canvas: HTMLCanvasElement, options: LensOptions = {}):
 
         if (key !== kept.key) {
           drawScene(kept, made, film, at, part);
+          kept.key = key;
+        }
+
+        return part;
+      }
+    }
+
+    if (film.kind === "picture") {
+      const seen = walls.look(film.id);
+
+      if (seen && print.ready()) {
+        const four = state?.frame?.cells[1] === 2;
+        const key = [film.id, four, seen.stamp, film.built.toFixed(3), part.map((value) => value.toFixed(1)), at.w.toFixed(1), at.y.toFixed(1)].join();
+
+        if (key !== kept.key) {
+          drawPicture(kept, seen, film.built, at, part, four, rim);
           kept.key = key;
         }
 
@@ -632,6 +689,12 @@ export function startLens(canvas: HTMLCanvasElement, options: LensOptions = {}):
   let namedIn: HTMLElement | null = null;
   let sizes: Record<string, [number, number]> = {};
 
+  /** Whether what the opening asks for is there to be drawn. */
+  const canShow = (film: Film | null | undefined) =>
+    film?.kind === "scene"
+      ? Boolean(all[film.id as SceneId]) && Boolean(compile(film.id))
+      : film?.kind === "picture" && Boolean(slot?.key.startsWith(`${film.id},`));
+
   function label(holder: HTMLElement | null | undefined, film: Film | null | undefined, view: Aperture | null, hole: Aperture | null, shown: number) {
     if (namedIn !== (holder ?? null)) {
       Object.keys(named).forEach((key) => (named[key].style.opacity = "0"));
@@ -641,17 +704,14 @@ export function startLens(canvas: HTMLCanvasElement, options: LensOptions = {}):
       holder?.querySelectorAll<HTMLElement>("[data-label]").forEach((element) => (named[element.dataset.label!] = element));
     }
 
-    if (!holder || !film || film.kind !== "scene" || !view || !hole) return;
-
-    const scene = all[film.id as SceneId];
-
-    if (!scene || !compile(film.id)) return;
+    if (!holder || !film || film.kind === "sky" || !view || !hole || !canShow(film)) return;
 
     const taken: [number, number, number, number][] = [];
+    const told = film.kind === "picture" ? pictures[film.id].labels : all[film.id as SceneId]!.labels(time, film.built, view.w / view.h, film.day);
 
-    scene.labels(time, film.built, view.w / view.h, film.day).forEach(({ key, x, y, show: seen }) => {
+    told.forEach(({ key, x, y, show: seen }) => {
       const element = named[key];
-      const show = cue?.only && cue.only !== key ? 0 : seen;
+      const show = film.kind === "scene" && cue?.only && cue.only !== key ? 0 : seen;
 
       if (!element) return;
 
@@ -700,14 +760,18 @@ export function startLens(canvas: HTMLCanvasElement, options: LensOptions = {}):
     if (show < 0.999 || state.bodies.length) blurOf(world, softness);
 
     if (state.slot && slot && (lead || show > 0.001)) {
-      const spare = 24;
+      const spare = SPARE;
       const x = hole ? Math.max(0, hole.x - hole.w - spare) : 0;
       const y = hole ? Math.max(0, hole.y - hole.h - spare) : 0;
       const part: [number, number, number, number] =
         show > 0 || !hole ? [0, 0, width, height] : [x, y, Math.min(width, hole.x + hole.w + spare) - x, Math.min(height, hole.y + hole.h + spare) - y];
 
       // In the hand-over the opening is gone, but the scene stays as it left it.
-      slotPart = shoot(slot, state.slot, state.frame ? viewOf(state.frame, { width, height }, through) : frameBox, part);
+      const box = state.frame ? viewOf(state.frame, { width, height }, through) : frameBox;
+      // The walls around a row of openings hide nothing of a real picture: it is composed inside them.
+      const rim = state.slot.kind === "picture" && hole?.cut === 1 ? hole.gap : 0;
+
+      slotPart = shoot(slot, state.slot, rim ? { ...box, w: box.w - rim, h: box.h - rim } : box, part, rim);
       if (show > 0.001 && focus < 0.999) blurOf(slot, softness);
     }
 
@@ -723,10 +787,10 @@ export function startLens(canvas: HTMLCanvasElement, options: LensOptions = {}):
     drawBack(hole);
 
     const film = state.slot;
-    const ready = film?.kind === "scene" && Boolean(compile(film.id));
+    const ready = canShow(film);
 
     if (ready) rise = paused() ? 1 : Math.min(1, rise + 0.06);
-    else if (film?.kind === "scene" && (lead?.open ?? 0) > 0) {
+    else if (film && film.kind !== "sky" && (lead?.open ?? 0) > 0) {
       // Not made yet: it will begin, and come up, when it is.
       rise = 0;
       time = cue?.at ?? 0;
@@ -752,7 +816,8 @@ export function startLens(canvas: HTMLCanvasElement, options: LensOptions = {}):
       idle = window.setTimeout(ahead, 300);
     }
 
-    if (world.rough || movesAlone()) wake();
+    // A picture that came late goes on rising; its clip asks for a frame when it has one.
+    if (world.rough || movesAlone() || (film?.kind === "picture" && ready && rise < 1)) wake();
   }
 
   function fail(error: unknown) {
@@ -767,6 +832,20 @@ export function startLens(canvas: HTMLCanvasElement, options: LensOptions = {}):
     } catch (error) {
       fail(error);
     }
+  }
+
+  /** The pictures: which one is on stage, and whether its clip may run. */
+  const walls = gallery(
+    gl,
+    () => wake(),
+    () => hang()
+  );
+
+  function hang() {
+    const film = state?.slot?.kind === "picture" ? state.slot : null;
+    const open = Boolean(film) && (film!.built > 0 || (state?.show ?? 0) > 0);
+
+    walls.stage(film?.id ?? null, open && !paused() && seen && !covered && !document.hidden);
   }
 
   function wake() {
@@ -880,10 +959,12 @@ export function startLens(canvas: HTMLCanvasElement, options: LensOptions = {}):
   const watch = new IntersectionObserver((entries) => {
     seen = entries[entries.length - 1].isIntersecting;
     last = 0;
+    hang();
     wake();
   });
   const onShow = () => {
     last = 0;
+    hang();
     wake();
   };
   const onLost = (event: Event) => {
@@ -904,13 +985,14 @@ export function startLens(canvas: HTMLCanvasElement, options: LensOptions = {}):
     switches.disconnect();
     document.removeEventListener("visibilitychange", onShow);
     canvas.removeEventListener("webglcontextlost", onLost);
+    walls.dispose();
     Object.keys(named).forEach((key) => (named[key].style.opacity = "0"));
 
     if (gl.isContextLost()) return;
 
     free(world);
     free(slot);
-    [sky, blur, back, glass].forEach((made) => made.dispose());
+    [sky, blur, back, glass, print].forEach((made) => made.dispose());
     (Object.keys(scenes) as SceneId[]).forEach((id) => scenes[id]?.dispose());
     Object.keys(fields).forEach((key) => gl.deleteTexture(fields[key].texture));
     [noise, grain, nothing].forEach((made) => gl.deleteTexture(made));
@@ -929,6 +1011,7 @@ export function startLens(canvas: HTMLCanvasElement, options: LensOptions = {}):
       wanted = ids.slice() as SceneId[];
     },
     resize,
+    near: walls.near,
     cover(on) {
       if (covered === on) return;
 
@@ -950,6 +1033,7 @@ export function startLens(canvas: HTMLCanvasElement, options: LensOptions = {}):
         playing = id;
       }
       state = next;
+      hang();
 
       if (!seen || document.hidden) return;
 
