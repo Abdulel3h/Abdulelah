@@ -1,3 +1,4 @@
+import { Fragment } from "react";
 import { Closing } from "@/components/madda/Closing";
 import { Part, Points } from "@/components/madda/Paper";
 import { Word } from "@/components/madda/Word";
@@ -6,12 +7,15 @@ import { siteConfig } from "@/data/site";
 import type { Locale } from "@/lib/i18n/config";
 import { getDictionary } from "@/lib/i18n/dictionaries";
 import { siteCopy } from "@/lib/i18n/experience";
+import { maddaCopy } from "@/lib/i18n/experience/madda";
+import { NAJD } from "@/lib/lens/pictures";
 import "@/app/pages.css";
 
 /** The privacy notice: plain text on paper, one topic at a time. */
 export function Privacy({ locale }: { locale: Locale }) {
   const t = getDictionary(locale).privacy;
   const copy = siteCopy(locale).privacy;
+  const credits = maddaCopy(locale).credits;
   const mix = mixer(locale);
 
   return (
@@ -40,6 +44,29 @@ export function Privacy({ locale }: { locale: Locale }) {
             <Points items={section.points.map(mix)} />
           </Part>
         ))}
+        <Part id="pictures" title={credits.title} className="part-note">
+          <Points items={[credits.photo, credits.clip].map(mix)} />
+          <p>
+            {[
+              { label: NAJD.title, href: NAJD.source, english: true },
+              { label: credits.licence, href: NAJD.licence, english: false }
+            ].map(({ label, href, english }, index) => (
+              <Fragment key={href}>
+                {index ? " · " : null}
+                <a href={href} target="_blank" rel="noopener noreferrer" className="link">
+                  {english ? (
+                    <bdi lang="en" dir="ltr">
+                      {label}
+                    </bdi>
+                  ) : (
+                    label
+                  )}
+                  <span className="sr"> ({getDictionary(locale).common.opensInNewTab})</span>
+                </a>
+              </Fragment>
+            ))}
+          </p>
+        </Part>
         <Part id="privacy-contact" title={copy.contactTitle} lead={copy.contactBody} className="part-note">
           <a href={`mailto:${siteConfig.email}`} className="address link ltr" lang="en">
             {siteConfig.email}

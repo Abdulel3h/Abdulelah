@@ -68,11 +68,11 @@ const ar = {
       facts: "Althil، نموذج هاكاثون، وفريقه من 25 فريقًا في النهائي الحضوري."
     },
     stadium: {
-      statement: "يرى البوابات الأربع قبل أن يصير الطابور خطرًا.",
-      facts: "Stadium، نموذج عامل يقرأ الفيديو. لم يُعاير في ملعب حقيقي."
+      statement: "أربع بوابات، ويعدّ من يراه عند كل واحدة.",
+      facts: "Stadium، نموذج عامل. يلتقط القريبين ويفوته الزحام خلفهم، ودقته لم تُقَس."
     },
     "absher-insight-ai": {
-      statement: "كل تنبيه يقول سببه.",
+      statement: "قواعد مكتوبة تفحص كل دخول.",
       facts: "Absher Insight AI، نموذج هاكاثون مستقل على بيانات اصطناعية."
     }
   },
@@ -82,10 +82,10 @@ const ar = {
     question: "متى آخر موعد للاعتذار؟",
     answer: "أقرب سؤال شائع",
     answerThen: "ثم صياغة من نموذج محلي",
-    crowded: "مزدحمة",
-    move: "انقل موظفين",
+    gates: "فيديو مولّد بالذكاء الاصطناعي، والرصد حقيقي",
+    najd: "نجد، 1 يناير 2021. تصوير Richard Mortel، CC BY 2.0",
     oddHour: "3:00 ص",
-    oddWhy: "وقت متأخر، وموقع غير معتاد",
+    oddWhy: "موقع غير معتاد",
     midnight: "12 ص",
     morning: "6 ص",
     noon: "12 م",
@@ -119,6 +119,11 @@ const ar = {
   },
   project: {
     code: "الكود",
+    window:
+      "نافذة البرنامج نفسها، من تشغيل الكود المنشور على مقطع مولّد بالذكاء الاصطناعي. رصد في هذا الإطار 23 شخصًا، منهم 12 داخل المناطق الأربع. وفاته الزحام الذي خلفهم، فبقيت البوابات كلها «طبيعية».",
+    windowAlt: "صالة مزدحمة فيها لافتات أربع بوابات، ومربعات خضراء حول الأقرب إلى الكاميرا، وعدد من رُصدوا في كل بوابة: 4 و3 و3 و2 من 60.",
+    talk: "محادثة حقيقية مع النموذج: خمسة أسئلة عن القبول والتسجيل، وإجاباتها كما خرجت منه. لم تُراجع على لوائح الجامعة.",
+    talkAlt: "نافذة محادثة عربية: يسأل الطالب عن شروط القبول، ومن يعالج طلبات الحذف والإضافة، والحد الأدنى للساعات، وصلاحية المرشد الأكاديمي، وساعات التخرج، ويجيب النموذج عن كل سؤال في سطر أو سطرين.",
     capture: "لقطة حقيقية من النموذج. الخريطة من OpenStreetMap.",
     captures: "من داخل النموذج",
     analysis: "تحليل موقع في الرياض: موضع الشمس، وثلاثة اقتراحات للتظليل على الخريطة.",
@@ -127,6 +132,12 @@ const ar = {
     next: "المشروع التالي",
     all: "كل الأعمال",
     model: "النموذج"
+  },
+  credits: {
+    title: "الصور",
+    photo: "صورة صحراء نجد في الصفحة الأولى من تصوير Richard Mortel، ومنشورة برخصة CC BY 2.0. قُصّت وعُدّلت ألوانها، وأُزيل أثر الغبار من سمائها.",
+    clip: "مقطع البوابات في مشروع Stadium مولّد بأداة Google Veo. المربعات فوقه من تشغيل كود المشروع، وأُعيد رسمها بلون واحد.",
+    licence: "نص الرخصة"
   },
   closing: {
     statement: "عندك فكرة أو فرصة؟",
@@ -234,11 +245,11 @@ const en: MaddaCopy = {
       facts: "Althil, a hackathon prototype. Its team was one of 25 at the on-campus final."
     },
     stadium: {
-      statement: "It watches four gates before a queue turns dangerous.",
-      facts: "Stadium, a working prototype that reads video. Not calibrated for a real venue."
+      statement: "Four gates, and a count of everyone it sees at each.",
+      facts: "Stadium, a working prototype. It finds the people in front and misses the crowd behind them. Accuracy not measured."
     },
     "absher-insight-ai": {
-      statement: "Every alert gives its reason.",
+      statement: "Written rules check every sign-in.",
       facts: "Absher Insight AI, an independent hackathon prototype on synthetic data."
     }
   },
@@ -248,10 +259,10 @@ const en: MaddaCopy = {
     question: "When is the last day to withdraw?",
     answer: "The closest FAQ entry",
     answerThen: "then wording from a local model",
-    crowded: "Crowded",
-    move: "Move staff here",
+    gates: "AI-generated video, real detections",
+    najd: "Najd, 1 January 2021. Photo: Richard Mortel, CC BY 2.0",
     oddHour: "3:00 AM",
-    oddWhy: "Late hour, unusual location",
+    oddWhy: "Unusual location",
     midnight: "12 AM",
     morning: "6 AM",
     noon: "12 PM",
@@ -285,6 +296,11 @@ const en: MaddaCopy = {
   },
   project: {
     code: "Code",
+    window:
+      "The program’s own window, from running the published code on an AI-generated clip. In this frame it found 23 people, 12 of them inside the four zones. It missed the crowd behind them, so every gate stayed “normal”.",
+    windowAlt: "A packed hall under four gate signs. Green boxes mark the people nearest the camera, and each gate shows how many were counted: 4, 3, 3 and 2 of 60.",
+    talk: "A real conversation with the prototype, in Arabic: five questions on admission and registration, and its answers as they came. They have not been checked against the university’s rules.",
+    talkAlt: "An Arabic chat window. A student asks about admission requirements, who handles add and drop requests, the minimum credit hours, what an academic advisor may do and the hours needed to graduate, and the prototype answers each in a line or two.",
     capture: "A real capture from the prototype. Map data from OpenStreetMap.",
     captures: "Inside the prototype",
     analysis: "One site in Riyadh analysed: where the sun stands, and three shade suggestions on the map.",
@@ -293,6 +309,12 @@ const en: MaddaCopy = {
     next: "Next project",
     all: "All projects",
     model: "The model"
+  },
+  credits: {
+    title: "Pictures",
+    photo: "The Najd desert on the home page was photographed by Richard Mortel and published under CC BY 2.0. Cropped, graded, and cleaned of dust marks in the sky.",
+    clip: "The gates clip in the Stadium project was made with Google Veo. The boxes on it come from running the project’s own code, drawn again in one colour.",
+    licence: "The licence"
   },
   closing: {
     statement: "Have an idea or an opening?",

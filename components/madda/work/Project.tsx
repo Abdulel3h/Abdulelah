@@ -25,8 +25,9 @@ import { getProjects, type LocalizedProject } from "@/data/projects";
 import { localizeHref, type Locale } from "@/lib/i18n/config";
 import { getDictionary } from "@/lib/i18n/dictionaries";
 import { projectBriefs, siteCopy } from "@/lib/i18n/experience";
-import { maddaCopy } from "@/lib/i18n/experience/madda";
+import { maddaCopy, type MaddaCopy } from "@/lib/i18n/experience/madda";
 import { apertureOf } from "@/lib/lens/aperture";
+import { pictureOf } from "@/lib/lens/pictures";
 import { hourOf, projectOrder, type ProjectWord } from "@/lib/madda/hours";
 import { cn } from "@/lib/utils";
 import "@/app/pages.css";
@@ -37,6 +38,16 @@ const SIZE: Record<Locale, WordSize> = {
   ar: { k: [0.52, 0.76], base: [0.55, 0.4] },
   en: { k: [0.58, 0.82], base: [0.55, 0.4] }
 };
+
+/** What was captured from each running prototype. All are 1280 wide. */
+const shotsOf = (text: MaddaCopy["project"]): Partial<Record<ProjectWord, { name: string; height: number; alt: string; says: string }[]>> => ({
+  chatub: [{ name: "chatub-talk", height: 400, alt: text.talkAlt, says: text.talk }],
+  althil: [
+    { name: "althil-analysis", height: 800, alt: text.analysis, says: `${text.analysis} ${text.capture}` },
+    { name: "althil-report", height: 897, alt: text.report, says: text.report }
+  ],
+  stadium: [{ name: "stadium-window", height: 720, alt: text.windowAlt, says: text.window }]
+});
 
 /** The next project, seen through a line that starts to open. */
 function Next({ project, locale }: { project: LocalizedProject; locale: Locale }) {
@@ -87,6 +98,7 @@ export function Project({ project, locale }: { project: LocalizedProject; locale
   const previous = beside(-1);
   const statement = concept ? brief.line : copy.chapters[slug as keyof typeof copy.chapters].statement;
   const code = project.links.github;
+  const shots = shotsOf(copy.project)[slug] ?? [];
   const door = code ? (
     <Glass as="span">
       <TrackedLink
@@ -113,6 +125,7 @@ export function Project({ project, locale }: { project: LocalizedProject; locale
         data-opens={hour}
         data-plate={concept ? "horizon" : slug}
         data-aperture={apertureOf[slug]}
+        data-picture={pictureOf[slug]}
       >
         <Lens plate />
         <div className="frame">
@@ -150,7 +163,7 @@ export function Project({ project, locale }: { project: LocalizedProject; locale
             </div>
           </div>
         </div>
-        <SceneLabels scene={slug} copy={copy.scenes} />
+        <SceneLabels scene={slug} copy={copy.scenes} locale={locale} />
       </header>
 
       <div className="paper study" data-hour="paper" data-edge="">
@@ -170,23 +183,18 @@ export function Project({ project, locale }: { project: LocalizedProject; locale
           </dl>
         </Part>
 
-        {slug === "althil" ? (
+        {shots.length ? (
           <section className="shots" aria-labelledby="captures">
             <h2 id="captures" className="part-title">
               {copy.project.captures}
             </h2>
-            <figure>
-              {/* eslint-disable-next-line @next/next/no-img-element -- already an AVIF at its own size */}
-              <img src="/images/projects/althil-analysis.avif" width={1280} height={800} alt={copy.project.analysis} loading="lazy" decoding="async" />
-              <figcaption>
-                {copy.project.analysis} {mix(copy.project.capture)}
-              </figcaption>
-            </figure>
-            <figure>
-              {/* eslint-disable-next-line @next/next/no-img-element -- already an AVIF at its own size */}
-              <img src="/images/projects/althil-report.avif" width={1280} height={897} alt={copy.project.report} loading="lazy" decoding="async" />
-              <figcaption>{mix(copy.project.report)}</figcaption>
-            </figure>
+            {shots.map(({ name, height: high, alt, says }) => (
+              <figure key={name}>
+                {/* eslint-disable-next-line @next/next/no-img-element -- already an AVIF at its own size */}
+                <img src={`/images/projects/${name}.avif`} width={1280} height={high} alt={alt} loading="lazy" decoding="async" />
+                <figcaption>{mix(says)}</figcaption>
+              </figure>
+            ))}
           </section>
         ) : null}
 

@@ -46,7 +46,8 @@ describe("project evidence", () => {
       // A repository link only exists where the evidence type is a public repository.
       expect(Boolean(project.links.github)).toBe(project.evidenceType === "public-repository");
 
-      const text = JSON.stringify(project);
+      // Raqmi quotes a recorded reply about an order that had shipped; that is not a claim about a project.
+      const text = JSON.stringify(project).replaceAll("Order 1024: Shipped; delivery tomorrow.", "");
 
       expect(text).not.toMatch(/\bshipped\b|\blaunched\b|open[- ]source/i);
     }

@@ -412,9 +412,8 @@ const records: ProjectRecord[] = [
           ],
           body: "The model proposed reading it. The code refused, and none of that customer’s data reached the reply.",
           counterpart: "The same check let order 1024 through, because the session owns it.",
-          // TOOL_CALLING.md, "Final LIVE evidence": both lookups ran against
-          // DeepSeek in the executed notebook. Only 5521's message and reply
-          // were printed, so 1024's are described, not quoted.
+          // Raqmi_Capstone.ipynb, cell raqmi-tools-live: both lookups ran against
+          // DeepSeek, and both messages and final answers are printed there.
           gate: {
             legend: "Choose a captured scenario",
             proposes: "The model proposes",
@@ -426,11 +425,11 @@ const records: ProjectRecord[] = [
               detail: "This session’s own order",
               verdict: "Allowed",
               rows: [
-                { label: "Message", value: "A question about order 1024, which this session owns" },
+                { label: "Message", value: "“Where is order 1024?”" },
                 { label: "Model proposed", value: 'lookup_order({"order_id": "1024"})', code: true },
                 { label: "Application decided", value: "Allowed — the session owns order 1024", tone: "allow" },
                 { label: "Executed", value: "lookup_order, run by the application", tone: "allow" },
-                { label: "Reply", value: "The model answered from the tool’s result" }
+                { label: "Reply", value: "“Order 1024: Shipped; delivery tomorrow.”" }
               ]
             },
             denied: { choice: "Order 5521", detail: "Another customer’s order", verdict: "Denied" }
@@ -642,11 +641,11 @@ const records: ProjectRecord[] = [
               detail: "طلب هذه الجلسة",
               verdict: "سُمح",
               rows: [
-                { label: "الرسالة", value: "سؤال عن الطلب 1024، وهو طلب تملكه هذه الجلسة" },
+                { label: "الرسالة", value: "“Where is order 1024?”" },
                 { label: "اقترح النموذج", value: 'lookup_order({"order_id": "1024"})', code: true },
                 { label: "قرر التطبيق", value: "سُمح: الجلسة تملك الطلب 1024", tone: "allow" },
                 { label: "ما نُفّذ", value: "lookup_order، نفّذه التطبيق", tone: "allow" },
-                { label: "الرد", value: "أجاب النموذج من نتيجة الأداة" }
+                { label: "الرد", value: "“Order 1024: Shipped; delivery tomorrow.”" }
               ]
             },
             denied: { choice: "الطلب 5521", detail: "طلب عميل آخر", verdict: "رُفض" }
@@ -743,8 +742,8 @@ const records: ProjectRecord[] = [
         href: "https://github.com/Abdulel3h/ChatUB#screenshot",
         label: { en: "Interface screenshot in the README", ar: "لقطة شاشة للواجهة في ملف README" },
         detail: {
-          en: "Captured from the committed chat interface — a real screenshot, not a mock-up.",
-          ar: "ملتقطة من واجهة المحادثة الموجودة في المستودع — لقطة حقيقية وليست تصميمًا تخيليًا."
+          en: "The committed chat interface, before a question is asked.",
+          ar: "واجهة المحادثة الموجودة في المستودع، قبل طرح أي سؤال."
         }
       }
     ],
@@ -1101,8 +1100,8 @@ const records: ProjectRecord[] = [
         href: "https://github.com/Abdulel3h/absher-insight#screenshots",
         label: { en: "Dashboard screenshots in the README", ar: "لقطات شاشة للوحة المتابعة في ملف README" },
         detail: {
-          en: "Captured from the committed dashboard — every event shown is synthetic.",
-          ar: "ملتقطة من لوحة المتابعة الموجودة في المستودع — وكل الأحداث المعروضة اصطناعية."
+          en: "The committed dashboard at rest, before any event arrives.",
+          ar: "لوحة المتابعة الموجودة في المستودع، قبل وصول أي حدث."
         }
       }
     ],
@@ -1124,18 +1123,18 @@ const records: ProjectRecord[] = [
         "A hackathon timeline"
       ],
       solution:
-        "A FastAPI service scores each access event with rules that state their reasoning — unusual location, late-night access, high action volume — and keeps live statistics that feed an operations dashboard. A simulator keeps the dashboard populated for demonstration.",
+        "A FastAPI service scores each access event against written rules — unusual location, late-night access, high action volume — and keeps live statistics that feed an operations dashboard. A simulator keeps the dashboard populated for demonstration.",
       responsibilities: [
         "Contributed to the proactive, behaviour-based security concept",
         "Helped shape the behavioural risk scenarios",
         "Supported the dashboard and decision-support design",
         "Kept the work privacy-first by building on synthetic data"
       ],
-      flow: ["Access event", "Explainable rules", "Risk flag with reasons", "Operations dashboard"],
+      flow: ["Access event", "Written rules", "Risk flag and score", "Operations dashboard"],
       approach: [
         "A /predict endpoint receives service type, location, login time and action count",
         "Rules check for unusual location, late-night access and high action volume",
-        "Each response returns the flag, a rule-assigned score and the reasons behind it",
+        "Each response returns the flag, a rule-assigned score and one short label for the reason",
         "In-memory statistics expose totals, top services and a recent timeline",
         "Joblib and scikit-learn utilities support anomaly-model experiments"
       ],
@@ -1152,7 +1151,7 @@ const records: ProjectRecord[] = [
         },
         {
           title: "Explainable rules before a black box",
-          body: "Alerts come from rules that state their reasons, and the score is set by those rules, not a calibrated probability. Model utilities stayed experimental."
+          body: "Alerts come from rules anyone can read, and the score is set by those rules, not a calibrated probability. Model utilities stayed experimental."
         },
         {
           title: "Privacy by design, on synthetic data",
@@ -1166,7 +1165,8 @@ const records: ProjectRecord[] = [
         "Synthetic data only — there is no production deployment and no affiliation with any government service.",
         "Rules, not a trained detector: the model artifacts support experiments only.",
         "State lives in memory and resets on restart; there is no persistent event store.",
-        "Tests cover the response schema, not detection quality."
+        "Tests cover the response schema, not detection quality.",
+        "The reason label follows the score, not the rule: a burst of actions from a usual city is labelled as a location mismatch."
       ],
       next: [
         "Replay realistic benchmark data to measure false-positive rates",
@@ -1193,18 +1193,18 @@ const records: ProjectRecord[] = [
         "الإطار الزمني للهاكاثون"
       ],
       solution:
-        "خدمة مبنية بـ FastAPI تقيّم كل حدث دخول بقواعد تذكر أسبابها — موقع غير معتاد، دخول في ساعة متأخرة، كثافة إجراءات عالية — وتحتفظ بإحصاءات حيّة تغذي لوحة متابعة تشغيلية، مع محاكٍ يبقي اللوحة نشطة لأغراض العرض.",
+        "خدمة مبنية بـ FastAPI تقيّم كل حدث دخول بقواعد مكتوبة — موقع غير معتاد، دخول في ساعة متأخرة، كثافة إجراءات عالية — وتحتفظ بإحصاءات حيّة تغذي لوحة متابعة تشغيلية، مع محاكٍ يبقي اللوحة نشطة لأغراض العرض.",
       responsibilities: [
         "ساهم في فكرة الأمن الاستباقي القائم على السلوك",
         "شارك في صياغة سيناريوهات المخاطر السلوكية",
         "دعم تصميم لوحة المتابعة ومنطق دعم القرار",
         "حافظ على الخصوصية أولًا بالاعتماد على بيانات اصطناعية"
       ],
-      flow: ["حدث دخول", "قواعد قابلة للتفسير", "تنبيه مع الأسباب", "لوحة متابعة تشغيلية"],
+      flow: ["حدث دخول", "قواعد مكتوبة", "تنبيه ودرجة خطر", "لوحة متابعة تشغيلية"],
       approach: [
         "تستقبل نقطة التنبؤ (predict) نوع الخدمة والموقع ووقت الدخول وعدد الإجراءات",
         "تتحقق القواعد من الموقع غير المعتاد والدخول المتأخر وكثافة الإجراءات",
-        "تعيد كل استجابة التنبيه ودرجة تحددها القواعد مع أسبابها",
+        "تعيد كل استجابة التنبيه ودرجة تحددها القواعد، ووصفًا قصيرًا واحدًا للسبب",
         "إحصاءات في الذاكرة تعرض الإجماليات وأبرز الخدمات وخطًا زمنيًا حديثًا",
         "أدوات joblib وscikit-learn لتجارب نماذج رصد الشذوذ"
       ],
@@ -1221,7 +1221,7 @@ const records: ProjectRecord[] = [
         },
         {
           title: "قواعد مفسَّرة قبل الصندوق الأسود",
-          body: "التنبيهات من قواعد تذكر أسبابها، والدرجة تحددها القواعد وليست احتمالًا مُعايَرًا. أدوات النماذج بقيت تجريبية."
+          body: "التنبيهات من قواعد يقرؤها أي أحد، والدرجة تحددها القواعد وليست احتمالًا مُعايَرًا. أدوات النماذج بقيت تجريبية."
         },
         {
           title: "الخصوصية في التصميم عبر بيانات اصطناعية",
@@ -1235,7 +1235,8 @@ const records: ProjectRecord[] = [
         "بيانات اصطناعية فقط — لا تشغيل فعلي ولا ارتباط بأي خدمة حكومية.",
         "قواعد لا نموذج مدرَّب: ملفات النماذج للتجارب فقط.",
         "البيانات في الذاكرة وتُفقد عند إعادة التشغيل؛ لا يوجد مخزن دائم للأحداث.",
-        "الاختبارات تغطي بنية الاستجابة لا جودة الرصد."
+        "الاختبارات تغطي بنية الاستجابة لا جودة الرصد.",
+        "وصف السبب يتبع الدرجة لا القاعدة: كثرة الإجراءات من مدينة معتادة توصف بأنها اختلاف في الموقع."
       ],
       next: [
         "إعادة تشغيل بيانات مرجعية واقعية لقياس معدل الإنذارات الكاذبة",
@@ -1270,8 +1271,8 @@ const records: ProjectRecord[] = [
         href: "https://github.com/Abdulel3h/Stadium#screenshot",
         label: { en: "Dashboard screenshot in the README", ar: "لقطة شاشة للوحة المتابعة في ملف README" },
         detail: {
-          en: "Captured from the committed gate dashboard.",
-          ar: "ملتقطة من لوحة البوابات الموجودة في المستودع."
+          en: "The committed gate dashboard at rest, with no video running.",
+          ar: "لوحة البوابات الموجودة في المستودع، بلا فيديو يعمل."
         }
       }
     ],
@@ -1327,6 +1328,8 @@ const records: ProjectRecord[] = [
         "A working prototype built solo: detection, zone assignment, four status states, an alert log, staff recommendations, a status API and a live dashboard. It has not been calibrated against a real venue, and no counting-accuracy figure is claimed.",
       notClaimed: "No venue deployment and no counting-accuracy figures are claimed.",
       limitations: [
+        "In a run of the published code on its own test clip it found 15 to 25 people per frame in a packed hall and missed those further back, so no gate was ever marked busy.",
+        "The test clips are AI-generated, not venue footage.",
         "Gate zones are hard-coded and need calibration for every camera angle.",
         "No automated tests cover counting, alert thresholds or the API.",
         "Not deployment-ready: camera privacy, latency and operations still need review.",
@@ -1390,6 +1393,8 @@ const records: ProjectRecord[] = [
         "نموذج أولي عامل بُني منفردًا: رصد وتوزيع على المناطق، وأربع حالات، وسجل تنبيهات، واقتراحات للموظفين، وواجهة برمجية للحالة، ولوحة متابعة حيّة. لم تتم معايرته في ملعب حقيقي، ولا تُدّعى أي نسبة لدقة العدّ.",
       notClaimed: "لا يُدّعى تشغيل في ملعب فعلي ولا أرقام لدقة العدّ.",
       limitations: [
+        "عند تشغيل الكود المنشور على مقطع اختباره رصد من 15 إلى 25 شخصًا في الإطار من صالة مكتظة، وفاته الأبعدون، فلم توصف أي بوابة بأنها مزدحمة.",
+        "مقاطع الاختبار مولّدة بالذكاء الاصطناعي، وليست تصويرًا من ملعب.",
         "مناطق البوابات مثبّتة في الكود وتحتاج معايرة لكل زاوية كاميرا.",
         "لا توجد اختبارات آلية للعدّ أو لعتبات التنبيه أو للواجهة البرمجية.",
         "غير جاهز للتشغيل: ما زالت خصوصية الكاميرات وزمن الاستجابة والتشغيل بحاجة إلى مراجعة.",

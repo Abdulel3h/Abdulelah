@@ -85,6 +85,25 @@ export function texture(
   return made;
 }
 
+/** A photograph, or the frame a clip stands at. The first row is its top. */
+export function picture(gl: WebGL2RenderingContext, source: TexImageSource, into: Texture | null, still: boolean): Texture {
+  const made = into ?? gl.createTexture()!;
+
+  gl.activeTexture(gl.TEXTURE0);
+  gl.bindTexture(gl.TEXTURE_2D, made);
+  gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA8, gl.RGBA, gl.UNSIGNED_BYTE, source);
+
+  if (!into) {
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, still ? gl.LINEAR_MIPMAP_LINEAR : gl.LINEAR);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+  }
+  if (still) gl.generateMipmap(gl.TEXTURE_2D);
+
+  return made;
+}
+
 export function target(gl: WebGL2RenderingContext, width: number, height: number): Target {
   const picture = texture(gl, width, height, [gl.RGBA16F, gl.RGBA, gl.HALF_FLOAT], null);
   const frame = gl.createFramebuffer()!;

@@ -121,6 +121,11 @@ const nextConfig = {
         headers: [{ key: "Cache-Control", value: "public, max-age=31536000, immutable" }]
       },
       {
+        // The pictures and clips of the openings: a new one gets a new name.
+        source: "/images/real/:path*",
+        headers: [{ key: "Cache-Control", value: "public, max-age=31536000, immutable" }]
+      },
+      {
         source: "/dal-accelerator-abd-7xq29",
         headers: privateRouteHeaders
       },

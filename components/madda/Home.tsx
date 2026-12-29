@@ -15,6 +15,7 @@ import { localizeHref, type Locale } from "@/lib/i18n/config";
 import { getDictionary } from "@/lib/i18n/dictionaries";
 import { maddaCopy, type MaddaCopy } from "@/lib/i18n/experience/madda";
 import { apertureOf } from "@/lib/lens/aperture";
+import { pictureOf } from "@/lib/lens/pictures";
 import { hourOf } from "@/lib/madda/hours";
 import { LENGTHS } from "@/lib/madda/reel-plan";
 import { wordText, type WordKey } from "@/lib/madda/words";
@@ -78,7 +79,7 @@ export function Home({ locale }: { locale: Locale }) {
     action: { href: localizeHref(`/projects/${slug}`, locale), label: copy.open },
     className: `chapter-${slug}`,
     aperture: apertureOf[slug],
-    children: <SceneLabels scene={slug} copy={copy.scenes} />
+    children: <SceneLabels scene={slug} copy={copy.scenes} locale={locale} />
   });
 
   return (
@@ -95,6 +96,7 @@ export function Home({ locale }: { locale: Locale }) {
         data-hour="fajr"
         data-opens="fajr"
         data-aperture="slit"
+        data-picture={pictureOf.name}
         data-wide={LENGTHS.name[0]}
         data-tall={LENGTHS.name[1]}
         suppressHydrationWarning
@@ -135,6 +137,7 @@ export function Home({ locale }: { locale: Locale }) {
             </div>
           </div>
         </div>
+        <SceneLabels scene="name" copy={copy.scenes} locale={locale} />
       </section>
 
       <Chapter

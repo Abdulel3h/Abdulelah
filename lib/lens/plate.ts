@@ -3,12 +3,14 @@ import { LENS_EVENT, type LensEvent } from "@/lib/lens/events";
 import { readWord, type WordShape } from "@/lib/lens/geometry";
 import type { Body, Film, Lens } from "@/lib/lens";
 import { lightAsked } from "@/lib/lens/now";
+import type { PictureId } from "@/lib/lens/pictures";
 import { plateOf } from "@/lib/lens/palette";
 
 /**
  * One plate on its own: a page's opening frame. The plate carries `data-hour`,
  * and either `data-plate="horizon"` or the id of a scene; a scene fills the
  * frame, in focus through its word, unless `data-aperture` gives it an opening.
+ * With `data-picture` the opening shows something real instead.
  * The word stretches by CSS, and the lens keeps up with it.
  */
 export function startPlate(plate: HTMLElement): () => void {
@@ -35,6 +37,10 @@ export function startPlate(plate: HTMLElement): () => void {
     const first = shapes[0]?.shape;
     const horizon = first ? (first.base - first.thick * 0.33) / Math.max(1, plate.clientHeight) : 0.6;
     const sky: Film = { kind: "sky", at: asked ?? plateOf(hour), horizon };
+    const real = plate.dataset.picture as PictureId | undefined;
+
+    if (real) return { world: sky, slot: { kind: "picture", id: real, hour, built: open, horizon } };
+
     const scene: Film | null = lens?.has(id) ? { kind: "scene", id, hour, built: plate.dataset.aperture ? open : 1, day: 0, horizon } : null;
 
     return plate.dataset.aperture ? { world: sky, slot: scene } : { world: scene ?? sky, slot: null };
